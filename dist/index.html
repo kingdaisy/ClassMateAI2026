@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassMateAI - 留学生智能听课助手</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236c63ff' width='100' height='100' rx='22'/></svg>" />
+  <script type="module" crossorigin src="/assets/index-CYEMIINZ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BoUcHMSI.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <h1 class="logo">ClassMateAI</h1>
+        <span class="tagline">留学生智能听课助手</span>
+      </div>
+      <div class="header-right">
+        <button id="btn-toggle-layout" class="btn btn-icon" title="切换排版：上下 / 左右" style="margin-right: 12px;">🔲</button>
+        <button id="btn-toggle-assistant" class="btn btn-icon" title="展开/隐藏侧边栏" style="margin-right: 12px;">▶️</button>
+        <button id="btn-settings" class="btn btn-icon" title="API 设置">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>API 设置</h2>
+          <button class="btn-close" id="btn-close-settings">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="ui-locale">界面语言</label>
+            <select id="ui-locale">
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="api-provider">AI 服务商</label>
+            <select id="api-provider">
+              <option value="gemini">Google Gemini（推荐 · 在美易用 · 免费额度）</option>
+              <option value="siliconflow">硅基流动 SiliconFlow（国内备选，有永久免费模型）</option>
+              <option value="deepseek">DeepSeek（注册送免费额度）</option>
+              <option value="openai">OpenAI</option>
+              <option value="custom">自定义（兼容 OpenAI 格式）</option>
+            </select>
+          </div>
+          <div class="form-group" id="provider-guide">
+            <small id="provider-guide-text" style="color:var(--accent);line-height:1.6">
+              在美留学生推荐：访问 <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent);text-decoration:underline">Google AI Studio</a> 登录 → 创建 API key → 粘贴到下方。Gemini 提供免费额度（以官网说明为准）。
+            </small>
+          </div>
+          <div class="form-group" id="custom-url-group" style="display:none">
+            <label for="api-url">API 地址</label>
+            <input type="url" id="api-url" placeholder="https://api.example.com/v1/chat/completions" />
+          </div>
+          <div class="form-group">
+            <label for="api-key">API Key</label>
+            <input type="text" id="api-key" placeholder="输入你的 API Key" autocomplete="off" spellcheck="false" autocapitalize="off" />
+            <small>你的 Key 仅保存在本地浏览器，不会上传到任何服务器；切换「AI 服务商」时会自动显示该服务商已保存的 Key。若出现 401，请确认未混用其它平台的密钥。</small>
+          </div>
+          <div class="form-group">
+            <label for="api-model">模型</label>
+            <input type="text" id="api-model" placeholder="gemini-2.5-flash" value="gemini-2.5-flash" />
+            <small id="model-hint">推荐模型：gemini-2.5-flash、gemini-2.0-flash（以 AI Studio 中可用模型名为准）</small>
+          </div>
+          <div class="form-group">
+            <label for="target-lang">翻译目标语言</label>
+            <select id="target-lang">
+              <option value="中文">中文</option>
+              <option value="英文">英文</option>
+              <option value="日本語">日本語</option>
+              <option value="한국어">한국어</option>
+              <option value="Español">Español</option>
+              <option value="Français">Français</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="speech-recognition-lang">录音识别语言（实时转写）</label>
+            <select id="speech-recognition-lang">
+              <option value="en-US">English</option>
+              <option value="zh-CN">中文</option>
+              <option value="ja-JP">日本語</option>
+              <option value="ko-KR">한국어</option>
+              <option value="es-ES">Español</option>
+              <option value="fr-FR">Français</option>
+            </select>
+            <small>与「翻译目标语言」无关。浏览器 Web Speech 不能可靠自动识别多语言，请按课堂主要用语选择。</small>
+          </div>
+          <button id="btn-save-settings" class="btn btn-primary">保存设置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-layout">
+      <!-- PPT Container (for vertical/horizontal switch) -->
+      <div class="ppt-container">
+      <aside class="ppt-stack-outline-rail" aria-label="文档大纲">
+        <div class="ppt-stack-outline-rail-inner">
+          <details class="slide-outline-wrap slide-outline-rail-wrap hidden" id="slide-outline-wrap-stack" open>
+            <summary class="slide-outline-summary">文档大纲 <span class="slide-outline-hint">点击标题收起侧栏 · 条目跳转</span></summary>
+          </details>
+          <div class="ppt-stack-rail-scroll">
+            <ol class="slide-outline-list" id="slide-outline-list-stack"></ol>
+          </div>
+        </div>
+      </aside>
+      <button type="button" class="ppt-rail-expand-tab" id="btn-ppt-rail-expand" aria-label="展开文档大纲" title="展开文档大纲">›</button>
+      <div class="panel-resizer panel-resizer-outline-rail" data-resizer="outline-rail" title="左右拖动调整文档大纲宽度" aria-hidden="true"></div>
+      <div class="ppt-stack-panels">
+      <!-- Left Panel: Upload / Original PPT -->
+      <section class="panel panel-ppt-original">
+        <div class="panel-header panel-header-ppt">
+          <h3><span class="header-text-long">原版 PPT / PDF</span><span class="header-text-short">原版</span></h3>
+          <div class="slide-nav" id="slide-nav-original" style="display:none">
+            <button class="btn btn-sm btn-nav-prev" id="btn-prev-slide">◀</button>
+            <span id="slide-indicator">1 / 1</span>
+            <button class="btn btn-sm btn-nav-next" id="btn-next-slide">▶</button>
+          </div>
+        </div>
+        <div class="ppt-split-stack" id="ppt-split-stack-original">
+          <div class="ppt-split-outline-host">
+            <details class="slide-outline-wrap hidden" id="slide-outline-wrap" data-outline-sync open>
+              <summary class="slide-outline-summary">文档大纲 <span class="slide-outline-hint">点击展开/收起 · 条目跳转页面</span></summary>
+              <div class="slide-outline-scroll">
+                <ol class="slide-outline-list" id="slide-outline-list"></ol>
+              </div>
+            </details>
+          </div>
+          <div class="ppt-split-resizer-h" id="ppt-split-resizer-original" title="上下拖动调整大纲区域高度" aria-hidden="true"></div>
+          <div class="panel-body" id="ppt-original-body">
+          <div class="upload-zone" id="upload-zone">
+            <div class="upload-icon">📂</div>
+            <p>拖拽 PPTX / PDF 文件到这里，或点击上传</p>
+            <input type="file" id="file-input" accept=".pptx,.pdf" hidden />
+            <button class="btn btn-primary" id="btn-upload">选择文件</button>
+          </div>
+          <div class="slide-content hidden" id="original-slide-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="panel-resizer" data-resizer="0"></div>
+
+      <!-- Middle Panel: Translated PPT -->
+      <section class="panel panel-ppt-translated">
+        <div class="panel-header panel-header-ppt panel-header-translated">
+          <div class="panel-translated-heading">
+            <h3><span class="header-text-long">翻译版本</span><span class="header-text-short">翻译</span></h3>
+            <div class="panel-target-lang-wrap">
+              <select id="panel-target-lang" class="panel-target-lang-select" title="文档翻译目标语言" aria-label="文档翻译目标语言">
+                <option value="中文">中文</option>
+                <option value="英文">英文</option>
+                <option value="日本語">日本語</option>
+                <option value="한국어">한국어</option>
+                <option value="Español">Español</option>
+                <option value="Français">Français</option>
+              </select>
+            </div>
+          </div>
+          <div class="translated-actions">
+            <div class="download-dropdown" id="download-dropdown" style="display:none">
+              <button class="btn btn-sm" id="btn-download-toggle"><span class="header-text-long">下载 PDF ▾</span></button>
+              <div class="download-menu">
+                <button class="download-option" data-mode="translated">仅翻译版</button>
+                <button class="download-option" data-mode="bilingual">原文+翻译 对照版</button>
+              </div>
+            </div>
+            <button class="btn btn-sm btn-accent" id="btn-translate-slide" style="display:none" title="使用 AI 进行更精准的学术翻译（需配置 API Key）">✨ <span class="header-text-long btn-translate-text">AI 精翻</span></button>
+          </div>
+        </div>
+        <div class="ppt-split-stack" id="ppt-split-stack-translated">
+          <div class="ppt-split-outline-host">
+            <details class="slide-outline-wrap hidden" id="slide-outline-wrap-translated" data-outline-sync open>
+              <summary class="slide-outline-summary">文档大纲 <span class="slide-outline-hint">译文 · 点击展开/收起 · 条目跳转页面</span></summary>
+              <div class="slide-outline-scroll">
+                <ol class="slide-outline-list" id="slide-outline-list-translated"></ol>
+              </div>
+            </details>
+          </div>
+          <div class="ppt-split-resizer-h" id="ppt-split-resizer-translated" title="上下拖动调整大纲区域高度" aria-hidden="true"></div>
+          <div class="panel-body" id="ppt-translated-body">
+          <div class="placeholder-text">
+            <p>上传文件后自动翻译</p>
+          </div>
+          <div class="slide-content hidden" id="translated-slide-content"></div>
+          </div>
+        </div>
+      </section>
+      </div><!-- .ppt-stack-panels -->
+      </div><!-- .ppt-container -->
+
+      <div class="panel-resizer" data-resizer="1"></div>
+
+      <!-- Right Panel: AI Chatbot + Recorder -->
+      <section class="panel panel-assistant">
+        <!-- Tab Switcher -->
+        <div class="panel-header panel-tabs">
+          <button class="tab-btn active" data-tab="chat">AI 助手</button>
+          <button class="tab-btn" data-tab="recorder">录音转写</button>
+        </div>
+
+        <!-- Chat Tab -->
+        <div class="tab-content active" id="tab-chat">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-msg bot" id="chat-welcome-static">
+              <div class="msg-body">
+                <p>你好！我是 ClassMateAI 助手。上传 PPT/PDF 后，我可以帮你：</p>
+                <ul>
+                  <li>解释课件上的知识点</li>
+                  <li>翻译专业术语</li>
+                  <li>回答你的任何问题</li>
+                </ul>
+                <p><strong>免费使用 AI 功能只需 3 步（默认推荐 Gemini，在美使用方便）：</strong></p>
+                <p>1. 打开 <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--accent)">Google AI Studio</a>，用 Google 账号登录</p>
+                <p>2. 创建 API key 并复制</p>
+                <p>3. 点击右上角 ⚙️，选择「Google Gemini」，粘贴密钥并保存</p>
+              </div>
+            </div>
+          </div>
+          <div class="chat-suggestions" style="padding: 0 20px 6px; background: var(--bg-primary); display: flex; gap: 8px; align-items: center;">
+            <button class="btn btn-suggestion" id="btn-suggest-explain">✨ 讲解这一页</button>
+            <button class="btn btn-suggestion" id="btn-suggest-summarize">📝 总结文档</button>
+            <label title="勾选后，AI将用最通俗易懂的语言，假设您是零基础进行详细讲解" style="display: flex; align-items: center; gap: 4px; font-size: 0.78rem; color: var(--text-secondary); cursor: pointer; margin-left: 4px;">
+              <input type="checkbox" id="cb-newbie-mode" checked style="accent-color: var(--accent);">
+              小白模式
+            </label>
+          </div>
+          <div class="chat-input-area">
+            <textarea id="chat-input" placeholder="输入问题，按 Enter 发送..." rows="1"></textarea>
+            <button class="btn btn-primary" id="btn-send-chat">发送</button>
+          </div>
+        </div>
+
+        <!-- Recorder Tab -->
+        <div class="tab-content" id="tab-recorder">
+          <div class="recorder-controls">
+            <div class="recorder-controls-left">
+              <button class="btn btn-record" id="btn-record">
+                <span class="record-dot"></span>
+                开始录音
+              </button>
+              <span class="record-time" id="record-time">00:00:00</span>
+            </div>
+            <div class="recorder-lang-group">
+              <label class="recorder-lang-label" for="recorder-speech-lang">识别语言</label>
+              <select id="recorder-speech-lang" class="recorder-speech-lang" title="实时转写所用 Web Speech 语言，与右上角「设置」›「录音识别语言」同步。浏览器无法可靠自动识别多语种，请按课堂主要用语选择。" aria-label="录音识别语言">
+                <option value="en-US">English</option>
+                <option value="zh-CN">中文</option>
+                <option value="ja-JP">日本語</option>
+                <option value="ko-KR">한국어</option>
+                <option value="es-ES">Español</option>
+                <option value="fr-FR">Français</option>
+              </select>
+            </div>
+          </div>
+          <p class="recorder-speech-hint">与设置中的「录音识别语言」同步 · 悬停下拉框可查看说明</p>
+          <div class="transcript-area">
+            <div class="transcript-header">
+              <h4>实时转写文本</h4>
+              <div class="transcript-actions">
+                <button class="btn btn-sm" id="btn-correct" title="AI 勘误校正" disabled>🔍 AI 勘误</button>
+                <button class="btn btn-sm" id="btn-save-txt" title="保存文本" disabled>💾 保存文本</button>
+                <button class="btn btn-sm" id="btn-save-audio" title="保存录音" disabled>🎵 保存录音</button>
+              </div>
+            </div>
+            <div class="transcript-text" id="transcript-text" contenteditable="true">
+              <p class="placeholder-text">录音开始后，转写文本将显示在这里...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>
