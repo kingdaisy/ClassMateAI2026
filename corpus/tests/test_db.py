@@ -144,3 +144,4 @@ def test_empty_question_and_punctuation_do_not_match():
     assert build_fts_query("what is the") is None
     query = build_fts_query('what is (XOR)?')
     assert query == '"xor"'
+    assert build_fts_query("midterm什么时候考？") == '"midterm" OR "什么时候考"'

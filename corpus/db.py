@@ -70,6 +70,7 @@ END;
 """
 
 _TOKEN = re.compile(r"\w+", re.UNICODE)
+_SCRIPT_BOUNDARY = re.compile(r"(?<=[A-Za-z0-9])(?=[\u4e00-\u9fff])|(?<=[\u4e00-\u9fff])(?=[A-Za-z0-9])")
 _STOPWORDS = frozenset(
     """
     a an the of to and or not near in on for is are was were be been being
@@ -330,7 +331,8 @@ class CorpusDB:
 
 def build_fts_query(question: str) -> str | None:
     """Turn a student question into an FTS5 OR query, or None if nothing remains."""
-    tokens = _TOKEN.findall(question.lower())
+    separated = _SCRIPT_BOUNDARY.sub(" ", question)
+    tokens = _TOKEN.findall(separated.lower())
     # Stopwords alone would match almost every passage, so they are dropped.
     content = [token for token in tokens if len(token) >= 2 and token not in _STOPWORDS]
     if not content:
