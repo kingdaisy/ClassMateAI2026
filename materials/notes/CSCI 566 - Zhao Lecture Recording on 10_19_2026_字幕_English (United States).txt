@@ -1,0 +1,3257 @@
+[自动生成的转录文字。可能已进行编辑以提高清晰度。]
+I think we can start. And originally I originally I believe that that we want to do this mid-term review next week.
+
+However, we have a guest speaker next week. And also maybe it's too late for people to refresh their knowledge.
+
+So I think it might be okay to do some review, like at least 50% of the review this week,
+
+and we'll leave the rest of the review next week so that you still get a part of the information to refresh your mind,
+
+and you have more time to prepare for the midterms. And again, midterms is the 50 questions is multiple choice question.
+
+Um, difficulty level should be on par to the to the last few years.
+
+I think I put up one of this midterm, um, last year.
+
+Midterm? Not last year, Maybe a year or two years ago.
+
+Midterm questions online. It's on Piazza. Just check it out.
+
+I don't remember which post I put it, but I think it should be under something like a midterm if you couldn't find it.
+
+I can I can repost it. Um, and, uh, I think, uh, I think it's not difficult at all.
+
+However, uh, when I was a student, it's always difficult. So.
+
+Because because we have so many, so much material. So that's one of the reasons why it's becoming more challenging.
+
+So I think we're going to. So basically this is a review material.
+
+It's uh it's a it's back propagated through the, uh, the real exams.
+
+For example I first designed the questions then back propagate through the materials.
+
+So basically all the questions should come from the material. I don't know people I don't hope people to bring a thousands of pages of the printouts.
+
+That will be again, that's too brutal for the environment. And as you can see that the weather nowadays is extreme.
+
+Uh, okay. So basically the midterm only covers the following major points.
+
+Uh, from the classical machine learning for the computation, loss computation, etc., etc..
+
+Uh, until, you know, graph and uh, some shared computation.
+
+So basically that's all covered through the block seven, uh, because um, because the rest of things are not covered yet.
+
+It's not in the exams. It's not going to be in the exam.
+
+Uh, there will be some pointers to the pages, but we're quickly we're going to quickly go through the major points again,
+
+uh, so that you will get some, uh, you know, quick refresh.
+
+But again, as a review, it's also 200 pages. So, so it's, uh, so it's slightly weird, but, uh, bear with me.
+
+Um, so the first part of the review is on evaluation of the classical machine learning.
+
+Uh, recall in the very beginning of the class we talk about again, this will be on the bright space, right?
+
+So that you will actually see the recording. You can actually see the recording afterwards.
+
+So don't worry. And this the slides is already posted. We are going to use maybe a few not a few like maybe 30 40 minutes to do this.
+
+Refresh and ask a few questions. And then we're going to cover the new materials which is the automated machine learning.
+
+Very autoencoder and also generative adversarial networks.
+
+So so the first part is about evaluation and classical machine learning.
+
+As you remember, the overall the goal of the machine learning will be user training data,
+
+train some machine learning models and minimize the loss function of your model and so that you can optimize your weight matrices.
+
+This actually includes multiple things, right? This is like a high level things.
+
+But I'm going to show you I'm going to show you the examples which means you have the training data,
+
+which means it's actually trying to fit your used to,
+
+you know, feature parameters, which means they're learnable and you're going to optimize your parameters.
+
+You also get something called the validation data, which actually through the training process,
+
+you are going to use the validation data to select what's the best setting and when to stop, etc..
+
+And finally you have this test data give you the final check. However you shouldn't.
+
+You should never use the test data to fine tune your model because that's a, that's a that's a leakage or that's a cheating.
+
+You can only use your validation.
+
+However, when you use the validation data to do this, uh uh, setting selection and tuning, the more you used it, the more easier it's overfitting.
+
+So it's it's also a degree of overfitting. And we also talk about pre-processing.
+
+And usually we just apply the pre-processing or get the pre-processing statistics on the training data only.
+
+Which means when we're doing this normalization and other things you calculate the
+
+mean and standard deviation on the training data and you remember this statistics.
+
+And then you apply them on the validation test data. You don't recompute.
+
+You actually memorize or take this, you know, write this down for the validation test.
+
+You just apply them as a transformation during the validation test.
+
+And another key component will be generalization,
+
+which means you want to make sure your model have a low error on the new data, not just on the training data.
+
+Right. Like, it's easy to have the low error or low loss function on the training data,
+
+but the overall goal is to make sure your model have a good performance on your unseen data, which means test data.
+
+Uh, we also covered something about k nearest neighbor and k means, but I'm going to look that into details.
+
+Uh, so again. So again, this is more like a detailed example to cover the four points.
+
+I just mentioned a recall in the in the general machine learning training.
+
+You have a you have this setup, which means you have the training data and you have a validation.
+
+You have a test data. and for example use cases. We're just doing this image classification.
+
+And you get multiple photos. And you are you know, you're just trying to use the training data to actually learn the model weights.
+
+And you just tune your model using validation. And finally you make the final prediction on the test data to see how good it is.
+
+Uh, so so so so what does that even mean for using validation to choose the model or choose the setting and then test the ones basically.
+
+Let's, let's let's look at this simple example. You have two decision trees and they're all fitting on the same training data.
+
+I mean same training photos. And we have the first one which means the candidate A, it has the depth of two for the decision tree.
+
+And you will see the training average 10% and the validation error is 15%.
+
+You have a separate tree which means the depth equal to ten, which means you are trying to learn a good setting for decision tree.
+
+For this specific example, you will say training error is pretty low as A0, but the validation loss or validation error is high.
+
+So in this case, clearly a trust is better because it achieves lower validation loss, not only the lower training loss.
+
+So this is a better balance than this one. This one just means you overfit your training data.
+
+It achieves very good performance. However, the validation doesn't give you good, good performance on this.
+
+So therefore.
+
+So therefore candidate A is more likely to have a good performance than the test data because it's already doing relatively good on the validation.
+
+And this is a this is a this is another example I'm saying what do we mean for data preprocessing during the training data.
+
+So recall recall that slides we have this normalization of the images.
+
+You subtract the mean and you normalize or divide it by the standard deviation of the the training images a batch of the images.
+
+So this is the example we're showing here. For example during the training.
+
+During the training, you calculate the mean of the feature over the eight training samples equal to 100 and through the.
+
+So so basically you remember this mean of the feature over this training sample is equal to 100.
+
+And sometimes you also remember that the standard deviation as well. And this is your training data.
+
+So which means the training photo you know subtract the mean equal to 20.
+
+And when you apply this on your you know you apply this transformation on your test data.
+
+You you don't recompute the mean at all. You directly use this 100 memorized during the training data.
+
+And you subtract by 100, subtract by 100. You get a 2030 negative ten after the transformation.
+
+So basically again this is a key point for when you are planning the data preprocessing.
+
+You just memorize the statistic. Mostly you memorize the statistic from the training and then apply during the validation the test.
+
+Uh so sometimes this is the sample question.
+
+This is a more like a sample question, like a midterm, which means to check your understanding of the training validation test.
+
+Uh, so basically uh, actually you can go over that during the, during the review.
+
+I'm not I'm not going to read it out. But in short, basically training phase weight and preprocessing validation.
+
+Choose the setting checkpoints and test the evaluation. Uh, evaluate the final selected model.
+
+Uh, so so basically this will ask you some questions and I'm going to show I also give you the answer for that.
+
+I will skip but you will check it later. Uh another thing we covered is a decision tree, right.
+
+If you remember what's decision tree, is there a classical machine learning model?
+
+And of course, if you have any questions through the through the review, feel free to raise it.
+
+And, uh, so that you can get a You know, first hand feedback.
+
+So what's the decision tree? Remember. If we start from this is the training data.
+
+If you start from some training data you split on some features.
+
+If you recall this, is that a loan prediction whether we're going to based on the credit history,
+
+the length of the terms and income of the person and to to approve the loan for, for for the, for the applicants.
+
+You split on certain features. For example, if you split down the credit history not history, actually credit how good it is.
+
+Excellent. Poor. You're going to feature data and you just keep splitting on the features.
+
+And finally you try to put all your training data in different buckets.
+
+That will be the convergence of the training data.
+
+And therefore when you have some new predictions, you can simply just try to go through the past to say what's the most probable,
+
+probable way or probable result for this specific person.
+
+For example, given quite equal to poor income, equal to high end, the term equal to five years is likely to be safe.
+
+So basically this the trade is build a build through your training data.
+
+But the prediction is just like fitting the tree again to say the most probable path of it.
+
+And using decision tree and also including using this train test, train validation and train validation test split.
+
+We give emphasis on the overfitting and underfitting.
+
+It's more like a quick revisit, which means we hope or we favor a model which can well describe your data, but also at the same time,
+
+it's not trying to describe your data extremely well because which means this is likely to overfit certain noise and things,
+
+which doesn't need to be the case, but so that the generalization will be bad when you actually generalize on something you never seen before.
+
+This is going to be pretty bad. So this is an example, which means your curve is your your your your function is too simple.
+
+And this is too complex. This is something appropriate fitting.
+
+But how to actually but how to actually really quantify the overfitting or or you know, underfitting or right, right fit as a decision tree.
+
+As an example, you can say we usually look at the training test data or training validation loss or accuracy to understand this.
+
+So this is the size of the trade number of the nodes. Which means if you just if you just like keep adding more splits.
+
+And when you when you have more splits, it's likely the tree becoming more and more complex, which means you have a higher capacity of the model.
+
+And which means if you have an extremely complex tree, you can almost describe anything you want, right?
+
+So that that makes your model more and more challenging or more more capable.
+
+However, at the same time, you overfit your data so you will see the training data.
+
+The training accuracy become better and better and better.
+
+And because you have more capacity now to describe your underlying training data, but your test data, you can see accuracy.
+
+Actually there's a there's a peak and it keeps dropping because your train now is overfitting and it's too complex to really fit your data well.
+
+So this is an example for which means which means in the very beginning.
+
+So when it's increasing which means it's actually from underfitting to some perfect range.
+
+This is the perfect range. And then, you know, these two curves diverge and the overfitting happens.
+
+So that's a quick thing to to look at.
+
+And again this is more like an abstract version of this overfitting and underfitting.
+
+Uh the the x axis is the model complexity.
+
+And for example, the number of the trees or the tree size or the size of the deep neural network.
+
+How many neurons in it? This will be the error. You will say the loss or the error?
+
+Should the training. The training? The training error should.
+
+Usually when you give more and more complexity or the model, if you give more capability of the model,
+
+the training error usually can go or can go lower and lower and lower.
+
+However, your test data which means generalization error. Usually there's an optimal setup which.
+
+So that's why we are using validation to in place of the test data to find this optimal model settings.
+
+Which means in real world training, you never use test data to understand when to stop.
+
+Use your validation set as the proxy for the test data to to know where to stop.
+
+And this range will be underfitting because you just through this process, both of this generalization and the training the training error get lower.
+
+However, at a certain point they diverge. The direction diverge and and you get into the region of the overfitting.
+
+Uh, and uh, again, this is an example again for general, uh, overfitting, which means your training error keeps going down,
+
+but your validation stays the same or even higher, which means starting potentially from this point, the optimal, you know, the optimal, uh, points.
+
+Uh, maybe at this point, it doesn't matter. It's just like a minor wiggle room and you reach the optimal points, and then it becomes overfitting.
+
+Yes. I'm sure. So what you're feeling like you're saying it's too good to be true, right?
+
+This is the purpose that we want a optimal model that you want some of like the X's to be in the O's.
+
+So when you go to actually train the model and test it on new things that it hasn't seen,
+
+you try to like mimic real life where it's not always going to be perfect.
+
+Is that a good way to like, think about like if it's really too good to be true.
+
+And then obviously underfitting is not going to work. Is that like a good way to think about it?
+
+Uh, I think one thing I need to add on top of the overfitting and underfitting is that this is more for a classical machine learning,
+
+uh, because, uh, because in the, because in the pre large language model time, we don't have enough data.
+
+So usually you have thousands of samples or etc., etc.. So this, uh, this overfitting thing happens a lot, which means it's, uh, again, it's right.
+
+It's too good to be true because you only have a small set of the data. Your model is powerful enough to memorize any noise or whatever in the data.
+
+But in the large language model time, uh, the overfitting becomes a we need to give it a question mark, which means, uh,
+
+they find a new phenomenon, which means you just keep training, use an extremely large model, just keep training things getting better and better.
+
+Uh, this is a this is.
+
+But in the exam, we still ask people this is overfitting and underfitting because that's a fit under the classical machine learning.
+
+And for the general question why the large models can, you know, just there's no because it's in different regions.
+
+Because for the large model, you have so much data. And in the later part of the class, we're going to talk about something called the scaling law.
+
+And why this. So in other words, the large models we usually don't assume that that is the overfitting issue,
+
+just like a case of training extremely high parameters.
+
+And so that's why most of the examples are associated with the decision tree or small deep neural network and other classical models.
+
+But during the exam, just assume overfitting. Underfitting exists because that's something pretty sad.
+
+However, for the large model overfitting, we don't fully understand it yet.
+
+It's still a black card at this moment because we didn't really say so.
+
+So for the person who are interested in this, actually, I can show you a pointer.
+
+It's called a, uh, over parametrized. So which means you can say so over.
+
+Parameterization occurs when machine learning model possess significantly more
+
+learnable parameters and the degree of freedom technically required to fit that data.
+
+However, this type of things are now working quite well, and it's an open research question.
+
+Uh, we don't exactly know what's going on for the overfitting and etc..
+
+Uh, so that's a so I'm going to leave this as a open reading.
+
+But again this is not in the exam. So so don't worry too much about that.
+
+Uh have far more parameters, but still much to generalize well on same data.
+
+So there's a paradox. Uh, that's a that's a part for large models.
+
+Uh, anyway, just during exam, just, uh, let's take in this classical underfitting overfitting paradigm.
+
+Uh, and, and the separate thing is that a separate thing?
+
+During this general machine learning or classical machine learning is, uh, there's something called a variance and a variance and a bias.
+
+We didn't cover too much about this during the lecture. But as a quick example, I'm going to mention here as a review, but also as something new.
+
+The reason we're matching is that many, like old school interviewers,
+
+may still ask this type of questions like, what's the variance and bias in the machine learning?
+
+And what's the relationship to overfitting and underfitting? So I'm going to give you some quick examples so that you get a quick sense.
+
+So basically, uh, so, so basically, uh, this is a this is a.
+
+This is what happens as an example. Let's say you want to train your machine learning model.
+
+However, you can have multiple sets of the independent training data, which means D1, D2, D3 and D4.
+
+You can fit the same machine learning model and make the same prediction on the new data x0 and again this d1
+
+d4 for sets of the training data draw independently from the same source and and what's variance and the bias.
+
+Uh so so so so so so so so this is, so this is a, this variance actually a monitor or calculate spreads about the repeats.
+
+For example this is d1, d2, d3 and d4 and prediction x0.
+
+You will say for this. For this recipe a zero is relatively more concentrated.
+
+So you can say the means around six and the standard deviation around the prediction are pretty small.
+
+So they're pretty concentrated.
+
+And and if you if I train a separate model I mean this is a like a machine learning machine learning model B you will say they have a large spread.
+
+This is a D1, d2, D3 and D4 and the mean equal to ten.
+
+And however they have a so so basically if you take the mean standard here, however you can say the spread is extremely large.
+
+So which means for the second one the variance is large but the bias is relatively small.
+
+But for the first one the bias is a small.
+
+However the variance is, the bias is large and the variance is small.
+
+Uh, so so so if so, if if this is our target, you will say uh, so if this is our target, for example, the x0 is supposed to be equal to ten.
+
+You will see this is a model A, they are pretty certain, but they are wrong.
+
+So basically they centered around six I mean and with a very small spread.
+
+However they missed the target. But for the second one they actually the the center is around the target.
+
+However, you know, they actually spread out. So each each of them are wrong, but each of them are wrong.
+
+But if you take them altogether, they are getting closer.
+
+But for the first one you will say, for example, this is a D4 is actually quite close to ten, right?
+
+Like a D4 is closer to ten than any other D1, this model B or any other points.
+
+So you will see in total look like they're wrong, but they're not really far from the target as a group or even as an individual.
+
+So this is the properties of the general machine learning model of the variance, the bias, for example,
+
+for this model A, which means it has a higher bias because it's actually far from the target.
+
+But the small variance, which means they actually concentrate well around each other.
+
+The spread is small, but on the other hand, for the model B they have a larger variance.
+
+But they have a story, they have A, they have a larger bias, they have a larger variance.
+
+You will see they spread a lot. But the bias is relatively a.
+
+But they also missed the they didn't miss the target as a group but they spread out.
+
+So so so this is a so this is how things are actually connected to variance and bias and overfitting and underfitting.
+
+If we take if we take this example, this model as example here.
+
+So let's say when you have, when your model getting more and more complexity and you describe your training data,
+
+well your variance is getting slower, lower and lower because now there's less uncertainty in your prediction.
+
+However, you couldn't generalize well because you just like your bias is too high and you over concentrate.
+
+But in the early stage, in the early stage, let's say your model is underfitting.
+
+And if you have multiple models, you just make random, you know, predictions.
+
+And maybe on average they are okay. However, look at each of them.
+
+They are pretty missing the target.
+
+So, uh, so it's a we don't have a, you know, a deep question on this at all, but let's just give you a general sense.
+
+But if you don't, uh, if you don't say this as a fundamental center, don't worry too much.
+
+It's just like a general property of the machine learning.
+
+Uh, again, as a quick summary for this, as a quick summary for this, uh, training validation test,
+
+everything I want to mention like that when you're training and validation errors are both high,
+
+which means your model are not, uh, well trained, is still underfitting, and you want to keep training, and you just want to add more capacity.
+
+Do more training. However, when your training is low but your validation gets higher, which means you're overfitting.
+
+You want to do this getting more data to the regularization and use a simpler model.
+
+So basically this is underfitting. This is overfitting. Sometimes people are taking the average of the multiple models.
+
+That's that also.
+
+That's also a good way to to reduce the overfitting because each model they're different and averaging across them can reduce the model,
+
+can improve the model variance and reduce the model bias to give you better results.
+
+Uh. Um, and next next point we talk about is called the accuracy or the evaluation metrics.
+
+So so given this is the example you have a this is a this is an inspection data.
+
+You have 1000 parts and 20 of them are defective.
+
+And it was only 20 only 2% of the data Oh.
+
+It's not. Yes. It's only 2% of data is actually defective.
+
+And if you just calculate the accuracy, it's actually if you predict everything's good, then the accuracy is as high as 98, 98%.
+
+So which means it doesn't make sense. Right. The reason why the accuracy is not good, for example, or matrix is because it's not a balanced data.
+
+If if 50% of data, if 50% of the parts are defective, then 50% of the things are good.
+
+Then accuracy is a very good evaluation matrix. However, in this extremely imbalanced setup, a predictor predicted predicted accuracy or accuracy.
+
+It's bad example. You need to do something. You need to use some other metrics.
+
+And this was a slide block two. And we introduced a multiple evaluation metrics including accuracy.
+
+As I mentioned we also got a precision recall.
+
+And what's precision is basically something called the true positive and divided by the true positive plus false positive.
+
+In example, this just means if after you make the prediction after the true positive,
+
+which doesn't mean when you predict something to be less defective and is actually defective,
+
+then this is the number of the true true positives divided by the actual.
+
+This true positive true positive true positive, which may you predict as a positive and it's actually positive.
+
+The false positive will just mean you predict as a false positive. But it's a it's a false one.
+
+It's not.
+
+It's more used like it's more used in this healthcare setup saying when you predict someone carries certain disease were more likely to get a disease.
+
+The first false positive just means this person doesn't really have it. So which means that's a false positive.
+
+Uh, and recall just the mean true positive divided by the positive examples.
+
+And, you know, It's just formulas.
+
+And we also got a few calculation calculation examples here.
+
+I'm not going to go I'm not going to go through them.
+
+And you can review the slides later due to to really check out whether the number makes sense.
+
+If the if the number doesn't make sense, you can ask a GPT or post on Piazza or somewhere.
+
+Nowadays they're doing this job really well. Uh, so so so the reason why we mentioned this is because in real world,
+
+when you're choosing evaluation metrics and there's multiple choice like including accuracy,
+
+precision, specific recall and specificity, and each of them having some certain calculations.
+
+And you want to make sure you choose the right one. For example, as the data is when the data is imbalanced.
+
+If you choose accuracy, that's a bad choice, right? Because this will give you a this will actually give you uh, misleading results.
+
+Um, anyway, uh, you can.
+
+You can look at this, uh, later. Uh, we also covered something called the k nearest neighbor.
+
+Uh, for example, the k nearest neighbor.
+
+If you recall that figure, you have multiple points, and you want to understand what's the one nearest neighbor to nearest neighbor.
+
+The third one and the woods are corresponding classes. Right. Like if k equal to one.
+
+And what's the label for my for my current sample that would be purple.
+
+And if k equal to three that would be purple as well because you've got two purples then one orange.
+
+And however if I just like expand my neighbor range to five, it will say okay, I have a five.
+
+Our amount is five, five neighbors, three are orange and two are purple.
+
+So my label should also be orange. So basically, uh,
+
+everything is sorted by the increasing distance of the neighbors and you just do the majority vote across different number of the neighbors.
+
+Um, it's uh. It's extremely simple algorithms, right?
+
+Like, uh, first you design, uh, what's the number of the neighbors you want to look at?
+
+And what's the specific metrics you want to use to compute the similarity among the neighbors?
+
+And during the training data, you just store all your training data.
+
+And when you have a new sample, you just calculate the distance or similarity between your new samples to each of
+
+the stored training samples and find the neighbors and then do the majority vote.
+
+Uh, it's a very straightforward. And you just need to design different distance metrics.
+
+For example, Euclidean distance, you can use Manhattan distance or whichever distance.
+
+It's all just changing changing the way. It's just changing the way your your your your, you know, calculated neighbors.
+
+Right. Like, uh, it's just like using different metrics to understand who's your nearest one nearest neighbor to two nearest neighbor.
+
+Three nearest neighbor, and etc. cluster is also closely related to k nearest neighbors, and it's a.
+
+It's also unsupervised learning task, which means give you a lot of samples. Can you actually study them into different clusters.
+
+And it's unsupervised, which means you don't need to provide any labels in the beginning at all.
+
+It's a useful when you want to generate, you know, kind of client profiling and understand some like eh,
+
+internal characteristics and natures of the data.
+
+That will be very useful for the clustering and and the k means just mean the k means so so so the general review for the for the k means will be uh,
+
+this is initialization. Let's say you want to use your student data, get three clusters and you you initialize three random,
+
+you know, A cluster centers red, blue, red, blue and green.
+
+And then. Then you first put out your existing samples into the into into these three clusters.
+
+Like maybe this is closer to the, you know, you got this initial sort out for your clusters and then you recompute,
+
+uh, you recompute, uh, you know, the distance to, to then you will compute the center of different clusters,
+
+and then you reassign samples to different clusters, which means it's iterative,
+
+which means you just keep recalculating the centers of the clusters and the assignment to different clusters.
+
+Then you recalculate the center of the new clusters. You just keep doing this to understand to to update your centroid of the cluster.
+
+Uh, so uh, so there will be some there might be some simple calculations saying, uh, you can still bring your calculator.
+
+Last time I said you shouldn't bring your calculator because, you know, there might be a hacked version that you can have your GPT on the calculator.
+
+Uh, I'm not kidding. Search eBay. You will see something like that for telegram.
+
+I was shocked when I first realized that, but, uh. But because the calculator is very small, right?
+
+You only have a very small screen. Even you type very fast. Uh, you may not get it.
+
+You may not get enough response or token or whatever.
+
+I highly doubt a calculator processing power can give you enough results.
+
+Uh, and we also have a T as a proctor, so don't worry. I will have a.
+
+So they will work around. Uh, so. Yeah.
+
+So so so so so you can still use the calculator? Um, yeah.
+
+I will leave some examples here. You can check. Uh checkout line.
+
+So the first part of the review is just to run this classical, uh, machine learning.
+
+Recall we talk about this training, validation and test data.
+
+Split and continuous. Neighbor. Decision tree. Overfitting.
+
+Underfitting and clustering.
+
+So there will be some questions around it, but that won't be too many at all because the core of the this course is around the,
+
+you know, forward computation and is a around deep neural network, right.
+
+We are going to talk about how the structure,
+
+the structures of the deep neural network are convolutional deep neural networks and some basic calculations for understanding.
+
+So this is the slides. When we first talk about general deep neural networks you have the training data.
+
+You go through multiple layers and then you have the output layer.
+
+And in the middle you have this uh, you know activations and which means nonlinear activation.
+
+Uh, recall that the if your each of your examples is a 28 by 28 pixel images, if you just flatten them, that will be 784 features.
+
+And uh, so which means let's say you have a, let's say you have 128 neurons.
+
+Then the weight matrix is for the layer one, which means the layer one here,
+
+that will be 784 times 128, which means simply input times the number of the neurons here.
+
+And and after this and after this and after this layer, you get output as one times 128.
+
+Right. Because each of the neurons get output and the output becomes the new input to the next layer.
+
+So which means let's say if the next layer is 228, which means you get this, you get this 100, you get the weight matrices here will be 128 times 128.
+
+Because, you know, it's a fully connected. Each of the neuron goes to all the next layers.
+
+Each of them go to next layers. So which means. So that's why it's exactly 128 times 128.
+
+We also got some very simple parameter calculation to to help you understand the structure.
+
+Learnable parameters in the dense deep neural network. Dense just mean everything is fully connected.
+
+And you will say you have two inputs and have three hidden units.
+
+And so, so and most of the time you get a bias.
+
+We're going to mention the bias if there's one so bad is just the mean. You just need to plus the bias or something.
+
+So in this case it's very simple right. Like how many how many things do we have.
+
+Two times three. Which means you know for layer one you get two times three parameters plus the bias.
+
+There will also be three bias. And then you get three three, three here go into y and that will be one times three equal to three plus one bias.
+
+In total you've got certain parameters. So there will be some like a simple examples.
+
+You can you can look into uh in the in this channel dense deep neural network.
+
+We have another separate Separate focus or outline.
+
+We want to mention this non-linearity.
+
+Uh, so so so so so for example so for example here's a so here's a so here's the simple thing like for two layers right.
+
+Like this is from x to y you have one layer another layer.
+
+And let's say uh let's say uh uh, if you, if this, if this is a so this is a calculation for the first layer output.
+
+And it goes through the transformation of H. And then you have a w2 h plus b2.
+
+So basically the output of the first layer becoming the input of the second layer.
+
+So you are y equal to uh, if you, if you fully expand everything, if you fully expand everything your y equal to uh W2, uh w1 plus W2, blah blah blah.
+
+So which means if in this case it will say if, if this h if there's no non-linear transformation here,
+
+everything is simple linear functions we're showing here, everything will collapse.
+
+And because basically. Basically if you have two layers, the wires do equal to w2 w1 times x and you will see.
+
+W2 and w1. After this linear transformation it's still a matrix.
+
+It's still linear. So which means if this h doesn't go through any.
+
+Nonlinear transformation and you expand you expand everything.
+
+This will collapse to a linear function. So without the nonlinear nonlinearity between the layers of this linear layers will just collapsing.
+
+Would there be equivalent to a single single layer.
+
+And so that's why we want to prevent.
+
+So that's why in deep neural network we add this nonlinear transformation which means in this case that will be a ReLU function right.
+
+This is a ReLU function. And you have the first layer. You have a second layer.
+
+Basically the first layer results will be put into this ReLU function which is
+
+taking the A the negative part will be coming zero and the positive side will be.
+
+You know this. This is the first layer input becoming sorry the first first layer output.
+
+W w x become an input of the second layer. So without this non-linear transfer transformation everything will be linear.
+
+So this is actually the same thing as we're showing here.
+
+It's just like another separate illustration. So without this nonlinearity everything will end up into linear classifier again.
+
+Uh we have some we have some like uh illustration or simple calculation.
+
+Uh, you will you can do this offline. I'm not going to go through it, but uh, but the key thing is that, uh, this gives you the general understanding.
+
+For example, this is a this just means the weight on each of this neuron and z1 here,
+
+z1 here equal to one times one plus two times .05 and minus n plus bias bias.
+
+Here is the point. -0.5 and you get 1.5.
+
+Here are the Z1 but Z1 need to go through the nonlinear transformation.
+
+The ReLU function goes through 1.5 is 1.5 because the negative part turns to zero and the positive side just stays itself.
+
+So we're just showing you some calculation. And in this way you can you can, you can do some quick calculation on and understanding the structure.
+
+And and finally plugging all these numbers you will get this predicted y hat.
+
+And for example in this case if you do the calculation the y hat is equal to one, equal to one and the target is equal to two.
+
+And then you need to calculate the loss function.
+
+If we gave the loss function here, if we give the loss function here as the L2 loss I think I just wrote it somewhere.
+
+But anyway, if this is L2 loss,
+
+if this is L2 loss then you just use the y hat the predicted value minus the the the the ground truth value taking the square.
+
+And that's the L2 loss. You get this loss equal to one.
+
+So this is a simple illustration of the forward process right.
+
+Like you you do this calculation with matrix dot product nonlinear transformation.
+
+And finally you calculate the weight of calculate the final product y hat and calculate the loss by a.
+
+This is L2 loss which means you know the difference squared difference.
+
+Um and we have this activation functions as well because recall this after you get
+
+this after after you get H1 you need to apply the nonlinear transformation here,
+
+which in this case that's ReLU right. So we talk a few different activation functions.
+
+And ReLU is always the classical examples. We talk about uh in this case uh Uh, right.
+
+Yeah. It's just a quick recap. And, uh, so that you remember this format is a value function.
+
+Um, and then we move to the convolutional convolutional deep neural networks, and they have this,
+
+uh, learned kernels, uh, recall what's the convolutional deep neural network?
+
+You first have this, uh, input images like, let's say 32 by 32 by three.
+
+This will just mean the channels, uh, red, blue, green. And usually most of the images are three channels.
+
+But of course, sometimes they've got more channels. Uh, it's not unusual.
+
+Um, convolution just means you initialize this a filter.
+
+Let's say this is a five by five by three filter. Uh, you just, uh, you just simply.
+
+And for each of the filters, they got their, uh, they have their specific numbers and their corresponding, uh, weight matrices.
+
+So basically weight weight is what you're learning around this convolutional layer.
+
+Layers are on this on the filters.
+
+So. So so this is a five by five by three filter.
+
+And and uh what happens here will be you slide it through right.
+
+Like you this is your future. You do the dot product of the current future numbers with the images.
+
+And then you move to the next one, next one and next one. So so so you convolve or slide over all the spatial locations.
+
+The reason why convolution layer works is because we believe for the images have this a spatial relationship.
+
+For example, if you look at images and the the adjacent pixels they should share something in common.
+
+So that's why you can summarize. You can largely be things can be largely compressed through these convolution layers and convolution layers.
+
+You convolve or slide over all the spatial spatial spatial positions.
+
+Sorry I didn't expect the review can be such a long thing, but as a good review, you start.
+
+You start. Recap what you're learning. The first first part of the thing.
+
+But I think I will stop in one hour because I have something new to discuss.
+
+So which means next lecture, I really need to finish out the review.
+
+Um, so basically I will review the concepts and I will leave these questions to you.
+
+You can check offline because nowadays you have some strong assistant from a cloud or two.
+
+Yeah I mean I'm not saying that education is not important.
+
+Education is still important because however however, this transform how we are doing the education of.
+
+I'm still being optimistic. At least the semi optimistic about it.
+
+Uh uh, yeah.
+
+One random thing is like uh, recently, recently,
+
+unless there's a there's a advocate saying people need to slow down the research, which means not nowadays.
+
+People are just doing research too fast and there's a great number of the reputable scholars.
+
+They just emphasize saying junior scholars need to slow down.
+
+You shouldn't publish that much of the money of the paper. And actually the backfire pretty bad, which means junior, junior,
+
+junior researchers say now you are established and you don't want people to publish more.
+
+It's just like a as a fourth rounder, you are saying, everyone stop now.
+
+It's it's not fair.
+
+So, so so now AI actually provoked a lot of, uh, you know, new thinking and controversial things, how this will transform education.
+
+We are not sure yet. And we do have this a lot of like a lot of meetings on how sex education should change.
+
+But the answer is there is no answer. One reason is because, for example, if we want to change a syllabus of a course or get a course approved.
+
+That will take two years or something. And what happens will be, for example, today we propose a course on genetic security.
+
+I just use as an example.
+
+And I put some like a paper through a syllabus or outcome in that two years later it's approved and this field is totally changed.
+
+So it's weird. It's, it's we need really fast, uh, actions in education as well.
+
+But I think another thing about the flexibility in education is that many things we covered in this course are not originally designed 20 years,
+
+ten years ago, at least in the syllabus we can adapt. It allows us to change 2,030% of the covered knowledge in the lecture.
+
+So which is great. Uh, back to convolution. If you recall where we slide, you can have multiple convolution layers, right.
+
+Which means even for even for you, you don't necessarily need to have like one convolution layer.
+
+You can have a multiple. So which means you add more complexity or the capacity to the to the convolution layers.
+
+In this case you get the six layer six filters, which means you you can you can,
+
+you can actually, uh, you know, six times more parameters in the models.
+
+Uh, and each of them get some specific, uh, dimensionality, uh, so that you can.
+
+So this is a so, so, so this is a quick examples.
+
+And you potentially want to, uh, you know, take some notes when you're doing the exams about the certain numbers.
+
+For example, let's say if you have a image and the original original image size is uh, this is a simplified example.
+
+It's usually for example, nine by nine.
+
+But I'm just showing you one dimensions like let's say the one dimension n equal to nine, which means originally your image size is nine.
+
+And the padding padding just means how much of the how much of the pixels you need to add on both sides of the images.
+
+So which means in this case p equal to one, which means you add a two zeros to it.
+
+And the kernels that just mean your future is three by three by three.
+
+But this is a one dimensional case, which means your filter is three.
+
+So which means each time you just like a slide on three pixels and the stride equal to two, which means you are going to jump like two positions.
+
+This is the first. So this is the first slide. And you go two positions. And let's say one two okay.
+
+You start from here, do another three and then jump to position and do another three.
+
+So you get MPK which means the using these numbers you can really calculate what your final output size.
+
+And here will be some examples. And you can also expand.
+
+You can you can you can try to do some calculations. It's very simple numbers.
+
+You just like plugging these things. But we want to use these numbers to show you how the how the convolution layers are
+
+slides through the slides through the images and what's a fine output will look like.
+
+So all this simple calculation is not for toucher people.
+
+It's more about understanding what's the convolution, what's the parameters, etc. regarding the parameters, right?
+
+Like let's say you have three convolution layers here. Each of the filter got nine pixels the nine positions.
+
+And in this case you got a this is a filter 1233 by three by three you got a 27/8.
+
+These weights are weights plus one bias equal to 28. And you have a second filter which means another 28 learnable parameters.
+
+And in total you get 56 parameters. If you have two filters or if you have two filters like this and each of them.
+
+So it's very simple just like calculate each filter and plus one bias.
+
+Uh, so uh yeah. So you will, you will see some of this, uh, calculations and you can do it uh, offline.
+
+Uh, right. Um, adding filters.
+
+Yeah, it's a sample question. We'll give you the answer as well. Uh, a separate thing we talk about is the pooling, right.
+
+We call after the convolution layers. You can add a pooling. Pooling is not a learnable.
+
+So there's no learnable parameters in pooling. In this case the max pooling.
+
+It's also got a two by two feature. So 1156 the max will be six.
+
+And the 2478 will be eight. And this will be three.
+
+This will be four. So you got after the pooling layers you get this results.
+
+And there's no learnable parameters. And it's a invariance to the to the shift.
+
+Right. Like whatever it's 115 6 or 1 516. As long as you within this feature the output will be stable.
+
+It's invariant to the other change. But one thing to remember is that max pooling is not linear.
+
+So which means max, you and max will not equal to max you plus v.
+
+So which means uh, so which means instead of in certain cases it's not a, it's not a, it's not a, it's not linear.
+
+So which means it's a max pooling. Also add a non-linearity to the convolutional deep neural network as well.
+
+Uh, I'm trying to say whether should I still cover this for next time?
+
+Uh. Yeah, I think I can cover this.
+
+And then we're going to come back to what we discussed for the new content.
+
+Uh, so so, so, so after the convolution layers, uh, so after convolution layers,
+
+we're going to talk about we're going to defer the sequential modeling to,
+
+to attention and Transformers because they're uh, that's more like a they're, they're, they're like one of the blocks.
+
+So. So after the channel deep neural network and the, uh, convolutional layers, you have you get architectures.
+
+The question will be how to do this backwards. Right.
+
+Like we all talk about the four forward pass. Then the backward will be a calculated loss.
+
+And do the gradient descent and do the updates. The general process is that you trying to calculate your loss function first using
+
+the predicted predicted score with the ground truth labels on the training data,
+
+and then backprop back propagate using the chain rule and doing some local derivative.
+
+And finally, uh, you go through this, uh, you update to your local weights and finally you just keep doing this.
+
+You just, you know, it's a it's you just keep doing this. But in the, in the middle, you need to know the optimization process,
+
+which means you need to compute the gradients and know how to stably update your model weights.
+
+Uh, so so so this is an example. Um, okay.
+
+So so so so so regarding uh, I'm going to jump some, I'm going to jump some of the examples, but just this one will get confused.
+
+It's just mean the loss function sometimes we usually don't use a stop loss function, right?
+
+Like a step loss function just mean it's either 0 or 1.
+
+It's not a differentiable, it's a. So it's a bad choice.
+
+But usually we use some differentiable differentiable loss, which means for example,
+
+this L2 loss is differentiable because you can take the derivative of it and the curve is smooth.
+
+So because if you don't have the differentiable loss function, you couldn't use the chain rule to do this derivative.
+
+A step function. As an example, the the derivative at this point zero is undefined.
+
+You couldn't really do the chain rule for it.
+
+So this example just to show you the loss function, there should be a little better to be smooth or a little better to have a different.
+
+It doesn't need to be smooth. They need to get to the they need to be differentiable.
+
+When you are doing this chain rule. So that's a that's a key thing we are saying regarding the chain rule if you remember,
+
+once you have the loss function, you want the derivative, you want to. You want to calculate the derivative backwards, right?
+
+Like you it's like a for example, the this uh, derivative of the uh regarding the loss function regarding x, y, z.
+
+In this example, you will be, you know, with regard to q first, which means q the intermediate step and then the q divide or something like that.
+
+So it's a good example. You can also show you some of the examples here.
+
+It's a very simple regression which means a loss function. This is a this is a z equal to j x j x j.
+
+So that will be where z. So basically that will be the function here.
+
+And the h function I mean the nonlinear activation is also ReLU.
+
+And the y is equal to this is v1. This is v2 v1 h1 v2 h2.
+
+It's just the same example. The loss function is L2 and you have the full information here.
+
+And we'll show you some full process to to do this again.
+
+Uh, if we really do this, uh, nothing will be more difficult than the L2 loss function.
+
+Uh, it should be, uh, it should be extremely simple thing.
+
+And, uh uh uh, you can you can check out this example.
+
+If you can figure out this example, I think there shouldn't be any, uh, sorry.
+
+I think this is too complex, but I don't think that will be in the exam.
+
+Again, the exam is just 50 multiple choice questions. And if you're lucky enough, you still get 25% of the chance to get it right.
+
+If you don't know how to calculate, uh. And the exam will be, uh, two hours, and I think you must have some students,
+
+or you must have some friends who took the earlier version of this before. So they should have a very positive review for the exams.
+
+So don't worry too much. Uh. About it. We have more examples regarding chain rule in the hidden units.
+
+I'm going to jump this. I'm only talking about the concepts.
+
+So during the chain rule there's one thing called data loop, which means not necessarily that there's a there's a vanishing gradient,
+
+which means we call in a very long chain of the calculation of the gradient, if any points, you know, getting smaller and smaller values.
+
+Finally, finally the value will decrease and it's getting closer to zero.
+
+And you're going to lose your gradient. So that's a that's the examples of the.
+
+So that's the examples of the data loop.
+
+So we need to actually fix this. So that ReLU is a one issue right.
+
+Like in this in this in this large chain in this in this in this chain rule certain like gradient becoming too small.
+
+And finally you lose the gradient and you lose the changes to your gradient.
+
+But another big thing is that you are getting some of them becoming too large and getting larger and larger.
+
+This is the explosion of the gradient. So either things are either of them are pretty bad.
+
+And so therefore there's a so there's an issue for fixing this when it's called a.
+
+So this is showing you the vanishing gradient right.
+
+Like we keep saying this for the sigmoid function the response range will be -5 to 5 something like that.
+
+Besides this range like the gradient equal to zero. And in a large chain rule you almost get no gradient update at all.
+
+And and so so so so so one fix is using some residual connections or changing your
+
+but but on the other way another big issue is that there's a gradient explosion.
+
+So which means in the long chain rule in a very long chain rule calculation, the certain part of the gradient will become too large.
+
+You need to do the gradient clipping, which means you actually normalize this into a smaller, smaller range.
+
+Uh, something like that. We're just showing some, you know, illustration here.
+
+Uh, there's also some simple examples. It's more like if we give you the formula.
+
+Can you plug this into it to do the gradient clipping? Uh, it's a it's a it's very straightforward.
+
+Um, okay. For the older review, I think I would stop here because these are just more questions than the next week.
+
+We're starting from this half point to start to talk about stochastic gradient descent.
+
+Uh, it sounds like it sounds like we have some of the calculation, but don't worry, it's more about just, uh, because, you know,
+
+as an example, where the calculation is more for showing you the dimensionality than other things, you're you're allowed to use a calculator.
+
+But again, uh, don't use the GPT enabled calculator.
+
+Uh, Gemini enabled is also disallowed. Like, uh, and, um, Yeah.
+
+We won't specify any, uh, specific, uh, configuration of the calculator because I'm not getting sponsored for that.
+
+Uh, okay. Uh, we still need to cover something new.
+
+Right. Because we, uh, we were, uh, quite behind.
+
+Uh, this is we're getting behind. It's not because of you.
+
+It's because each year I add more content to it, and it becomes longer and longer and longer.
+
+I need to speed up and speed up all the time. Um, yeah.
+
+At certain moments. I don't know what to do this, but we will see.
+
+And many people next week will have one professional coming from autonomous driving industry.
+
+Uh, my collaborator, uh, rolling who is coming? And the next week we have a startup in doing, uh, security, uh, research agent security.
+
+Uh, now, I try to, compress their talk time so that we have a.
+
+But anyway, I think people like to learn more about this industry or general careers in other than automated machine learning or whatever.
+
+Sorry, it's just loading a design. I think that slides on a separate computer on this one.
+
+So it's, uh, it's not. It's loading. Uh. Originally, originally, even before we jump into the block.
+
+It's actually in block seven. I still have a one part I haven't finished, which is called automated machine learning.
+
+So which means given your deep neural network, how to choose the hyperparameters,
+
+but that one is really a little bit theoretical, I think I will defer it.
+
+And as an optional thing, I think we're still going to cover the primary architectures before jumping to this more advanced Topics.
+
+Sorry. Maybe I need to stop everything.
+
+I need to first quit. Okay. I don't know people, but I never report this crush thing to anyone.
+
+Um, I think privacy will be a big thing nowadays.
+
+Okay. Um, okay. Uh, in this lecture, we're in this block.
+
+We're going to cover a series of the new architectures of the deep neural networks.
+
+And, uh, it's on the other hand of the it's on the other hand of the what we learned in the first seven blocks.
+
+It's about generating new samples. I mean, it's different from general large language models.
+
+It's they're doing something different. But large language models are largely motivated by this, uh, Generative models as well.
+
+A large model is called generative AI. However, five years ago, the generative AI actually referred to this to refer to this type of the models.
+
+Um. So in the first part of lecture, sorry, in the first part of this semester we learned how to classify samples, right.
+
+Like if you remember, uh, we try to versus mammals, okay.
+
+We're trying to classify images through the classifiers, for example to classify their colors.
+
+However, one question is that how can we really generate something from the machine learning models?
+
+That's a vice versa. It's not necessarily vice versa. It's more like a, uh, this different format, right?
+
+Like, uh, if I, if I, if whether I can actually create some new samples rather than just like predicting the class label.
+
+And here's the, here's the general side for it.
+
+For example, if I have a lot of training data and many of them are red flowers and some of them are yellow and quite a few are white flowers.
+
+So this actually gave me the general distribution of my data, which means by nature most of the most of these flowers should be red.
+
+So with that in mind, when I do the generation, it's more likely I'm going to generate the red flowers.
+
+So so so you can actually. So so that's a it's not a change even for the large language models right.
+
+Like because everyone's saying large models are just like predicting what's the most probable for the next token.
+
+It's also based on some probability where the maximization of the probabilities of the generation.
+
+It's okay. It also makes sense because the generation should follow certain rules.
+
+And this rules sometimes just is a frequency. And so therefore.
+
+So therefore. So therefore one question we want to really have is a like a sorry this is a let me say What's a good example to show here.
+
+Okay. So so so here's the thing. So before you say in the color, many of the many of the before you've seen the color of the flower,
+
+uh, you know, the probability of the prediction might be the same.
+
+However, when you say in part of the, uh, when you say in certain of the information you get a,
+
+you are moving to something called hidden stealth or hidden hidden hidden hidden hidden latent variables.
+
+I'm going to explain this later, but don't worry about this too much.
+
+And before we're even talking about the generation, I want to give a quick, quick recap for the Gaussian distribution.
+
+If you don't remember, the Gaussian distribution, look like this. It's like a bell bell shape and the center is a mean.
+
+So this this is for example this is a Gaussian distribution. I mean equal to two.
+
+And this is also got something called a standard deviation which means how it's more like a spread of your Gaussian distribution.
+
+If the if the sigma is really huge for example. So which means with with.
+
+With a small standard deviation you have this will be.
+
+This will be something shaped like this with a very large standard deviation let's say standard deviation equal to one or like two.
+
+So this will be more spread out. It's more like a flattened version.
+
+So. So with this in mind uh, we can use the two numbers to, to define a Gaussian distribution which is the mean and standard deviation.
+
+And in this case a and most widely used is a normal distribution which means you have
+
+the you have a mean equal to zero and the standard standard deviation equal to one.
+
+Uh, so this is a Gaussian distribution because in the later stage we're going to use the Gaussian distribution for for generation.
+
+Uh, now now the question will be uh, now question will be let's assume we can really do some generation,
+
+but for now I don't need to worry about how to generate, let's say I have a two generate, I have a I have the same generator.
+
+I have some magic to generate some flower images. And the thing is that using different.
+
+All I want is that using different inputs and the same generator will give me different generations.
+
+For example, this will should give me a red images and I should start a red flower.
+
+And this give me a yellow a yellow flower, but it still goes through the same generator.
+
+But how? How can actually you know by changing this input data here Z to vary my generation and if possible can really control the generation.
+
+That would be that would be great. And so this gives us this.
+
+This gives us the first part of the lecture on something called a generative adversarial network.
+
+So so it's a specific it's a specific type of the deep neural network architecture.
+
+For generation. It was popular roughly. It was actually popular roughly ten years ago.
+
+And uh, and by that time it dominates the entire generation.
+
+Fields. And there was no GPT by that time. And this is what we learned.
+
+When I was a student. So so, so generative. So so generative adversarial networks are the prohibitions Gan and Gans extremely simple.
+
+It has two parts. So basically the two parts will be the two parts is the one part is called generator.
+
+Another part is called discriminator. And how to do this training that will be also be two parts.
+
+You have this real images in your training data. And you you have some like a generative even generative generated images using some random vectors.
+
+You don't need to worry about this for now.
+
+Like, let's think there's a magic that if I just plug in some random numbers into the generator, it will give me an image.
+
+And the discriminator here just want to discriminate. This one is a real one and this one is a it's a it's a it's a it's a genre diversion.
+
+So basically. And finally they gave the game a score on whether this image, the input data is a real, real image or not.
+
+The D just trying to learn distinguish two different sources.
+
+So so so so you can say the overall goal is that you just keep adding.
+
+You just keep training through this real images and the generated images and your
+
+discriminator trying to give the score to distinguish two different sources.
+
+So that will be the general idea for the for the Gan. Uh, so why why is this even work?
+
+The common sense is that if my generators are strong enough, my discriminator can no longer tell the difference.
+
+Which means finally, I learned the real distribution of the images.
+
+So that's that's a core motivation, which means so and this also at a because because because other than because if you don't
+
+have this a generator but you just simply trying to mimic every single training data,
+
+uh, what happens will be you really don't have the ability to generate new images.
+
+The generators are starting from very scratch or very like a, like, random places.
+
+But gradually, if it's able to really generate the images, which the discriminator couldn't tell from the real images,
+
+which means the generator g actually learns the real distribution of your underlying images, that will be the core ideas.
+
+Uh, and uh, and the reason why why, why such a setup also works is because when you're really trying to directly say,
+
+okay, I want to learn how to generate flowers or any images or whatever, it's very it's very it's very challenging.
+
+Right. It's a high dimensional complex distribution. Usually people couldn't couldn't do this easily.
+
+Uh, so therefore, so therefore. So therefore what they really try to control that.
+
+What if my input is just like some random Gaussian distribution data or noise and then goes through this Uh, you know, generator.
+
+Then finally, I can generate images. Even the real training images couldn't tell.
+
+Uh, so the general process will be the following.
+
+The input of this deep, deep neural network will be some, like, random noise from the Gaussian distribution.
+
+And and it goes through this deep Gan deep neural network generator.
+
+It will give you some, uh, it was sampled from the, uh, sampled from this, uh, learned distribution.
+
+And it will generate some images. And then you put it into, you put it into discriminator to say whether they are real or not.
+
+So it's more like it's more like something like this. It's more like a so-called a two player game.
+
+For example, if you want to make some dollar, uh,
+
+you give a first shot and you give the $1 image and the detective will just say, okay, it's not even a green one, right?
+
+So it's a far from the real. Okay. Now you learn how to make it a green one, and then saying where's the wordmark?
+
+And finally you're getting closer and closer. So basically this is a generator.
+
+This is this is a discriminator. So zero zero doing this a self enhancement or a mutual enhancement.
+
+The generator trying to make them more and more real images.
+
+The detective or the discriminator trying to distinguish however this distinguish this this a this a
+
+feedback or this a this detective feedback will help the generator to generate more and more real images.
+
+Real images, because the detective is not only looking at the the the generator, it also looks at the real images.
+
+So by looking at the different things, it will say, okay, what's the real pattern from the real images and what's the what's the what's the,
+
+what's the things that the current generator doesn't really capture.
+
+So gradually it will become more and more closer to the, you know, the real images.
+
+Therefore at a certain moment the discriminator could no longer tell it's really from a real image, or it's a generated one.
+
+So. So that's why the goal for the generator is to generate a real looking image.
+
+To fool the discriminator. And the discriminator is trying to distinguish between the real and the generated generated images.
+
+And they just keep getting better and better in each iteration.
+
+So here's a so here's the general network for it. So you can say the input for the generator.
+
+It's just it's some like a random noise. The question here will be if it's random noise how can control my generated images.
+
+The question is that they don't usually control the. At least for the vanilla version of the Gans.
+
+They don't actually care. Uh, the noise here, just like a sample from random noise.
+
+And the goal is to say, okay, whether I can generate the images similar to the training data.
+
+And you get this sample random noise and it goes to the generator, you generate some images and you also get the real images.
+
+So this discriminator will just actually tell. Which one's real, which one's fake.
+
+And you get some loss function which relates regarding to that.
+
+And uh, yeah. Yeah. The discriminator is trying to distinguish a real image from the generated images as much as possible.
+
+But the generator just trying to make the images to confuse the discriminator, which means to, to fool the, to actually fool this discriminator.
+
+Uh, so so so so so then you can say this deep neural network got different purpose or different objectives.
+
+So this one and this one they are more like competing with each other.
+
+So that's why it's called a generative adversarial neural network.
+
+The adversarial part just means they are competing with each other and they have the the final goal is it's all the same loss.
+
+Right. Like whether to tell this is from the score for whether this is a real image.
+
+Uh, This is the same loss, however. It has two components in this loss function.
+
+So let me show you this. A quick example of.
+
+This is the mean discriminator and the g domain generator.
+
+And they are not being tuned at the same time because they have this they have this a counter.
+
+They actually counter each other. The direction is different. So you have this training alternates.
+
+So the discriminator trying to learn the real flowers from the generated ones.
+
+And the generator learns to make this a flowers more real.
+
+So you know the discriminator couldn't really tell couldn't really tell.
+
+So the first step would be you want to update your discriminator loss.
+
+Sorry. You want to update your discriminator parameters. So so that so because it's two parts.
+
+When you are updating your discriminator, you fix the parameters of the generator, which which means your generator are not changing here.
+
+And you have the fake one and the real one, and you train your discriminators because at this time you really know the labels.
+
+You know, this is a fake image. You know this is a real image. And by the time the generator doesn't get updated, you only update your discriminator.
+
+And the second step is, is updating your it's updating your generators, the generator.
+
+By this time, like the discriminator parameter doesn't get updated and you just fix it.
+
+And now you just generate like a new images and you hopefully to get higher and higher discriminator scores.
+
+Right. Like which means the higher the better. Which means the discriminator is saying this is a real image.
+
+So so so so when you're updating your discriminator you fix your generator a loss.
+
+You know, you fix it, you phrase it, and then you phrase your discriminator discriminator parameters and then update your generators.
+
+So that's how things get updated. And this is a quick, quick illustration.
+
+This is a quick illustration showing you how how this during the training scenes things will be changing.
+
+And this is a so this is the score for the real images.
+
+So basically the sorry it's slightly too small.
+
+Uh so this is a blue dash. Just I mean, this is a, this is this should be the scores for the real images and uh, and, uh, okay.
+
+And the, the sorry words that data distribution, generative distribution.
+
+Okay. This is the generative distribution. And this is a whatever happens let's say the next visualization because it's easier to say,
+
+uh, all we're trying to say that, you know, with time goes by with some more training going.
+
+We hope to actually put a distributed data. Real distribution.
+
+Real data distribution overlapped with or generative, generative or generative data distribution.
+
+So finally they actually overlap. And finally the the the d of x which means it's becoming flat which means so which
+
+means the discriminator can no longer tell the difference between the real image,
+
+real image and fake. It's not a fake. It's generated images originally actually the scored differentiate right.
+
+So they can really tell the difference though as time goes back gradually, uh,
+
+your, your data distribution really overlaps with the generative distribution.
+
+And the score no longer can tell what's the difference.
+
+Uh, and, and another interesting thing or overall, since I want to mention that this, this is an alternative training.
+
+Uh, sorry. It's Alternate alternate training.
+
+Deep learning. So this is another general technique. If you're interested you can you can, you can, you can learn.
+
+Uh. So I don't know why I couldn't really, uh, zoom in, but basically, uh, alternative training just, um,
+
+usually just mean, uh, some of these algorithms, they have a different large deep neural network.
+
+You can usually maybe I can find an image which can really show this.
+
+Um. Sorry, I don't find a good one, but I try to say that for, for example, I just used a random thing.
+
+I just use a random deep neural network here to as a as a illustration, I don't know what it is.
+
+I just randomly click one. Um, sorry, why I couldn't even open it.
+
+It's a recursive click. Anyway, sorry I gave up.
+
+So? So. In many of these deep neural networks, if they're really complex and many of times you can.
+
+For example, in this case you can, you can, you can really freeze part of the deep neural network and train the other one using the loss.
+
+This is especially useful when you have one single loss for multiple deep neural network parts.
+
+You freeze one and train another part, and you freeze another part and train another one.
+
+So you just do this alternating training. So that's a trick in a deep neural network.
+
+And and here if we take a further look for this Gan, you will say, uh what's this discriminator score means.
+
+As we mentioned, just means that the prediction predicted predicted probability of whether this is a real image or not.
+
+For example, if it's from the training, this is the real image from the training data.
+
+We hope that the image is higher because this is a real image, and if it's equal to one, which means it's definitely a real image.
+
+And if we really if this is really coming from the generated, I mean from the generator,
+
+we hope that this discriminator can really tell the value is relatively small.
+
+Right. It's equal to 0.02. So it's likely to be fake.
+
+And by the end of the day, the discriminator more likely to be in the .05, because it can no longer differentiate from the real and fake images.
+
+So therefore. So therefore. So therefore. So therefore you can say how adversarial this general deep neural network is,
+
+because you can say the generator hope to generate images to make the discriminator value as high as possible.
+
+However discriminator want to differentiate the generated images.
+
+So it one's a loss function to be it want to be this d score as small as possible.
+
+So it's actually the opposite goal for the one generated images.
+
+So so so so so that's why so so that's why. So that's why you need this alternative training.
+
+Because because for this the generated images the goal for this part is to increase.
+
+This loss increases D. However the loss the loss for discriminator is to to to to minimize the D here.
+
+So therefore they are adversarial. They're combating with each other.
+
+So how to actually uh how to actually, you know, solve this issue.
+
+There is a lot of like mathematical details here, but I will try to use the visual illustration so that we will fly this through.
+
+So so if you really look into the loss function, you will say the first part trying to trying to this is trying to Uh, degenerate.
+
+This is to maximize the probability. Probability from the real data.
+
+Which means they're all real. They want to maximize this value. However, this is a discriminator.
+
+This is a this is a discriminator value generated from the fake images.
+
+You want you then you want to minimize this part.
+
+So so so so basically the loss function will be you want to max over the discriminator and minimize over over the generator.
+
+So they're contradicting with each other. These are just like examples. And you if you want you can read this through but you don't.
+
+Uh again again the the way for this general minimax training will be you phrase uh, for for this for this type of thing.
+
+The general technique is to phrase one part and then training another part.
+
+So in this example, uh, if you do multiple rounds of the updates, you update your You know, discriminator by descending the stochastic gradient.
+
+However, you can say you're updating the discriminator only.
+
+There's no there's no generator. Here is theta D. You're just doing this for it.
+
+And you just use the generator as it is.
+
+You don't change anything. This was so in this step the generator is frozen.
+
+And then you you start updating your generator parameters.
+
+And now you know the discriminator here is frozen.
+
+Nothing changes. And you just keep doing a discriminator generator, discriminator generator, discriminator generator.
+
+And this is a minimax training. And uh yeah, that will be the that will be the, that will be the goal.
+
+And uh, and you know, this is a on the top part is ascending and on the deep part.
+
+On the bottom part, it's descending. So that's a two different directions.
+
+But anyway, uh,
+
+if in real world it's very unlikely to happen for most of the people nowadays that you're going to run into this minimax training issue,
+
+which because I don't know how many people are still training anymore those days.
+
+Uh, yeah. It's sad because, uh, when I was the one I did my research a few years back was doing it to train a model.
+
+But nowadays people don't need to train anything. We just like to do the prompt engineering and change different prompts and, uh, doing some research.
+
+Uh, this is getting weird. And we don't even write a code, right?
+
+Like, ever since agent and, uh, uh, originally I'm using originally I'm using some cloud resources for GPUs, not USC one.
+
+I have some other ones, and they have some like a waiting queue saying, if you like request two, 200 or 100, you need to wait a bit.
+
+And if you if you request A18 hundred for four hours, you don't need to wait.
+
+So there's a lot of like a waiting logistic. Now I just tell agent, this is my resource.
+
+This is something experiments I want to run. give me the. Give me the optimal decision.
+
+Which one goes to which? So, so. So everything's just processed by the agent, and, uh, I don't know, I like it,
+
+but I also hate it at the same time because, uh, because I always subscribe to this.
+
+Subscriptions of the agents. Um.
+
+I will fly through some of these details. It's more mathematical, but people don't need to really worry too much.
+
+Uh, all all you need to remember is that for this, uh, what's the what's the motivation for get the motivation.
+
+Many, many of the things nowadays are still motivated by this original design.
+
+So by that time, it's a very brilliant idea. So which means to learn generating image.
+
+Well, I can, uh, starting from, like, random data, random inputs.
+
+And I want to learn how these images can be generated through bye bye bye by letting the discriminator tell whether it's true or false,
+
+whether it's real or fake, and you just do this phase of the generator training your discriminator and vice versa, just like d step and g step.
+
+That's a that's it. And after this training so so what we really got.
+
+So after this training you can simply drop your discriminator at all.
+
+So all you need to get is this generator. So after you train this Gan well you can do this generated image.
+
+So basically you just give some random input to the generator to generate the images which people couldn't tell it's real or fake.
+
+Uh, so so so so this again can also work for you know, it naturally.
+
+It can work with the convolution layers and with which with whatever layers you can do.
+
+And so this is a this is many years ago, roughly ten years ago This generated by the, uh, by the guy, but.
+
+But actually, if you look at if you look closely, you will see the one big issue for this generated image of the from the gap.
+
+I'm not sure whether anyone can really tell what the gap you find here.
+
+Nowadays, people are thinking about which Taco Bell to choose, right? Today.
+
+Uh, what was my choice? Uh, anyway, I did, uh, I got my Taco Bell 430, and, uh.
+
+This time I tried. What? Container chicken soft tackle.
+
+I don't know what it is, but I just try to rush and finish everything.
+
+Uh, but again, uh, so you can say that one big issue for the Gan It's, uh uh, is this a blurry image?
+
+So if you see each of this image, you will realize they actually quite blurred.
+
+Uh, and so that will be, uh, another thing.
+
+After the break, I want to introduce would be, uh, you know, uh, recently I ran into a scholar,
+
+and he shared with me, uh, one open source he actually developed for helping the teaching.
+
+Uh, I think it's a very interesting, uh, may we may we may open for.
+
+Yeah, we may try after the break. So basically, uh, basically, uh, it's an anonymous way.
+
+Interesting. It's, uh, it's, uh, uh, sorry.
+
+It's anonymous way to people can give me the feedback. It's too slow, too fast or, uh, whatever.
+
+I would, I would try again because, um, because I really want to get some feedback and, uh, uh, yeah, I shouldn't actually show the password.
+
+Right? Sorry. Everything's recorded. Sorry.
+
+I should stop here. Uh. Right.
+
+Anyway, uh. Yeah. This is bad. This is this is this is a breach of the security and privacy.
+
+Uh, I should I shouldn't even. Yeah.
+
+As you can say, as a security researcher, many times we're just making mistakes.
+
+And so that's why, whatever the security, uh, safety design you have, it's not going to work like the humans.
+
+The most vulnerable part of this entire lifecycle. And, uh, uh, it's the social engineering.
+
+It's the most vulnerable part. Like, whatever the algorithm we have.
+
+It's not going to work. I'm really pessimistic. Pessimistic about that.
+
+Anyway, I will do that during the break. To set it up, to see how that goes.
+
+So the examples here, the examples here, just to show you, you know,
+
+you can say the one big issue for the generation of the Gan that is their blur rate.
+
+Uh, this is by nature of the of the Gan design.
+
+Uh, I'm going to explain why, but you will say all this again generation.
+
+Uh, they, they don't look very natural and they're a little bit more, uh, blurring.
+
+Uh, and even you want to count even the reasons because it's sampled from this, uh, you know, Gaussian distribution.
+
+Uh, we're going to explain why, but they're not perfect.
+
+And so that's why nobody uses this anymore. And there's also something called a called conditional uh, conditional gan,
+
+which means Other than you want to give a little bit of control regarding the generation other than generating random things.
+
+You can, for example, design. Okay, I need to. Need to make sure the generation is with the yellow color.
+
+And then you can do some generation. But but you want to make sure you know each of the time the generated images are slightly different.
+
+You will say it's actually slightly different, but they are all yellow. So which means condition on certain things for the generation.
+
+So this is called a conditional Gan which means unlike unlike traditional ones which means you actually
+
+you have some some you have some additional information which is more controllable generation.
+
+It was really popular roughly nine, ten years ago.
+
+And they have this, uh, they have this, uh, you know, give the, give the, uh, they're just doing many different things here.
+
+It's just like, uh,
+
+examples including Including including if you crop certain images and then you put things back or you design something from nowhere.
+
+So basically you try to learn design from here. And this is ground truth and this is what's the general output.
+
+And you will say they're getting closer but not everything's close.
+
+Many things are blurred. So the the blur, the blur racing is one big issue for for gap.
+
+Uh, and another big issue for this generative AI will be lack of diversity.
+
+And as you can say. So this is a real, real distribution of the images.
+
+And however many of the times generator will collapse, which means they will just give you 100% red rows or red images.
+
+Even nowadays, for the large language models, the generation can be can lack of diversity.
+
+Uh, if you remember last time we talk about we talk about that political forecasting using large language model persona simulation.
+
+You will see the assimilated persona from from large language models that are more extreme,
+
+the lack of diversity of many of the generation nowadays, even using the larger models they are also have the issue for collapse.
+
+Collapse the generator, which means, uh, unlike human beings like people are so diverse to create different things.
+
+But, you know, AI models are not necessarily the case.
+
+And so quickly talk about this again for generative AI.
+
+And again, remember this. The discriminator only exists when during the training time,
+
+which means during training time you you have it after the training is done, you just drop it.
+
+Just simply use the generator and convert the random noise into some real image, into the image generation.
+
+So that's actually why it's a generative adversarial network.
+
+Um, and then we're going to then we're going to introduce two more, two more generative AI models.
+
+One is called an autoencoder. Another is another called a variational autoencoder.
+
+Uh, but I guess, uh. Yeah.
+
+Give me a few seconds to say how long it is. Um, okay, I will I will finish the autoencoder.
+
+Then we can have a then we can have a break. Uh, sorry.
+
+Oh, okay. So so so so the second.
+
+So second generative model we're going to introduce here is called a variational autoencoder.
+
+However, if we just take out the original part we're going to talk about this autoencoder first.
+
+So what's what's so what's the. So what's autoencoder.
+
+Uh so remember for the Gan model they're just trying to uh they're trying to compete with the uh,
+
+it's more like the battle between the discriminator and the discriminator and the generator, but autoencoder taking a totally different stage or pass.
+
+So what happens is that this is the input images goes through some like a encoder.
+
+And then and then then then is like this is a compression.
+
+So you can say the shape of this deep neural network.
+
+It's from like a lot of features to smaller features, let's say in the middle, maybe it's only a few features.
+
+And then you try to reconstruct your images from this compressed representation to the original ones,
+
+and then you compute how different you compare the pixels, like how different the input data and the reconstructed images look like.
+
+So. So what's the motivation here?
+
+Uh, if if I can reconstruct my images even through the crazy compression, which means I really learn the distribution of the generation.
+
+So basically. So basically I will use another simple example.
+
+If I want to remember, if if I want to know how to draw a draw.
+
+Cute cat. But but but but so so maybe I remember there are colors there, their shape and how cute they are.
+
+Something like a key features. So even I largely reduce or compress their images into something like my core summaries or their distributions.
+
+Then then I can reconstruct it perfectly or quite close.
+
+So which means this is a very good representation or latent distribution of my input data.
+
+Again compression the intelligence.
+
+And if you can you can reconstruct from the compressed data, which means you really know what's the distribution or representation of the images.
+
+So so so therefore. So therefore this is the unsupervised approach so that you can learn the real generation.
+
+Uh so so so so so here's a so here's some examples for this, uh, variational autoencoder.
+
+Uh, I don't know. Each time when you really zoom, it's become creepy.
+
+Uh, but it's just like illustration. Uh, we're going to talk about the, the architecture or the core of it.
+
+So. So regarding the, so regarding the autoencoder.
+
+Uh, so regarding the autoencoder, uh, what happens is that you have a lot of like, input images.
+
+And you go through this, you go through this first like it's called encoder.
+
+So encoder is actually a compressed process like, uh, just like, uh,
+
+using convolution layers and other things to compress your data into a smaller dimensional space.
+
+It's called latent space or latent representation.
+
+And then you do this, you do this reconstruct using this latent space or latent space representation.
+
+You're going to reconstruct the, uh, you know, the original images.
+
+So so so so if you know the compression that, uh.
+
+Uh, we compressed a reconstruct from the compression is very challenging because, uh, because the information got lost.
+
+They lost forever. So which means you really through this process,
+
+you actually filter out the information which are not important so that you can really reconstruct the real image from it.
+
+So if you can reconstruct image perfectly well, which means during the compression you just like dropped unnecessary information.
+
+So so so this is called encoding. This is called decoding or this part is called a generation.
+
+And most recently uh, I mentioned that uh, they have this uh faster model called GV.
+
+Um, it's a, it's actually they don't have this decoding process. It's uh, they don't generate it's just like make the decision.
+
+Uh, so that's why autoencoders have a lot of different usages.
+
+We're going to, we're going to explain a bit here. So first off autoencoder.
+
+So. So this is autoencoder. And it's first of all it's unsupervised approach because your loss function is just like
+
+simply calculate the difference between your input images and the reconstructed images.
+
+So you don't need the labels. You don't need to know this is a cat image or dog image or whatever image.
+
+You just need to make sure your image one can be reconstructed and image two can be reconstructed.
+
+So you don't need to know what's in this image. And the core is to learn a low dimensional feature representation from its unlabeled training data.
+
+So which means the goal is to learn this, this one.
+
+Because if this one can reconstruct your images perfectly, which means you already learn a core distribution of the data.
+
+And so encoder that first part is an encoding which means encoder information.
+
+If we have a raw data, raw input data here and it goes through the encoder.
+
+And then you have this so-called feature space or latent feature in the middle.
+
+Let's call this a feature Z and a. And basically it's just like a multi-layer perceptron.
+
+Or multiple neurons. There's nothing nothing crazy here. And if you replace the encoder actually by the real neurons, that will be this, this shape,
+
+which means from a lot of features and compresses to a smaller number of the features.
+
+And if it's image, usually this is the convolution layers, which means you just compress the information.
+
+And then the second part is the decoding decoding which means you are going to use this learned feature space to recover the input images.
+
+So which means again this decoder is still the deep neural network right.
+
+But however you're going to from like a small number of the features to the full images.
+
+So basically your reconstruct. But again the fancy part is that if you're using limited information, you can really reconstruct the full image,
+
+which means there's a small latent representation already capture enough information about the image.
+
+And again, this is also the vice versa. Many of times the autoencoders are symmetric.
+
+So which means that they have exactly symmetric layers. But you can design different types of the autoencoders as you need.
+
+So therefore. So therefore. So how do we really learn this.
+
+Weight matrices or parameters of the autoencoder. Usually we you know represent this encoder as the theta and the decoder as theta D.
+
+It's very it's extremely extremely simple because loss function is just saying how good my reconstruction looks like, right.
+
+For example this is my reconstructed images x hat and this is my input data x.
+
+And I want to make sure they're as close as possible.
+
+So which means you just want to measure the loss function as a distance between the generation and the input data.
+
+Uh, so you can use for example, Euclidean distance or whatever you want.
+
+Let's say this is a pixel one two. For the input images, it's a .02.08.
+
+And your reconstruct reconstruct it to 0.03 and 0.08.
+
+If you use the square loss I mean L2 loss, you just calculate the distance equal to 0.005.
+
+Uh, so basically you want to minimize this as, as small as possible.
+
+The best case will be zero or equal to zero, which means you fully reconstruct your images.
+
+That will be the most ideal case. And, uh, and again, Taco Bell doesn't really sponsor me.
+
+So you can choose whatever you want in the next ten, 12 minutes, uh, before we restart at 658.
+
+Uh, yeah. And take some fresh air. I mean, uh, it's a, it's a yeah.
+
+I don't know what to say, but, uh, enjoy ten, 15 or 10, 12 minutes break.
+
+Okay, I think we can restart. And, uh, I know every time people, especially in the second part of the lecture, really want me to have a quiz.
+
+That's a as a reward to something, uh. But I don't have a quiz with me at this moment, so, uh, so so so so I don't know.
+
+Don't feel pity about it. It's a it's a it's a it's it's a game theory.
+
+But the game may never be triggered. Uh.
+
+Right. Because you already got a midterm ahead. So maybe, uh, it's brutal to have a quiz at this moment.
+
+Even even you are in the class. Uh, yeah.
+
+Because, uh, Because. Because during every break, people ask me, are we going to have a quiz today or next time or this time or something like that?
+
+You know, people are troubled by this uncertainty. Yes. If we have a quiz, would it be like a bright space thing we open on quiz?
+
+Or is it like papers handed out? It's a great scope. So people wouldn't tell whether I bring some paper back the quiz or something.
+
+It's a well, maybe that's a good question. Maybe I will bring something with me next time.
+
+Look like we're going to have it. That's a that's a that's a that's a that's not a I'm not saying that's a brilliant idea,
+
+but you know this the word is sort of it's a I think it's friendly.
+
+But also at the same time there's a Gan which means the generative adversarial network.
+
+I mean, there's the adversarial part where the combating part of the, of this word.
+
+So uncertainty is good people so that attract people keep coming to class and for some other reasons.
+
+Um, yeah. The uncertainty is everything. Um, because.
+
+Because, because. Because everyone is looking for deterministic, deterministic paths.
+
+However, there's no such thing.
+
+Uh, because, for example, before I did my Ph.D., I think once I got my degree, I have a determined, deterministic career path.
+
+I never thought about that will apply to a faculty position.
+
+And honestly, I never thought about it.
+
+Even before doing PhD, I never thought about I would I would do it because when I finished my bachelor's degree,
+
+I, I thought I would never do anything in academia because I don't like research.
+
+And however, when I started working at the industry fast enough, I realized I don't like the industry neither.
+
+But when I did my PhD, I suffered a lot. I think I hate it.
+
+But. But now I got a conclusion. What I, what I, what I dislike or what I hate is not about industry, academia or something.
+
+I just hate there's a manager or there's a boss or there's a better tell you what to do.
+
+So that's what I hate. Um, so.
+
+So finally, I find the faculty job is great because it's more like you're running your small startup, and, uh, it's a very different flavor.
+
+It's it's it's interesting thing because, uh, a university gave you, uh, some lab space, uh,
+
+startup fundings to run your group, and you can try to grow it up, or you can try to create a smaller size,
+
+and you need to do a bit of teaching, however, uh, however, for example, my daily,
+
+daily life look like I usually wake up at around nine, sometimes even earlier in Atlantic time.
+
+I woke up a little bit earlier because, uh, because I feel I need to burn the token as early as possible.
+
+And I wake up at around nine and I start working at around 9 or 930,
+
+because there will be a 30 minute buffer where I just like, uh, you know, check out the TikTok and All the bad,
+
+so you know you won't immediately start working on something starting from nicer to to to usually or family schedule is from 930 to around 11.
+
+Uh, we usually finish at 1130 in the night.
+
+So basically, if so, at my apartment, we have two workstations set up, like our daily life, which is like working from 930 to around 1130.
+
+But in the in the middle there's a lunch break. Whatever. Uh, so I enjoy working from home, however, with extremely long working hours.
+
+But you made most of your choice. There's a there's no office.
+
+You need to, uh. You need to come. I come to I come to Ginsburg Hall a few times a week, like 2 or 2, twice or twice or three times.
+
+But it's still the case. There's no single person saying you have to sit in this office from 9 to 5.
+
+That's the flexibility I really enjoy. And, uh. So, so that's why in the projected future, I will stay here.
+
+Uh, other than come to some. Because different people value different things differently.
+
+And, uh, uh, one thing because now many, many of my PhD students,
+
+they just graduated and they immediately paid for half 1 million or 8, 800,000 per year.
+
+And then my friend asked me, like, would you would you feel there's a gap saying, you know, uh, your job is less valued or devalued or something?
+
+I have a two argument about this. I think it's also for general computer science people as well.
+
+One of my argument is that, uh, first of all, this AI trend or this AI, I don't think it's I have at least this AI, AI valuation may not persist.
+
+And this year you get paid, like, let's say half a million, 1 million.
+
+But next year, what if this job is gone? Like philosophical wise, it's very hard.
+
+It's mental. It's brutal. I mean, I have had this experience once.
+
+I had a really high paid job, and that lasted for two years.
+
+And suddenly I lose that. I lost that job. It took me a few months to recover.
+
+It's brutal. I mean, mentally, it's very hard to adjust, and you need to change your lifestyle.
+
+You need to think about a mortgage. You need to think everything. Rethink everything again.
+
+And you start worrying about on the right track or what's ahead of myself.
+
+So that's a that's a brutal. I think many of the AI person may face this issue from industry in the next few months,
+
+or even a year or two, because, you know, the wind will stop at certain moments.
+
+And so that's why I'm not in the jealous mode, saying, you know, I need to get something like that.
+
+Another part is that for certain people, the flexibility and the freedom is really important,
+
+which means you can decide when to work and when to stop work and where to work and what will work out.
+
+Because in the last of a few weeks I wrote a few new papers I'm interested in, which I don't have the luxury to do.
+
+If I was at industry, or especially in stock, I'm still at some certain startup.
+
+But startup is also very brutal. So, um.
+
+Uh, so it's always about like, uh, whether you really can balance what you want and what you get.
+
+Different people got different feelings.
+
+So that's why I think the AI and mental health can be a big thing for the next few years, because I feel this, uh, AI trend will,
+
+uh, it's not a bubble, but I think something crazy may happen, and the Bay area need a lot of help regarding the AI mental health.
+
+Uh, but still the case. I tell my students, just go to Bay area after the graduation and enjoy the tide, enjoy the wind, enjoy this crazy time.
+
+That will be fun. Um. Yeah, but, uh.
+
+I'm fine. I will. At least in the projected future, I will still be here.
+
+Next semester, I'm teaching a new course called, uh. I'm teaching next semester, I'm teaching a new course.
+
+Uh, it's also, uh, it's also, uh, some new topic.
+
+Uh, just in case you might be interested. Uh, it's still, uh, it's still under development, but we're doing this, uh,
+
+auditing as system foundation models and, uh, uh, foundation models and agents.
+
+That'll be next semester. That'll be a 6.99, which means that there will be more seminar, research and, uh, project driven.
+
+There's no exam. Uh, there's no exams. So, uh, once a week, same lens, but it's all about reading papers, doing projects.
+
+And it's a 6.99. So which means it's mostly targeted for PhD students.
+
+But, uh, in the past we have the student undergraduate students, we have master's students.
+
+Uh, will usually allow everyone to try it out.
+
+I think the auditing assurance and the risk modeling that will be another big thing for the agent and foundational foundation model time.
+
+But it's still early time to to to to to to follow,
+
+especially if you have a financial background that will be even better because all the firms are
+
+trying to understand better about how to a price their agent risk and design some fancy product.
+
+Um, okay. Sorry. It's it's it's a it's a it's a it's a weird tour, but, uh, but sometimes I got questions like that.
+
+So, so another another weird thing before I even further go, um, you know, a lot of startup is really enjoy sending emails.
+
+Do you want to have a chat for something we are doing? Building something great.
+
+And at a certain time, at a certain moment, I cannot, I cannot, I cannot say no because there's a mutual friend or something like that.
+
+The most weirdest thing I recently run run across into that specific startup, asking me, so how do you feel we can make some profit?
+
+Or so they're basically asking me, giving all products, how can we make some money?
+
+I was thinking, that's your startup. Like, how do I even know better than you?
+
+So. But they are there a little bit there in there.
+
+They're not they're relatively successful in the news.
+
+So I got a feeling that many of the AI startups don't know what are they doing?
+
+They're just trying to they just do it anyway. And if they if they work, they work.
+
+And if they don't, then forget about it. And they're just trying to understand where the, where, how the business can come.
+
+Uh, another another recent recent read from Reddit is that, uh, or Twitter?
+
+I don't remember who, but it's more like a previous project.
+
+Established a startup founder, uh, sharing his personal experience.
+
+Like he knew that at the moment that the product will fail 100%, it will fail.
+
+But the man is burning and he couldn't see any way this can get a can.
+
+Can can can can can get a can get onto a right path.
+
+But he couldn't. He also couldn't say let's stop it because he got money from the venture.
+
+And he got a, you know a dozen of the employee to to work with.
+
+I just don't know what to do.
+
+So, so basically you're saying the ship is sinking, but you don't know what to do, make sure that failing because it has already been a few years.
+
+Now he can finally talk, talk, talk about it. I think it's really provoking the reasons because, uh, yeah, there's a huge risk in AI startup as well.
+
+And it's not easy. Uh, right.
+
+Anyway, we will say we will see how things are going in the next few months, uh, in the AI world and, uh, okay.
+
+Sorry. It's a big detour and we need to go back to the generative AI for sure.
+
+So before we have the break, we talk about autoencoder. So what's autoencoder?
+
+It's a symmetric way. If you compress your for example your image.
+
+This doesn't necessarily need to be an image. It can be a you know some audio, some video, some like text data.
+
+As long as you can recover the original input, which means your encoder learns,
+
+which means you actually learns the good representation of your input data.
+
+And here's a here's just examples showing you that using this is different using using using different compression.
+
+Like how the autoencoder, how the how the autoencoder look like.
+
+You will say you will say it doesn't.
+
+It has some like a they tried different ways.
+
+They tried differ in the compression ways, but you can roughly say, what are they in the first place?
+
+And it's so, so that's why.
+
+So that's why one big usage of the autoencoder, other than generative new images,
+
+will be compression just using as a good way for compressing your images.
+
+And so so so in the middle of that they part latent representation part.
+
+If you do some visualization in a two dimensional space, you can potentially see some meaningful representation.
+
+So this is the digits from 1 to 9 sorry from zero to 0 to 910 digits.
+
+And different color just means they're coming from the different labels.
+
+You will see roughly this two dimensional space can even capture the labels.
+
+So which means for example, I don't know what it is. Maybe this is a oh, so the smaller just the mean nine, right.
+
+So you can say not actually even in this two dimensional space they actually clustered together.
+
+And this 012 they also get their separate clusters.
+
+So which means to increase the compression using autoencoders.
+
+In that two dimensional space, they can still capture some latent or important information about your original image.
+
+Which is great. Which means actually this compression is not it's very meaningful.
+
+So that's so this is also why even from the two two dimensional space, this is an extreme case.
+
+Even potentially from the low dimensional space, you can still recover the original images,
+
+because in the low dimensional space you still remember which are closer to each other.
+
+You learn some good patterns of the data you have. And so for the autoencoder the steps will be.
+
+The first step will be trained autoencoder. As we're showing here you have a lot of input.
+
+Images goes through the autoencoder and also the decoder.
+
+Usually these are symmetric and these are just deep neural networks. And you predict the reconstructed images and then you calculate the loss right.
+
+The loss function will be x x x x hat minus x square.
+
+And that will be our loss function. And you do the backward optimization of your weight matrix.
+
+Weight matrices. The weight matrix is just a mean encoder decoder right.
+
+So it's a so it's a very straightforward, um, and after you fully train your autoencoder you can drop your decoder again.
+
+Again, if you drop your decoder what happens will be you have the input image. You have this encoder.
+
+The encoder can encode your data well. So this is compressed data.
+
+So this will be a very good representation or the compressed information of your input data.
+
+So you have a very nice data data representation here.
+
+And you can do many things. For example you can freeze this information and you add some classifiers later to to for other tasks.
+
+For example you can you can you can do the you can do the prediction of the bias.
+
+So which means many of times. So this is actually also used sort of you can think this type of technology are also.
+
+Are also used in the larger models. I'm not saying autoencoder are used are used in larger models.
+
+However this is a self-training or unsupervised pre-training are used in large models,
+
+which means you use some unsupervised way to first train a large model to learn some good representations, and then you drop the decoder.
+
+You don't need a decoder anymore,
+
+but you just add some additional task to do some fine tuning with the labels to do some supervised, supervised, supervised tuning.
+
+But your representation here are pretty good. So you can reuse them for, for grades, you know, fine tuning.
+
+Uh, so so so so therefore so therefore so therefore this is a, so this is a general way for using autoencoder as a pre-training way.
+
+So which means you have your image encode uh encoder decoder and then you freeze it and then adding some classifier layers for fine tuning and the.
+
+And then the important part will be the decoder part. The decoder part just I mean, if I have this input feature z then I can generate some images.
+
+Right. So basically again just similar as the Gan model, that Gan model you can drop the discriminator.
+
+Just keep the generator. The generator can generate the images from the random noise.
+
+So similarly. So similarly here you can also do something like that.
+
+Which means if you generate if you drop the encoder you just keep the decoder.
+
+If you sample different z here you can generating the new images.
+
+So so so basically if you drop the decoder you can use the encoder as a compression and get good features and doing whatever you want later.
+
+If you drop the encoder, you just keep the decoder. Then you sample different features here to generate the different images.
+
+So there's a lot of usage for encoder decoder.
+
+keep all of them or drop some of them or mix and match.
+
+So there's a lot of like a usage for autoencoder. So then the question will be.
+
+So if we look into this generation process so so this is the real images in the data set right.
+
+Like this. These are the real ones. And if you use autoencoders these are the generated ones.
+
+But we are going to look more closely into this. So how to do this.
+
+So how to do this a generation recall we originally have this encoder.
+
+And then we trained both encoder and decoder. Using this reconstructed input and the loss function we drop the encoder now and then.
+
+The question would be if we if we evaluate the feature here the z can we generate some new data.
+
+Uh we will, we will we will try this. Uh, so so so so so so taking.
+
+So taking this a digit digit images. Again if we go through the encoder decoder and and and then if I change if I if so.
+
+So this is so this each of the blue dots just mean one image in the Z space.
+
+In this latent space. Uh, if actually I sample a data here, you can say it's not really, really close to this existing, uh, digit images.
+
+Then the generation doesn't look like a digit at all.
+
+So which means so this is the dilemma here.
+
+So which means if I, if I simply sample a one existing points from here, the decoder will give me the real image which already happens in my data set.
+
+However, if I sample from if I sample from a place which you know my training data doesn't cover,
+
+then the decoder will give me something doesn't look like a real image.
+
+So this is the same if I sample from the existing ones.
+
+There's no diversity. If I sample from the place which doesn't exist, there is no reality.
+
+So it's more like a this is a bad thing about autoencoder. is not that useful if we just use the vanilla format.
+
+Uh, yeah. So so here we are showing that showing you the example.
+
+Say if you, if you, if you, if you, if you just like use existing samples, uh, goes to the decoder.
+
+It's clearly a nine. However, this is already happening here.
+
+I don't know where it is, but it actually maps back to something already exists.
+
+So your generation has no diversity. But if you if you sample from a place which far from your training data, the generation doesn't make any sense.
+
+Uh, maybe this is the seven, but maybe not. I don't know, maybe it's also a nine, I don't know.
+
+So it's a so this is a so this is a tricky situation where facing the vanilla autoencoder.
+
+And then we're going to show you how we can fix this issue. Uh so so so so so so so why this doesn't work.
+
+Well, it's because you can say the training data this.
+
+So basically the issue here is because, uh, you call this this this latent space is A is a Z place,
+
+which means if you remember the autoencoder architecture it's this one.
+
+So basically encoder decoder. But in the middle it's a latent space called feature Z.
+
+So this is the place where we're visualizing we're visualizing showing you.
+
+The issue here is that you can say this.
+
+This is a latent space Z. It's a it's like a random distribution.
+
+Right.
+
+Like you couldn't really you don't have a efficient way to say whether if you sample a new thing, whether it's actually from this distribution or not.
+
+So so therefore one good idea will be what if I enforce all this training samples in this feature Z to actually follow certain distribution.
+
+So for example, what if it follows the normal distribution. Then I can potentially sample something out using my normal distribution.
+
+However, it does not exist fully exist in my in my in my original data, you will say.
+
+Uh, you can say, uh, you know, it's illustrative example.
+
+So this night is different from this night. However, what we're trying to say is that if I can, if I can parameterize this latent space Z,
+
+then I can have a way to sample from it other than just like this one.
+
+So because this point is maybe from this may not actually be from this training data distribution, then the generation is pretty bad.
+
+So so so so so that's why.
+
+So that's why the vanilla autoencoder using the reconstruction as a learning goal doesn't really tell us where to sample it,
+
+because the goal is to just like reconstruct the data. Well that's it.
+
+However, uh, the only make sure that, uh, you know this, you can reconstruct your training image,
+
+but they have no enforcement on the sample sample space.
+
+So which means your training sample can be, a if, for example, this is your latent space Z after the autoencoder and you will say,
+
+if you want to sample from this place and no training sample in the past,
+
+actually falling for actually cover the space, you are going to generate something look very bizarre or observe,
+
+which means the decoder only learned from this distribution.
+
+However, if you sample out of distribution, there's not really working well.
+
+So then people update this autoencoder to this variational autoencoder VAE because this
+
+actually also constrained where this latent space looks like and distribution looks like.
+
+So which means it's a we're still following the reconstruction procedure,
+
+but we add a new sampling distribution or enforcement to make sure things are more controllable.
+
+So you can think it's a, it's a it's an advanced or enhanced version of the autoencoder.
+
+But we add a constraint or enhancement. So so here's a variational autoencoder.
+
+Uh. Nothing changes. Nothing changes here.
+
+However, different from the previous thing. Like previously, we have no constraint on this feature space Z.
+
+These are just whatever they are. However now we add a distribution.
+
+Distribution constraint on it. We assume we ask this to be a Gaussian distribution.
+
+Uh so so recall originally. So this is the latent space Z.
+
+It's just like whatever it is whatever. The reconstruction error shows us.
+
+It's whatever distribution it follows. We don't know what it is.
+
+And usually it's not. It's not a it's not a describable. You couldn't really describe this this space.
+
+But we can actually enforce this to be a Gaussian distribution parameterized by standard deviation theta.
+
+Sorry it's not standard sigma. And and the mean and the mean vector mu.
+
+So therefore recall in the very early space we talk about. For the Gaussian distribution you only have two parameters which is the mu and sigma.
+
+So which means if you can. So if I enforce this distribution for the Gaussian distribution then I can
+
+sample new images from this distribution easily by changing the mu and sigma.
+
+So I can generate some new images. So they're real. They look real however they look diverse.
+
+So that's the goal for constraint the distribution space of the Z or the latent space.
+
+So now we have a two part of the. So originally without this variational autoencoder without without variational it's just autoencoder then.
+
+Then the vanilla autoencoder is basically just trying to reconstruct your image right.
+
+Like you have the input and you have the output. You want to make sure the loss is minimized regarding the reconstruction error.
+
+But now we have this one more thing called latent loss.
+
+So basically we want to make sure it also follows.
+
+This latent space also follows the normal distribution.
+
+So we add a it's more like you add a it's not it's not a regularization but it's a similar philosophy,
+
+which means you add a one term to constrain the distribution of your latent space.
+
+Here follows the Gaussian distribution. So so now we have two parts of this loss.
+
+One is the reconstruction loss which means still the case. You still want to make sure the input image can be well reconstructed by the output image.
+
+And the second part will be the latent loss.
+
+You want to make sure the divergence between the distribution of the latent variables are also, and also a prior distribution.
+
+Here.
+
+For example, if we enforce this, a normal distribution, which is a Gaussian distribution with a with zero mean and standard deviation equal to one,
+
+we want to make sure this, this representation, this, this space are not far from the prior distribution which means it's a Gaussian distribution.
+
+So basically you add in. You add a constraint here or add a regularization here to enforce it.
+
+So that's so so basically that's the goal. But the benefit is straightforward.
+
+If I train my variational variational autoencoder then I drop my encoder.
+
+Originally I have no way to sample really from this latent distribution because I don't know it's a parameter.
+
+I don't know what it's what distribution it is. But now I enforce it to form to to follow this normal distribution.
+
+Then I can sample, I can sample from wherever it follows the normal distribution and therefore I can generate the new
+
+images still look authentic however get a diverse because you can say I can maybe sample from here,
+
+from here, from here. But we know our training data are following this distribution.
+
+So if I go back, go to this reverse order to do the thing to do the decoding process.
+
+It also gives me something look really like my training image however.
+
+However also at the same time it's a it's a, it's a, it's a, it's a, it's a, it's diverse.
+
+It's not a collapse. So that's a so that's a so that's a so that's a cool idea for, for for for this.
+
+So so here's some examples. Uh here's some examples.
+
+This is the original images from the from the data set. And these are some generated images from the using movie.
+
+So you will basically say overall they look like just you know by glance if we don't look into the details,
+
+look like they're from some similar distribution, they have diversities. So basically each of these images look alike.
+
+Make some sense right? It's not a fully sorry when I look into that.
+
+It's not that making that much sense, but still makes some sense.
+
+And uh, you feel they're from the same distribution sort of.
+
+And they have some diversity. So that will be the goal, which means the, Or so that that's the goal, which means you.
+
+You can control the generation. They become a little bit more authentic, but they also get some diversity.
+
+So that's the overall goal for this variational autoencoder.
+
+By enforcing the middle part, this latent representation following certain distributions, that will be the goal of it.
+
+And if we see a full diagram of it so you know so so basically you have this input images and still the case.
+
+You go through the encoder decoder. You want to reconstruct your image.
+
+Well. So that's that's no different from the autoencoder. But you add one more part which means in this middle part you enforce the distribution
+
+of your latent representation or this space to be a normal distribution.
+
+You have this mu and sigma for this specific training sample, and therefore your loss function will be two parts, right.
+
+The one part will be the reconstruction loss. You'll want to make sure this image can be reconstructed well and then you have a second loss.
+
+This is called a divergence distribution loss, which is called the KL divergence, which you compare, uh, if you if you.
+
+It's slightly more terminology, but the philosophy is extremely simple.
+
+Basically if you if you define your distribution of the z, this sample z as a Gaussian distribution,
+
+which means the z as the Gaussian distribution for normal distribution, whatever you want or exponential.
+
+The reason we're picking Gaussians because it's easy to compute. There'll be some tricks.
+
+And then you have your training data X and your your your actual distribution z.
+
+Given x z given x is actually the the empirical distribution here.
+
+We also measure how close this distribution to your prior distribution.
+
+So basically we hope they're getting closer as closer as possible. And this loss should be as small as possible.
+
+So it's more like you just add a constraint to uh, to to actually constrain your, uh,
+
+latent distribution, latent distribution Z here to follow the normal distribution.
+
+Uh. That's it.
+
+And then during the generation process, you, you just like generating from your, your, your, your learned distribution, you know, normal distribution.
+
+You go through the same decoder to generate some new images. Uh, and again, the generation also doesn't need.
+
+It doesn't need this encoder at all. You don't need anything from the encoder.
+
+Uh, for all this autoencoder we're using, the generation still just need a decoder,
+
+but they help us to get an efficient way or smarter way to generate from, like, parametrize the distribution.
+
+So that's it. But again, you don't need to use the Gaussian distribution. You can change with the exponential better whatever distribution you want.
+
+However Gaussian distribution have a very good property for calculating for loss for loss optimization.
+
+So that's why we usually use the Gaussian distribution here.
+
+Uh, and in other words, we also learned the distribution through the training data, right?
+
+Like because in this training data you are in the training test encoder,
+
+you actually learn how to actually put this latent variables on this Gaussian distribution.
+
+For example, in this one mu equal to two sigma equal to 0.05 something like that.
+
+However your encoder can different images can follow different things.
+
+Um, I'm trying to, uh I'm trying to I'm trying to say whether we want to skip some of these details because many of them are a little bit, uh,
+
+heavy because we already got to the core knowledge saying, um, autoencoder just trying to learn the reconstruction loss and the encoder decoder.
+
+And in the middle, it's the latent variables. However, you couldn't really control it.
+
+But the variational autoencoder. Variational Autoencoder.
+
+You now parameterize this. The middle part. Middle part as a as this Gaussian distribution.
+
+So therefore you can you can control it.
+
+But to learn it as a Gaussian distribution you need to add a loss function to to to to to fit this Gaussian distribution.
+
+So that's the only difference. And so this is this is the. So this is the two last terms.
+
+We just talk about variational autoencoder. You still get this reconstruction loss.
+
+You still need to reconstruct your images. This is original images.
+
+This is a reconstructed one. You still want to minimize this one.
+
+And then you add this new loss function to to to enforce your latent space Z to also follow this prior Gaussian distribution.
+
+So basically you hope these two distribution they can overlap. That's it.
+
+Encourage encoder distribution to the sampling prior. Sampling prior is Gaussian distribution and encoder distribution.
+
+You don't have it. It's just like a you're learning from your images.
+
+Um uh yeah.
+
+This is more about like basic knowledge for how to measure two distributions, whether they're closed or closed or not.
+
+If you want, you can search out let's call the KL divergence or KL measures. But we're not going to uh, jump to the details.
+
+Uh, there's a lot of like the mathematical, uh, because we have a very elegant, uh,
+
+mathematical properties, but it's beyond the course, beyond this course scope, I think.
+
+I don't think we're going to expand it. Uh, we just want to show you the motivation, and I'm going to, uh, fly through many of these slides.
+
+Uh, yeah. It's a it's a you can check offline, but, uh, I don't think you usually don't need to.
+
+Usually you don't need to really master any of this. Uh, but for the person who really enjoy math, you can take a look.
+
+But, but, but but this is a good summary. So? So for the general autoencoder again what happens is that you have this input data x.
+
+You want to reconstruct the input x. And this is your encoder.
+
+This is a decoder which means f of x and g of x j of z.
+
+In the middle it's a z as an intermediate step or intermediate variables or latent variables,
+
+which means that will be the good representation we believe your data follows.
+
+And however this is deterministic like everything's deterministic there's nothing giving you the probability.
+
+And however the variational variational autoencoder are different right.
+
+Like you now we parameterize things as the probability or the distribution.
+
+So basically Z the distribution is no longer a fixed deterministic value.
+
+So. So so this is the mapping from x to Z is actually a given some x this this we learn this distribution of z.
+
+However we have a prior of z. So which means we have the z. We want to minimize the difference between C of Z.
+
+And that's a prior. And this is a q q theta a q for z given x.
+
+However, for the generation you don't need a. You don't need all this anymore.
+
+You just need to say, okay, given my data, given my given my a learned representation Z and how to sample some like a new value.
+
+So is this a bit over the scope of the course? But again, all we're trying to say is that autoencoder is deterministic.
+
+Like everything just like very straightforward.
+
+However, if you really want to do something like a sufficient or efficient sampling to generate new images,
+
+we need to change this deterministic setup as a probabilistic model,
+
+which means it's a Gaussian distribution model here, so that you can sample something smart.
+
+That's a that's a that's the case. There's a more mass that will just all fly through.
+
+Sorry I think because it's a it's slides like we keep adding new and new things.
+
+It's finally it's becoming very, very long. And the last thing I want to mention for this variational autoencoder is that the
+
+reason why people still like it is because it's an elegance on the mathematical side,
+
+and you're still welcome to check it out.
+
+Because this loss function in certain parts, you couldn't optimize at all. But you can.
+
+But you can get some like an upper bound for for calculating certain things.
+
+Anyway, if you if you if you enjoy it, you can you can read it.
+
+I will I will quickly fly all through, all through this.
+
+So you don't need to be tortured here. Um, yeah.
+
+Sorry. It's too many. Huh.
+
+Interesting. If I fly through enough. If I fly through enough, I even finished this one.
+
+But it's good because I want to go back to my blog site and there's something I haven't finished yet.
+
+But but I don't know. I have, I have 300 pages, but I potentially because all of these are hidden, right?
+
+Yeah, there's a lot of like research slides that I try to hate. I try to hide here.
+
+Um, yeah. We may we may come back to this when we have time.
+
+So the last 20, 25 minutes, I want to finish something we didn't finish last time regarding multi-task learning,
+
+transfer learning, and automated machine learning. Um, uh, but but as a quick recap for this, uh, for this, for this block eight blockade,
+
+we talk about the Gan, which means it's a generative adversarial network,
+
+which means you're trying to have a discriminator generator that compete with each other to learn the best generator.
+
+And then we talk about autoencoder.
+
+You try to reconstruct your images, and then you drop your encoder, but you use the decoder only for generating new images.
+
+And then we take one step further to do this variational autoencoder,
+
+which means we try to learn the distribution of the latent variables so that we can generate the more realistic images.
+
+So. So all the generative AI or generative AI models.
+
+The goal is to learn a good generator, then drop your encoder many times.
+
+So that's a so so if you if you use large models.
+
+So if you last more if you use large models, you must have heard something called a decoder only a transformer.
+
+But because finally, finally, uh, so this is now the workhorse for the generative AI because the reason is that way,
+
+a way most of the time you just want to because after the training, most of the time you just need to do the generation.
+
+And the generation is mostly centered around the decoding or generator part.
+
+Um, yeah. You can, you can, you can use some like a good offline rating.
+
+And now we're going to go back to something I didn't finish.
+
+Last blog. The last blog we talk about like training techniques like normalization, dropout, uh, data augmentation,
+
+which means you crop your data, you, as you use dropout to actually drop a random part of your deep neural networks.
+
+These are these are the things. And, uh, uh, what else?
+
+Uh. Uh, sorry, where am I?
+
+All right. We also talk about how to choose the hyperparameters and some of this transfer learning.
+
+And I think we're going to. Okay. I think we're going to start from here.
+
+Um, so last time we stop at this transfer transfer learning transfer learning part.
+
+So what's transfer learning. So basically. So basically when you're in this world there's already a lot of like good models.
+
+There are well trained on a lot of data. When you have a new when you have a new task you try to.
+
+You don't want you don't usually want to start from scratch, right?
+
+Like you for example, there's already trained well features for the images on some like ImageNet.
+
+It's already taken hours or thousands of hours to train when you want to build a small.
+
+Let's say a team member image classification or something like that,
+
+to tell whether they're from your same team because you can add a huge, huge class.
+
+You don't even know who your team members are. You don't remember their face and you want to train such a model.
+
+Then you don't need to train from scratch. You just you can actually freeze most of the layers from the existing models,
+
+and you just need to do some adaptation for the, for the, for the, for the, for the new, for the, for the last few layers.
+
+So this is the transfer learning which means you learn from something already good existence.
+
+Uh, and, uh, and, uh. Uh, there's a lot. Last time we talked about there's multiple ways to transfer learning, given your situation.
+
+If you have a little data, uh, if you only have a little data for the fine tuning and you have a very similar existing data set,
+
+you just need to do the last few layer retraining, like, for example, linear classifier on the top layers.
+
+That works. And however, that won't work if you only have a very little data.
+
+But your, uh, but your, uh, source data are very, very different.
+
+You're in trouble because there's not too many things can be transferred. The thing is that this is the image classification data.
+
+And if you want to transfer for the similar task, you're good.
+
+However, if you transfer from, uh, if you transfer that to very different things, you are not going to work well.
+
+So transfer learning are not always working. It only depends.
+
+It depends on how much, how much new data you have at hand or how much, how much, how similar the existing all the data sets to your new problem.
+
+So that's two dimensional set. We want to we want to look at and transfer learning.
+
+Of course it's almost everywhere. And last time we also talk about large model large model fine tuning using low rise.
+
+Also part of this part of it's more like a transfer learning.
+
+Rather you phrase part of the model and you fine tune a certain of them.
+
+So so so now we're going to talk about some new concept called the sorry words that.
+
+Now we'll talk about some new things called a multi-task learning.
+
+So so what's the multi-task learning. So so in the past what happens is that you train a deep neural network,
+
+but usually that's for task one only or task A only for example image classification.
+
+But what if I have a separate be. It's also the same input data.
+
+For example this input input image. These are input images. This one just gave me the image labels classification labels.
+
+So what if I have a task B as well? And a task B is to give the captions of the images or the description of the images.
+
+Can I do these two things at the same time or what's the benefit for doing so.
+
+So actually this is a so actually this is a there's also other structures which
+
+means for for example for the same images you have two different set of features.
+
+Maybe some of them are images, some of them are the corresponding descriptions.
+
+And they have two separate tasks. So so overall one idea for doing this.
+
+And it's widely used in this multilingual speech recognition which means the human language are shared.
+
+Something in common even. Finally you want to do some translations to French, German, Spanish, Italian or Mandarin.
+
+Like it doesn't matter. Like a human language, they share something in common.
+
+So similarly the multi-task learning are also similar things.
+
+The input feature the same thing, and if they share some similar latent features or latent representations,
+
+then you can you can simulate simultaneously train multiple task task A, B, c they will help each other.
+
+So the very good example here will be this a multilingual speech recognition.
+
+Because human language. Share common characteristics. Just like large models they train on a lot of tags right.
+
+This text they share the common characteristic sequential sequential information.
+
+Uh, language information. So. So that's why.
+
+So that's why, uh, it's it's possible that you can train multiple different tasks on the same data set.
+
+Uh, that will be that will be quite efficient because you, you you can actually, uh, sorry.
+
+You can actually, uh, code train multiple task and use their shared representations.
+
+Uh, so this example showing you that, uh, this is an error rate when you are just using one single language And however,
+
+when you are code trained or multi-task learning with multiple different languages together,
+
+you can use the same using using the hours of the training data at the at the same budget.
+
+The error rate will decrease. The reason is because this actually gives you.
+
+This actually helps you because. Because you can say you get more labels and you get more signals.
+
+Back to this representation learning. So why deep learning is called representation learning.
+
+Because all we're trying to learn is trying to extract the k information from the data.
+
+Data can be high dimensional, can be complex, and all we try to learn is a good representation of them so that we can do the downstream task.
+
+So multi-task learning is a way to code train multiple different tasks at the same time because they share the same foundation representations.
+
+So that's the so that's the idea for. So that's the idea for multi-task learning.
+
+Uh, so uh also also sorry, I'm trying also.
+
+Also, the reason why we defer this transfer learning a bit is because that also can be understand through the this generative adversarial setup.
+
+So for example here we have a new problem. We have some source data which means we've already got we have all the labels.
+
+These are our training data. We already got it. We also got some target data.
+
+So which is something new. And for example this is our source like digit numbers.
+
+And this is our target. This is also digit numbers. But you will see they have different formats for colors or background.
+
+And the question will be whether I can really transfer the knowledge from this source data to this target data as a transfer learning.
+
+The the answer is yes. Right. Because fundamentally they're just digits. And even the background colors are different.
+
+They are still digits. So therefore they are the same task.
+
+But there will be some mismatch involved in this problem.
+
+So if you if you're taking the adversarial training as the motivation.
+
+As we're learning before then you can easily design something fancy here.
+
+So for example this will be our input image. It makes it may come from this source image.
+
+Or it also may come from this target image. And they all go through the common.
+
+They all go through the shared feature extractor. We hope to learn this common digit patterns.
+
+And we have two classifiers here. One is called label predictor to predict whatever is which digit is like zero, one, two until nine.
+
+We also get a domain classifier to predict this is a fake or real, or it's not fake or real from source or from target.
+
+So basically so basically what we hope is that both of them are doing a good job,
+
+which means this feature extractor, the fundamental feature extractor,
+
+can learn the digit patterns so that we can really so we can really tell this 01234 and the domain classifier can help us to uh,
+
+to, to to to tell the, uh, you know, it's from the, it's from this black background or from this color background.
+
+So that's, so that's the goal for the domain classifier.
+
+But it will say that the first real part will be we hope to confuse the domain classifier by still making preserving the labels,
+
+which means if we can if, if the domain classifier finally couldn't tell which image this comes from,
+
+from the source domain, but it can still make the digit a prediction, right?
+
+Then. This proves this feature extractor focus on the digit patterns other than the background colors.
+
+So basically in that sense, this one and one they couldn't differentiate.
+
+We don't. So the domain classifier couldn't differentiate words. Are they coming from like but they actually can predict as one perfectly.
+
+So this is a so so so so they have a different goals right.
+
+Like maximize the digit prediction. And this will be maximized in classification accuracy.
+
+However, if we train this feature extractor well enough,
+
+then this dummy classifier will be this function because it couldn't tell anymore where this dumb income comes from,
+
+and the label predicted predictor will will do pretty well.
+
+And because this because the background information are not very useful, we just want to know which digit it is.
+
+So that's a so that's the whole goal for this adversarial training.
+
+Uh so so so so so so our mentioning this is because you can see the first real training are,
+
+are quite useful in many of the domains, even in transfer, even in transfer learning.
+
+And also as you can imagine for this, for this set of setup, this for this type of the update zero also using that alternative alternating training.
+
+So which means you freeze this, you train this train you train this.
+
+And potentially you also freeze this one and you train this one. So basically, as long as there's adversarial training,
+
+many of times you do this alternative alternating training because they have a different they have a control.
+
+They have a contrasted, uh, optimization goal.
+
+Uh. Right.
+
+And last time we also talk about how to fine tune large models.
+
+I'm going to fly this through. If you still remember, the most important thing we talk about is Laura, which means a low low rank adaptation.
+
+So which means this is the original large model with W.
+
+And we want to learn delta W. But the delta W is decomposed as the dot product with the b and A, which means they are smaller matrix.
+
+And therefore you don't need to use as much parameters as the original weight matrices.
+
+So that's why it's a fine tuning other than fully, fully full training.
+
+Uh, the reason why we can compress it into smaller, low rank, uh, parameters is because something called this,
+
+uh, intrinsic dimensionality, which means, uh, your data doesn't need to, just like autoencoder.
+
+Right? Autoencoder compress data into very low dimensions, then reconstruct.
+
+So which means the data usually they have a lot of like redundant information.
+
+You don't need all the features to recompute everything.
+
+So similarly uh, this low rank optimization also gives you this, uh, this thing, which means you don't need to get a full W,
+
+but you can get a dot product from B and A, and it just saved you the parameters.
+
+Uh, we already talked about this last time. So I'm going to move to the next part, which is uh, uh, hyperparameter tuning.
+
+Uh, we talk about we talk about a lot of like, uh, you know, deep neural networks, but how can we know?
+
+We also talk about normalization, learning rate and optimizer choice.
+
+But the question will be if you are doing this manual process or experiments,
+
+how could you really find the right settings for this, for this, for the for your deep neural network?
+
+In that mid-term review, the first set was saying one potential choice will be you can actually do this.
+
+One potential choice will be you can have a validation set right,
+
+like using validation set to to to choose your settings like the learning rate or whatever, whatever.
+
+However, even that's the case, it's not very efficient. Even if you propose a configuration, then train and evaluate and then choose the next one.
+
+This is still taking time and and also and also for deep neural networks there's just so many choices you can do right.
+
+Like for example learning rate normalization data Preprocessing, optimizer,
+
+architecture, shape and for example, whether you use SGD or a vanilla gradient descent.
+
+What's your momentum to use and what the user dropout. There's a way too many things to choose as a human or by human.
+
+So. So that's why we need some automated way to do this.
+
+And we hope, we hope to automate, automate the choice of the deep neural networks.
+
+So so now if you want to do this we want to first talk a few setup for the terminologies.
+
+What's the key information in the machine learning pipeline? I think there's at least two things that will be.
+
+First will be the algorithm. Then that will be the hyperparameters. So what's the algorithms.
+
+For example a data pre-processing or k nearest neighbor logistic regression, random forest or whatever, or the deep learning.
+
+These are all algorithms, without any doubt. And each of them got some hyperparameters right?
+
+Like hyperparameters are. The parameters won't change through the learning.
+
+So. So if you're doing PC which means what's the number of the principal components?
+
+If you're using change neighbor, what's the number of key. And the random random forest.
+
+Which means how much like base tree do you have?
+
+Even for deep neural networks, there's so many things like learning rate, dropout rate, architecture of the deep neural network.
+
+These are all hyperparameters. And so therefore.
+
+So therefore what really happens is that you want for specific machine learning problem.
+
+How could you choose which algorithm and their hyperparameter for a given task.
+
+So that would be something we really want to understand.
+
+Uh so so we hope this can be automated.
+
+Like saying we can automate automatically choose which pre-processing to use with the model and training hyperparameters.
+
+And uh, and we chose these are more compute.
+
+Uh, but before we look at the, the technology details, there's a few things to remember.
+
+The automated machine learning is not necessarily better than human selection,
+
+at least in the classical time, because in the past the models are not crazily difficult.
+
+There are a lot of like a lot of practitioners are are well versed.
+
+They know which model to use.
+
+So that's why in the past, the human selection or human tuning of the machine learning model make a great sense and people get paid for it.
+
+But of course it's no longer. It's no longer the time. It's no longer the case.
+
+They won't pay you for, you know, choosing the model smartly.
+
+Uh, I think I got paid for this at least ten years ago because nobody knows which model to choose.
+
+They all just know logistic regression and decision tree.
+
+Uh, weird enough, my my father, who is who was born in 1958, 1959, uh, is at his, uh, around the around his, uh, 6768.
+
+He even know decision tree. He didn't got a he's not a he didn't get too much education throughout the rough time.
+
+However he learned this decision tree when he did his self-learning for some business courses uh, back in China.
+
+So it's a it's weird decision trees everywhere. So but but all the time everyone knows the decision tree.
+
+Um, so the human selection for the specific models and the tuning,
+
+their hyperparameters are quite reasonable by that time and people are paying for people are paid to to do this.
+
+But now, you know, if you if you let's say if you want to do a hyperparameter tuning for large language models, it's impossible, right?
+
+Like there's too many things you can change, and you couldn't afford the price for each of the training.
+
+Like for example, each train you take millions of dollars and then, okay, you are saying this is not working.
+
+Well, let's try another one and you may be 30 immediately or tomorrow.
+
+So so that's why nowadays, uh, manual process or manual tuning for the larger models are almost nobody are doing.
+
+People are just mostly doing automated machine learning. And, uh.
+
+Another thing, another interesting thing is that if you don't know how to optimize your model, maybe ask large models to optimize for you.
+
+Any decision making process you can replace this can now can be replaced by larger models.
+
+But we're looking at some very simple automated machine learning to give you a sense of how these are doing.
+
+For example, let's say we want we have a new machine learning task to predict the lower lower
+
+default or lower the lower whether we should give a loan to a certain person.
+
+And we have multiple choice of the things which are.
+
+For example, I can use decision tree with the tree depths equal to five against decision tree,
+
+two apps equal to ten, or continuous neighbors with different number of neighbors.
+
+These are all choices I can do. And how can I choose this smartly?
+
+Right? Or if I, if I, if I, if I, if I, if I even more Constrain the search space.
+
+I think I'm saying I can only use decision tree, but I can use the different types of decision tree from three to 5 to 10.
+
+How can I choose this tree? Apps. Automatically or smartly?
+
+We're going to show you some of this some of this process.
+
+So so and before and even before we look into this.
+
+Usually nowadays we're mostly doing this hyperparameter search only.
+
+So what's a hyperparameter search only. Which means I know I'm going to use decision tree only.
+
+I'm only going to change the tree apps. Or if I'm knowing I'm using a deep neural network and I'm I'm only searching for the optimal learning rate.
+
+The reason is because if you are not only searching, if you're not only searching the hyperparameters of the algorithm,
+
+but you're also searching from the, you know, the algorithms themselves.
+
+For example,
+
+you're comparing you're comparing decision tree tradeoffs equal to five versus k nearest neighbor number of number of neighbors equal to ten.
+
+This search space will be not smooth, so which means it's very hard to compare to.
+
+To automatically compare multiple algorithms with multiple hyperparameters at the same time.
+
+So you already know this. We're focusing on looking at one algorithms and tuning hyperparameters only.
+
+But overall it's all about automated machine learning.
+
+So now we're looking to how to give a data driven machine learning task and a machine learning algorithm how to choose the best hyperparameters.
+
+So there are a few ways you can do that, right. Recall in the midterm review.
+
+First talk about you can have the training data validation and test data. You fit your training data.
+
+So in this case you can fit your training data with a model A, model B or model A, model B, model three.
+
+These are all decision tree with different number of the trade apps that works, and then use the validation to choose what will be the best model.
+
+So this is actually a very straightforward you can you can always do this.
+
+So at least there's two ways you can do this. So one way is called a grid search.
+
+Another way is called a random search. So which is a grid search. Basically you have a two hyper parameter which are important.
+
+For example taking the decision tree as an example. The max tree apps will be one dimension, another tree.
+
+That's another thing will be. For example, split the criteria, whether that's a Gini index or mutual index or whatever index.
+
+That can be another dimensionality. So by pairing two important hyperparameter grids, you have multiple choices.
+
+For example this will be Gini index plus tree depth equal to three.
+
+This will be neutral index plus the tree depth equal to five.
+
+So you have a fixed set of the hyperparameters to search for. However you can also do some random search.
+
+You don't care what's a specific grade. You can potentially just randomly sample a few hyperparameters set up so they're not as a grid,
+
+they're just random and uh, uh, and and you can, you can.
+
+What you can do is simply you can just try different hyperparameters, uh, to fit your training data,
+
+and you test the performance on the validation data, uh, and then output the, the highest performance one and whatever.
+
+It's random search for grid search, for example, random grid search.
+
+Have a have, uh, some good feature, which means they have a good coverage of your searching space.
+
+Right? Because it's a great. So it covers the coverage is great.
+
+However, sometimes not all the grids are equally important.
+
+You may put too much emphasis on the unimportant hyperparameters.
+
+Let's say for example, if this if this direction is important, but this direction is not important,
+
+such a grid will actually waste a lot of computational resources on this, uh, on this direction.
+
+But a random search, uh, a random search may not have this issue.
+
+However, its coverage is not as, uh. It's not.
+
+It's not. Have a, like, a good coverage of the entire search in space.
+
+So it doesn't guarantee to give you a good result, but it may give you some, uh, you know,
+
+surprising results, uh, because all these slides have too many, too many to many, too many tags.
+
+And, uh, I can already see people are, are are not not only half that.
+
+It's almost that. So, uh, so let me, let me conclude in these two slides for this grid search and random search.
+
+And the next time we are going to, uh, we are going to revisit automated machine learning after block nine is finished.
+
+But the next time we have a speaker from autonomous driving and transportation industry.
+
+So. But he's also a professor here. Uh, she will she will talk more about autonomous driving car.
+
+And, uh, she may also talk one of our recent founded federal project,
+
+which we're using a genetic AI to control how to send autonomous driving car to save the people.
+
+When a wildfire happens, it's a bit crazy,
+
+but we like it because a genetic AI autonomous driving car save the people from the place where they couldn't get a car and prevent the traffic.
+
+You know, nowadays we need some like a good vision project to work on.
+
+I don't know whether you see that Tesla new new video, I don't know.
+
+It's true. It's been too much for me.
+
+I don't know when to use that, uh, functionality in the sky, but we will say people like the visionary blue sky ideas.
+
+So let me use these two slides to to conclude today's lecture. Uh, we quickly talk about the simplest.
+
+It's not even automated, automated machine learning. It just means when you want to build a machine learning model, choose some hyperparameters.
+
+There's two ways, like two simple ways to non-linear ways.
+
+Like you sample some like combinations using grid search.
+
+You sample some like combinations using random search. They also they're very easy to set up.
+
+And it's appropriate that we have no knowledge for what you're doing.
+
+Like you just like sample some learning radio, sample some new architectures.
+
+You put them together, do some evaluation on the validation set to say how good are they?
+
+You can also do things in parallel because there's no independent.
+
+There's no dependency from one parameter, from one configuration to another one you can efficiently parallelize.
+
+But there's a huge disadvantage, right? Like you evaluate multiple configuration at the same time.
+
+You don't learn. You didn't learn anything from it. There's no learning experience just purely evaluation.
+
+Maybe you're lucky enough to get a good one, but maybe you're not.
+
+So this is not at least it's not efficient. And it can be extremely expensive.
+
+For example, for large models, you couldn't say, okay, let's try ten different configurations and maybe we're lucky enough to get one.
+
+Oh, maybe that's how they're doing nowadays. I don't know. But of course they're not.
+
+This can be extremely expensive. So. And the search space can go very, very large easily because you can save even each hyperparameter.
+
+Only have two choices. Given there's a key of the hyperparameters, you can choose the two to the power of the key.
+
+You know, it's going to be crazy very, very fast for deep neural network.
+
+There's a I don't know what's the number of key. Maybe a hundred or even more.
+
+So therefore this is not tractable. And you couldn't really try everything, uh, by yourself.
+
+So, uh, so most. However, most of the time, if you're not working in technology, you're working,
+
+let's say a financial firm or whatever, building machine learning model.
+
+As long as you can remember, it's just random search grid search for your hyperparameter or models.
+
+That should be sufficient. And there's already a speed up you can speed up using library like a scikit learn,
+
+and there are also distributed version you can do for general usage for non for non Deep neural network or nonlinear model.
+
+Classical machine learning models are good. Um. I think next time we're going to talk about how to fix the limitation of the gradient random search.
+
+But more importantly, we have the guest speaker, we have the midterm review.
+
+And then we're going to cover something new from the Black Knight. I don't remember what's Black Night, but, uh, give a give you a preview.
+
+We're going to talk about, uh, we're going to talk about attention mixture of experts decoding and etc..
+
+So which is a more, uh, large models related. So but I don't know how much we can cover because next we have too many things to distract.
+
+But until that moment, you can enjoy your, uh, enjoy your rest of your day, get some food immediately.
+
+Okay. Take care.
+
