@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "dataset_name": "CSCI 566 course path development questions v1",
+  "corpus_id": "csci566_six_decks_8029ab4169b0",
+  "snapshot_sha256": "8029ab4169b06d483311ed3d879e597c69f62d08a8c0b21741438a6a6ab15f57",
+  "created_date": "2026-11-06",
+  "purpose": "Development and manual acceptance; not a held-out benchmark or quantitative generalization claim.",
+  "question_count": 18,
+  "expected_answered": 14,
+  "expected_abstained": 4,
+  "page_numbering": "Actual one-based PDF positions; do not infer page count or numbering from filenames.",
+  "sources": [
+    {
+      "source_id": "b2",
+      "filename": "F26-block2-classical-ML-213p.pdf",
+      "local_path": "data/slides/F26-block2-classical-ML-213p.pdf",
+      "sha256": "538d76955ccb55a3e1dcf35f4436ba0189af8fe6ae2601c8484f337ca78fa198",
+      "actual_pdf_page_count": 213
+    },
+    {
+      "source_id": "b3",
+      "filename": "F26-block3-neural-nets-278p.pdf",
+      "local_path": "data/slides/F26-block3-neural-nets-278p.pdf",
+      "sha256": "697122f5c14ade8c1fd9341f0cfa9258dc42c5be50204e47202881d07cd675f3",
+      "actual_pdf_page_count": 278
+    },
+    {
+      "source_id": "b4",
+      "filename": "F26-block4-CNN-317p.pdf",
+      "local_path": "data/slides/F26-block4-CNN-317p.pdf",
+      "sha256": "d639836c33a6bc8580af28fdfcf8229531435e2ecf8b06391f141e13728cbcce",
+      "actual_pdf_page_count": 317
+    },
+    {
+      "source_id": "b5",
+      "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+      "local_path": "data/slides/F26-block5-RNN-LSTM-Transformer-231p.pdf",
+      "sha256": "0a94275989111d63eef3587ba269b663e05d94ac5c1641cbecff3eb623494da9",
+      "actual_pdf_page_count": 231
+    },
+    {
+      "source_id": "b6",
+      "filename": "F26-block6-GNN-225p.pdf",
+      "local_path": "data/slides/F26-block6-GNN-225p.pdf",
+      "sha256": "178b26a7c05bf0d69bb4be512c2723f1209841211722bf814c1b7ead9cf54df3",
+      "actual_pdf_page_count": 176
+    },
+    {
+      "source_id": "b7",
+      "filename": "F26-block7-training-transfer-352p.pdf",
+      "local_path": "data/slides/F26-block7-training-transfer-352p.pdf",
+      "sha256": "91cdf89978b5750589f3570dd0af405af7f5d3db47fc0807f75aba44e5a2b13f",
+      "actual_pdf_page_count": 340
+    }
+  ],
+  "workflow_note": "Contract and SQLite ingestion belong to tomorrow/Part 1. Evidence locators here are dataset locators, not assumed production passage IDs.",
+  "verification": "All six decks text-extracted. Selected evidence pages visually checked; source anchors and numeric answers checked. No live model run or independent human annotation has occurred.",
+  "fixture_note": "Evidence pages may be supplied directly for an oracle-evidence gate/generation check. That is distinct from end-to-end retrieval evaluation. Never send answer_keys.jsonl to the answering model."
+}

@@ -1,3 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+admin-panel/.next/
+admin-panel/data/
+output/
+*.log
+.local-server-*.pid
+.playwright-cli/
+data/slides/*.pdf
+
 __pycache__/
 *.py[cod]
 *.db

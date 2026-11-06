@@ -24,6 +24,7 @@ import {
   refreshRecorderButtonLabels,
 } from './i18n.js'
 import { track } from './analytics.js'
+import { initCourseChat } from './course-chat.js'
 
 function aiRefineBtnHtml() {
   return `\u2728 <span class="header-text-long btn-translate-text">${t('btn.aiTranslate')}</span>`
@@ -1710,6 +1711,7 @@ function initLayoutToggle() {
 }
 
 function init() {
+  if (!localStorage.getItem('ui_locale')) localStorage.setItem('ui_locale', 'en')
   applyStaticI18n()
   initSettings()
   initPanelTargetLang()
@@ -1721,15 +1723,11 @@ function init() {
   initSlideOutline()
   initPptOutlineResizer()
   initTranslation()
-  initChat()
+  initCourseChat()
   initTabs()
   initRecorder()
   initPanelResizer()
   initPdfOverlayResizeObserver()
-
-  if (!isConfigured()) {
-    setTimeout(() => showToast(t('toast.configureKeyHint'), 'info'), 1000)
-  }
 
   track('session.start', {
     configured: isConfigured(),
