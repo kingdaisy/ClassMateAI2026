@@ -15,7 +15,7 @@ from pathlib import Path
 from corpus.db import SOURCE_TYPES, CorpusDB
 from corpus.ingest import ingest_path
 
-_COMMANDS = ("init", "ingest", "search", "export", "import-jsonl", "stats")
+_COMMANDS = ("init", "ingest", "search", "export", "import-jsonl", "stats", "ocr")
 
 
 def _place_db_after_command(argv: list[str]) -> list[str]:
@@ -81,6 +81,16 @@ def main(argv: list[str] | None = None) -> int:
     stats = commands.add_parser("stats", parents=[db_argument], help="Count passages by source type")
     stats.add_argument("--corpus")
 
+    ocr = commands.add_parser(
+        "ocr",
+        parents=[db_argument],
+        help="OCR screenshot slides that have a large image and almost no text",
+    )
+    ocr.add_argument("--materials", type=Path, default=Path("materials"))
+    ocr.add_argument("--corpus")
+    ocr.add_argument("--limit", type=int, default=0, help="How many pages to OCR; 0 means all")
+    ocr.add_argument("--preview", type=Path, help="Also write rendered page images to this directory")
+
     if argv is None:
         argv = sys.argv[1:]
     args = parser.parse_args(_place_db_after_command(list(argv)))
@@ -95,6 +105,8 @@ def main(argv: list[str] | None = None) -> int:
             return _import_jsonl(args)
         if args.command == "stats":
             return _stats(args)
+        if args.command == "ocr":
+            return _ocr(args)
         return _init(args)
     except (OSError, ValueError, FileNotFoundError) as exc:
         print(f"error: {exc}", file=sys.stderr)
@@ -179,6 +191,30 @@ def _import_jsonl(args: argparse.Namespace) -> int:
         count = db.import_jsonl(args.path)
     print(f"Imported {count} passages into {args.db}")
     return 0
+
+
+def _ocr(args: argparse.Namespace) -> int:
+    from corpus.ocr import apply_ocr, find_candidates, sample_candidates
+
+    db = _require_db(args.db)
+    if db is None:
+        return 1
+    with db:
+        candidates = sample_candidates(
+            find_candidates(db, args.materials, corpus_id=args.corpus),
+            args.limit,
+        )
+        if not candidates:
+            print("No screenshot slides need OCR.")
+            return 0
+        print(f"OCR {len(candidates)} slides.")
+        report = apply_ocr(db, args.materials, candidates, preview_dir=args.preview)
+    print(f"Updated {report.updated} pages.")
+    for label, reason in report.skipped:
+        print(f"Skipped {label}: {reason}")
+    for label, reason in report.failed:
+        print(f"Failed {label}: {reason}", file=sys.stderr)
+    return 0 if not report.failed else 1
 
 
 def _stats(args: argparse.Namespace) -> int:

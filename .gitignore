@@ -19,3 +19,4 @@ __pycache__/
 *.db-wal
 *.db-shm
 .venv/
+corpus/.ocr-pages

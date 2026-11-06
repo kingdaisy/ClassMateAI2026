@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ClassMateAI - 留学生智能听课助手</title>
+  <title>ClassMateAI · CSCI 566 Course Q&A</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236c63ff' width='100' height='100' rx='22'/></svg>" />
-  <script type="module" crossorigin src="/assets/index-CYEMIINZ.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BoUcHMSI.css">
+  <script type="module" crossorigin src="/assets/index-Dju-Vdww.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-RCL0T7zm.css">
 </head>
 <body>
   <div id="app">
@@ -32,6 +32,7 @@
           <button class="btn-close" id="btn-close-settings">&times;</button>
         </div>
         <div class="modal-body">
+          <div class="course-setup"><strong>Local course Q&amp;A</strong><p>The course chat uses the Python backend's GEMINI_API_KEY. The provider settings below apply to the original document tools.</p></div>
           <div class="form-group">
             <label for="ui-locale">界面语言</label>
             <select id="ui-locale">
@@ -80,7 +81,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="speech-recognition-lang">录音识别语言（实时转写）</label>
+            <label for="speech-recognition-lang">录音识别语言（Whisper）</label>
             <select id="speech-recognition-lang">
               <option value="en-US">English</option>
               <option value="zh-CN">中文</option>
@@ -89,7 +90,7 @@
               <option value="es-ES">Español</option>
               <option value="fr-FR">Français</option>
             </select>
-            <small>与「翻译目标语言」无关。浏览器 Web Speech 不能可靠自动识别多语言，请按课堂主要用语选择。</small>
+            <small>与「翻译目标语言」无关。转写在浏览器本地用 Whisper 完成，音频不会上传。请按课堂主要用语选择。</small>
           </div>
           <button id="btn-save-settings" class="btn btn-primary">保存设置</button>
         </div>
@@ -249,7 +250,7 @@
             </div>
             <div class="recorder-lang-group">
               <label class="recorder-lang-label" for="recorder-speech-lang">识别语言</label>
-              <select id="recorder-speech-lang" class="recorder-speech-lang" title="实时转写所用 Web Speech 语言，与右上角「设置」›「录音识别语言」同步。浏览器无法可靠自动识别多语种，请按课堂主要用语选择。" aria-label="录音识别语言">
+              <select id="recorder-speech-lang" class="recorder-speech-lang" title="Whisper 转写语言，与右上角「设置」›「录音识别语言」同步。请按课堂主要用语选择。" aria-label="录音识别语言">
                 <option value="en-US">English</option>
                 <option value="zh-CN">中文</option>
                 <option value="ja-JP">日本語</option>
@@ -259,10 +260,10 @@
               </select>
             </div>
           </div>
-          <p class="recorder-speech-hint">与设置中的「录音识别语言」同步 · 悬停下拉框可查看说明</p>
+          <p class="recorder-speech-hint">本地 Whisper 分段转写，音频不上传 · 与设置中的识别语言同步</p>
           <div class="transcript-area">
             <div class="transcript-header">
-              <h4>实时转写文本</h4>
+              <h4>转写文本</h4>
               <div class="transcript-actions">
                 <button class="btn btn-sm" id="btn-correct" title="AI 勘误校正" disabled>🔍 AI 勘误</button>
                 <button class="btn btn-sm" id="btn-save-txt" title="保存文本" disabled>💾 保存文本</button>
@@ -270,7 +271,7 @@
               </div>
             </div>
             <div class="transcript-text" id="transcript-text" contenteditable="true">
-              <p class="placeholder-text">录音开始后，转写文本将显示在这里...</p>
+              <p class="placeholder-text">录音开始后，Whisper 转写文本将显示在这里...</p>
             </div>
           </div>
         </div>

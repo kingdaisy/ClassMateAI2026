@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS passages (
     chunk_index   INTEGER NOT NULL,
     char_start    INTEGER NOT NULL,
     char_end      INTEGER NOT NULL,
-    text          TEXT NOT NULL
+    text          TEXT NOT NULL,
+    text_origin   TEXT NOT NULL DEFAULT 'extract' CHECK (text_origin IN ('extract', 'ocr'))
 );
 
 CREATE INDEX IF NOT EXISTS idx_passages_document
@@ -91,7 +92,9 @@ _PASSAGE_KEYS = (
     "char_start",
     "char_end",
     "text",
+    "text_origin",
 )
+TEXT_ORIGINS = ("extract", "ocr")
 
 
 @dataclass(frozen=True)
@@ -107,6 +110,7 @@ class Passage:
     char_start: int
     char_end: int
     text: str
+    text_origin: str = "extract"
 
     def to_dict(self) -> dict:
         return {key: getattr(self, key) for key in _PASSAGE_KEYS}
@@ -122,7 +126,16 @@ class CorpusDB:
         self.conn.row_factory = sqlite3.Row
         self.conn.execute("PRAGMA busy_timeout = 5000")
         self.conn.executescript(_SCHEMA)
+        self._migrate()
         self._tx = False
+
+    def _migrate(self) -> None:
+        columns = {row[1] for row in self.conn.execute("PRAGMA table_info(passages)")}
+        if "text_origin" not in columns:
+            self.conn.execute(
+                "ALTER TABLE passages ADD COLUMN text_origin TEXT NOT NULL DEFAULT 'extract'"
+            )
+            self.conn.commit()
 
     def close(self) -> None:
         self.conn.close()
@@ -166,6 +179,39 @@ class CorpusDB:
                 self._insert(passage)
         return len(passages)
 
+    def replace_page(
+        self,
+        corpus_id: str,
+        filename: str,
+        page_number: int,
+        passages: list[Passage],
+    ) -> int:
+        """Replace every chunk from one PDF page. Other pages of the file stay."""
+        corpus_id = check_corpus_id(corpus_id)
+        filename = check_filename(filename)
+        if page_number < 1:
+            raise ValueError("page_number must be a positive integer")
+        for passage in passages:
+            if (
+                passage.corpus_id != corpus_id
+                or passage.filename != filename
+                or passage.page_number != page_number
+            ):
+                raise ValueError(
+                    f"{passage.passage_id} does not belong to {corpus_id}/{filename} p.{page_number}"
+                )
+        with self.transaction():
+            self.conn.execute(
+                """
+                DELETE FROM passages
+                WHERE corpus_id = ? AND filename = ? AND page_number = ?
+                """,
+                (corpus_id, filename, page_number),
+            )
+            for passage in passages:
+                self._insert(passage)
+        return len(passages)
+
     def search(
         self,
         question: str,
@@ -198,7 +244,7 @@ class CorpusDB:
             SELECT
                 p.passage_id, p.corpus_id, p.source_type, p.filename,
                 p.page_number, p.section_index, p.heading, p.chunk_index,
-                p.char_start, p.char_end, p.text,
+                p.char_start, p.char_end, p.text, p.text_origin,
                 -bm25(passages_fts) AS score,
                 snippet(passages_fts, 2, '[', ']', '…', 12) AS snippet
             FROM passages_fts
@@ -256,7 +302,8 @@ class CorpusDB:
         rows = self.conn.execute(
             """
             SELECT passage_id, corpus_id, source_type, filename, page_number,
-                   section_index, heading, chunk_index, char_start, char_end, text
+                   section_index, heading, chunk_index, char_start, char_end, text,
+                   text_origin
             FROM passages
             WHERE (? IS NULL OR corpus_id = ?)
             ORDER BY corpus_id, filename, section_index, chunk_index
@@ -310,8 +357,9 @@ class CorpusDB:
             """
             INSERT INTO passages (
                 passage_id, corpus_id, source_type, filename, page_number,
-                section_index, heading, chunk_index, char_start, char_end, text
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                section_index, heading, chunk_index, char_start, char_end, text,
+                text_origin
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 passage.passage_id,
@@ -325,6 +373,7 @@ class CorpusDB:
                 passage.char_start,
                 passage.char_end,
                 passage.text,
+                passage.text_origin,
             ),
         )
 
@@ -390,10 +439,13 @@ def check_passage(passage: Passage) -> None:
         raise ValueError("invalid character offsets")
     if not isinstance(passage.text, str) or not passage.text.strip():
         raise ValueError("passage text is empty")
+    if passage.text_origin not in TEXT_ORIGINS:
+        raise ValueError(f"text_origin must be one of {', '.join(TEXT_ORIGINS)}")
 
 
 def passage_from_dict(payload: dict) -> Passage:
-    missing = [key for key in _PASSAGE_KEYS if key not in payload]
+    required = [key for key in _PASSAGE_KEYS if key != "text_origin"]
+    missing = [key for key in required if key not in payload]
     if missing:
         raise ValueError(f"passage is missing {', '.join(missing)}")
     heading = payload["heading"]
@@ -410,6 +462,7 @@ def passage_from_dict(payload: dict) -> Passage:
         char_start=payload["char_start"],
         char_end=payload["char_end"],
         text=payload["text"],
+        text_origin=payload.get("text_origin") or "extract",
     )
 
 
