@@ -1,0 +1,2763 @@
+[
+ {
+  "id": "1.1",
+  "part": 1,
+  "q": "You try four learning rates for a model. Which protocol gives a trustworthy final number?",
+  "options": {
+   "A": "Keep the learning rate with the best test accuracy and report that test accuracy",
+   "B": "Fit on training, choose the learning rate and checkpoint on validation, then evaluate that choice once on test",
+   "C": "Compute normalization statistics on all data including test, then tune on validation",
+   "D": "Add the test set to training, choose on validation, and report validation accuracy"
+  },
+  "answer": "B",
+  "gloss": "试了四个学习率，问哪种流程得到的最终分数可信。",
+  "gold": [
+   8,
+   9
+  ]
+ },
+ {
+  "id": "1.2",
+  "part": 1,
+  "q": "You standardize a feature (subtract mean, divide by std). Where should the mean and std come from?",
+  "options": {
+   "A": "All data, for the most accurate estimate",
+   "B": "The training set only, then applied unchanged to validation and test",
+   "C": "Each split separately",
+   "D": "Training plus validation"
+  },
+  "answer": "B",
+  "gloss": "做标准化时，均值和标准差应该用哪部分数据算。",
+  "gold": [
+   7
+  ]
+ },
+ {
+  "id": "1.3",
+  "part": 1,
+  "q": "Two decision trees are fit on the same data. Depth 2: train error 10%, validation error 15%. Depth 10: train error 0%, validation error 25%. Which do you select?",
+  "options": {
+   "A": "Depth 10, because training error is lowest",
+   "B": "Depth 2, because validation error is lowest",
+   "C": "Whichever has lower test error",
+   "D": "Average the two trees' training errors and pick the closer one"
+  },
+  "answer": "B",
+  "gloss": "两棵树，一棵浅一棵深，给了训练和验证误差，问选哪棵。",
+  "gold": [
+   6
+  ]
+ },
+ {
+  "id": "1.4",
+  "part": 1,
+  "q": "After you freeze the depth-2 tree, its test error is 20% (validation was 15%). What should you do?",
+  "options": {
+   "A": "Switch to the depth-10 tree in case it does better on test",
+   "B": "Report 20% as the final estimate and keep the selection",
+   "C": "Retrain on the test set",
+   "D": "Tune the depth again using test error"
+  },
+  "answer": "B",
+  "gloss": "选好模型后测试误差比验证差了一点，问接下来该怎么做。",
+  "gold": [
+   6
+  ]
+ },
+ {
+  "id": "1.5",
+  "part": 1,
+  "q": "An unpruned tree has zero training error but high validation error. You choose the pruning depth with the lowest validation error, then test once. Which is correct?",
+  "options": {
+   "A": "Zero training error means the unpruned tree will generalize well",
+   "B": "The pruning depth should minimize training error",
+   "C": "The selected tree can still have nonzero test error",
+   "D": "Choosing depth on the test set keeps the estimate unbiased"
+  },
+  "answer": "C",
+  "gloss": "用验证集选剪枝深度、最后测一次，问哪种说法对。",
+  "gold": [
+   20,
+   21
+  ]
+ },
+ {
+  "id": "1.6",
+  "part": 1,
+  "q": "As a decision tree's max_depth increases, what usually happens?",
+  "options": {
+   "A": "Training and validation error both keep decreasing",
+   "B": "Training error decreases; validation error first decreases, then increases",
+   "C": "Training error increases; validation error decreases",
+   "D": "Both stay the same"
+  },
+  "answer": "B",
+  "gloss": "决策树越深，训练和验证误差一般怎么变。",
+  "gold": [
+   14,
+   15
+  ]
+ },
+ {
+  "id": "1.7",
+  "part": 1,
+  "q": "Training error is 2% and validation error is 25% (same data source). What is the best first thing to try?",
+  "options": {
+   "A": "Increase model capacity",
+   "B": "Add regularization, get more data, or use a simpler model",
+   "C": "Train for more epochs",
+   "D": "Tune on the test set"
+  },
+  "answer": "B",
+  "gloss": "训练误差很低、验证误差很高（过拟合），问先做什么。",
+  "gold": [
+   18
+  ]
+ },
+ {
+  "id": "1.8",
+  "part": 1,
+  "q": "Training error is 30% and validation error is 31%, both far worse than expected. What is the best first thing to try?",
+  "options": {
+   "A": "Stronger L2 regularization",
+   "B": "More capacity, better features, or longer training",
+   "C": "A smaller model",
+   "D": "Stop training earlier"
+  },
+  "answer": "B",
+  "gloss": "训练和验证误差都很高（欠拟合），问先做什么。",
+  "gold": [
+   18
+  ]
+ },
+ {
+  "id": "1.9",
+  "part": 1,
+  "q": "A recipe is refit on four independent training sets. At x₀ it predicts 2, 18, 6, 14; the target is 10. Describe it.",
+  "options": {
+   "A": "High bias, low variance",
+   "B": "Low bias, low variance",
+   "C": "Low bias, high variance",
+   "D": "High bias, high variance"
+  },
+  "answer": "C",
+  "gloss": "同一方法在四份数据上的预测忽高忽低、平均正好是目标，问是高偏差还是高方差。",
+  "gold": [
+   16,
+   17
+  ]
+ },
+ {
+  "id": "1.10",
+  "part": 1,
+  "q": "Refits predict 5, 6, 5, 6 at x₀; the target is 10. Describe it.",
+  "options": {
+   "A": "High bias, low variance",
+   "B": "Low bias, high variance",
+   "C": "Low bias, low variance",
+   "D": "High bias, high variance"
+  },
+  "answer": "A",
+  "gloss": "四次预测很稳定但都离目标很远，问是高偏差还是高方差。",
+  "gold": [
+   17
+  ]
+ },
+ {
+  "id": "1.11",
+  "part": 1,
+  "q": "Three trees trained on resampled data predict 3, 6, 12 for the same input. What does the averaged ensemble output, and what does averaging mainly aim to reduce?",
+  "options": {
+   "A": "7; variance (sensitivity to the training sample)",
+   "B": "7; bias",
+   "C": "6; variance",
+   "D": "12; bias"
+  },
+  "answer": "A",
+  "gloss": "三棵树取平均输出多少，平均主要是为了降什么。",
+  "gold": [
+   19
+  ]
+ },
+ {
+  "id": "1.12",
+  "part": 1,
+  "q": "A defect detector gives TP = 18, FP = 6, FN = 12. What are precision and recall?",
+  "options": {
+   "A": "Precision 0.60, recall 0.75",
+   "B": "Precision 0.75, recall 0.60",
+   "C": "Precision 0.75, recall 0.40",
+   "D": "Precision 0.60, recall 0.40"
+  },
+  "answer": "B",
+  "gloss": "给了 TP、FP、FN，算 precision 和 recall。",
+  "gold": [
+   23,
+   24
+  ]
+ },
+ {
+  "id": "1.13",
+  "part": 1,
+  "q": "Precision is 0.5 and recall is 1.0. What is the F1 score?",
+  "options": {
+   "A": "0.75",
+   "B": "0.67",
+   "C": "0.5",
+   "D": "1.0"
+  },
+  "answer": "B",
+  "gloss": "已知 precision 和 recall，算 F1。",
+  "gold": [
+   23
+  ]
+ },
+ {
+  "id": "1.14",
+  "part": 1,
+  "q": "Of 2,000 transactions, 20 are fraud (positive). A model labels every transaction as legitimate. Which is correct?",
+  "options": {
+   "A": "Accuracy 99%, recall 0%, precision undefined",
+   "B": "Accuracy 99%, recall 0%, precision 0%",
+   "C": "Accuracy 1%, recall 0%, precision undefined",
+   "D": "Accuracy 99%, recall 100%, precision 0%"
+  },
+  "answer": "A",
+  "gloss": "欺诈只占 1%，模型全判正常，问它的准确率和召回率。",
+  "gold": [
+   22
+  ]
+ },
+ {
+  "id": "1.15",
+  "part": 1,
+  "q": "You RAISE the flagging threshold (fewer items flagged positive). Which must be true?",
+  "options": {
+   "A": "Recall cannot increase",
+   "B": "Precision must increase",
+   "C": "Both precision and recall decrease",
+   "D": "Recall must increase"
+  },
+  "answer": "A",
+  "gloss": "把判正的门槛调高（报的更少），问哪个指标一定变化。",
+  "gold": [
+   25
+  ]
+ },
+ {
+  "id": "1.16",
+  "part": 1,
+  "q": "In disease screening, missing a sick patient is far more costly than a false alarm. Which metric should lead threshold selection?",
+  "options": {
+   "A": "Accuracy",
+   "B": "Precision",
+   "C": "Specificity",
+   "D": "Recall, while tracking precision so the follow-up workload stays manageable"
+  },
+  "answer": "D",
+  "gloss": "漏诊代价远大于误报，问调门槛时应以哪个指标为主。",
+  "gold": [
+   26,
+   27
+  ]
+ },
+ {
+  "id": "1.17",
+  "part": 1,
+  "q": "Neighbors sorted nearest to farthest have labels: cat, dog, dog, cat, cat. Unweighted vote. Predictions for k = 1, 3, 5?",
+  "options": {
+   "A": "cat, cat, cat",
+   "B": "cat, dog, cat",
+   "C": "dog, dog, cat",
+   "D": "cat, dog, dog"
+  },
+  "answer": "B",
+  "gloss": "邻居按距离排好了，问 k=1、3、5 时分别投票出什么。",
+  "gold": [
+   28
+  ]
+ },
+ {
+  "id": "1.18",
+  "part": 1,
+  "q": "Unweighted kNN regression with k = 4. The four nearest targets are 3, 5, 8, 12. Prediction?",
+  "options": {
+   "A": "28",
+   "B": "6.5",
+   "C": "7",
+   "D": "12"
+  },
+  "answer": "C",
+  "gloss": "kNN 回归 k=4，给了四个邻居的值，求预测。",
+  "gold": [
+   29,
+   30
+  ]
+ },
+ {
+  "id": "1.19",
+  "part": 1,
+  "q": "You have 1,000 training examples with 20 features each. How many parameters does a 5-nearest-neighbor classifier LEARN?",
+  "options": {
+   "A": "0",
+   "B": "5",
+   "C": "20",
+   "D": "20,000"
+  },
+  "answer": "A",
+  "gloss": "5-NN 分类器训练时学了多少个参数。",
+  "gold": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ]
+ },
+ {
+  "id": "1.20",
+  "part": 1,
+  "q": "Compared with a trained CNN, why is kNN slow at prediction time on a huge training set?",
+  "options": {
+   "A": "It must run gradient descent for each query",
+   "B": "It must compute distances to all stored training examples",
+   "C": "It has too many layers",
+   "D": "It recomputes k for each query"
+  },
+  "answer": "B",
+  "gloss": "为什么 kNN 在大数据集上预测很慢。",
+  "gold": []
+ },
+ {
+  "id": "1.21",
+  "part": 1,
+  "q": "A k-means cluster contains points 0, 4, 8. With the center at the cluster mean, what is the cluster's objective J?",
+  "options": {
+   "A": "8",
+   "B": "16",
+   "C": "32",
+   "D": "48"
+  },
+  "answer": "C",
+  "gloss": "一个簇有三个点，求 k-means 目标 J（到中心的距离平方和）。",
+  "gold": [
+   39
+  ]
+ },
+ {
+  "id": "1.22",
+  "part": 1,
+  "q": "In the k-means loop, after each point is assigned to its nearest center, how is each center updated?",
+  "options": {
+   "A": "Set to the median of its points",
+   "B": "Set to the mean of its assigned points",
+   "C": "Set to the farthest point",
+   "D": "Chosen at random again"
+  },
+  "answer": "B",
+  "gloss": "k-means 分配完点后，中心怎么更新。",
+  "gold": [
+   35,
+   36,
+   37,
+   38,
+   39
+  ]
+ },
+ {
+  "id": "1.23",
+  "part": 1,
+  "q": "Two converged k-means runs on the same data and k give J = 8 and J = 10. Which is correct?",
+  "options": {
+   "A": "Prefer the J = 8 run, but this does not prove it is the global optimum",
+   "B": "Prefer J = 10 because it explored more",
+   "C": "They are equally good because both converged",
+   "D": "k-means always finds the global optimum, so this cannot happen"
+  },
+  "answer": "A",
+  "gloss": "同样数据两次 k-means 得到不同 J，问哪种说法对。",
+  "gold": [
+   40
+  ]
+ },
+ {
+  "id": "2.1",
+  "part": 2,
+  "q": "Each example is a 28×28 image flattened into features, and the first hidden layer has 128 neurons. What is the shape of W1 (row-vector convention), and the layer output for one example?",
+  "options": {
+   "A": "28×128; 1×128",
+   "B": "784×128; 1×128",
+   "C": "128×784; 1×784",
+   "D": "784×784; 1×128"
+  },
+  "answer": "B",
+  "gloss": "28×28 图片拉平进 128 个神经元的层，求 W1 的形状和一个样本的输出形状。",
+  "gold": [
+   42,
+   43,
+   44
+  ]
+ },
+ {
+  "id": "2.2",
+  "part": 2,
+  "q": "A dense network has widths 3 → 5 → 2 (input, hidden, output), with biases. How many trainable parameters?",
+  "options": {
+   "A": "25",
+   "B": "30",
+   "C": "32",
+   "D": "40"
+  },
+  "answer": "C",
+  "gloss": "3→5→2 的全连接网（有偏置），数参数。",
+  "gold": [
+   45
+  ]
+ },
+ {
+  "id": "2.3",
+  "part": 2,
+  "q": "A dense network with NO biases has widths 4, 6, 6, 3. If both hidden widths double to 12, how many weights does it have?",
+  "options": {
+   "A": "156",
+   "B": "228",
+   "C": "312",
+   "D": "456"
+  },
+  "answer": "B",
+  "gloss": "无偏置的 4,6,6,3 网络，隐层宽度翻倍后有多少权重。",
+  "gold": [
+   46,
+   47
+  ]
+ },
+ {
+  "id": "2.4",
+  "part": 2,
+  "q": "An MLP 784 → 128 → 128 → 10 with biases. How many parameters?",
+  "options": {
+   "A": "118,016",
+   "B": "118,282",
+   "C": "100,480",
+   "D": "16,512"
+  },
+  "answer": "B",
+  "gloss": "784→128→128→10 的 MLP（有偏置），数参数。",
+  "gold": [
+   43,
+   44,
+   45
+  ]
+ },
+ {
+  "id": "2.5",
+  "part": 2,
+  "q": "Two layers with no activation between them: h = 4x − 1 and y = −2h + 3. Which single layer is equivalent?",
+  "options": {
+   "A": "y = −8x + 5",
+   "B": "y = −8x + 2",
+   "C": "y = 2x + 2",
+   "D": "They cannot be combined"
+  },
+  "answer": "A",
+  "gloss": "两层线性层中间没激活，合成一个等价的单层。",
+  "gold": [
+   48
+  ]
+ },
+ {
+  "id": "2.6",
+  "part": 2,
+  "q": "Why do neural networks need a nonlinearity (like ReLU) between layers?",
+  "options": {
+   "A": "To reduce the number of parameters",
+   "B": "Without it, stacked layers collapse into one linear function",
+   "C": "To make training deterministic",
+   "D": "To keep outputs positive"
+  },
+  "answer": "B",
+  "gloss": "层与层之间为什么需要非线性激活。",
+  "gold": [
+   48,
+   49,
+   50
+  ]
+ },
+ {
+  "id": "2.7",
+  "part": 2,
+  "q": "An MLP with one hidden layer and NO activations. Which function can it fit exactly?",
+  "options": {
+   "A": "y = 3x − 1",
+   "B": "y = |x|",
+   "C": "y = x²",
+   "D": "Both B and C"
+  },
+  "answer": "A",
+  "gloss": "没有激活函数的 MLP 能精确拟合哪种函数。",
+  "gold": []
+ },
+ {
+  "id": "2.8",
+  "part": 2,
+  "q": "Inputs x₁ = 2, x₂ = −1. Hidden h₁ = ReLU(x₁ + 2x₂ + 1), h₂ = ReLU(−x₁). Output y = 3h₁ − 2h₂ + 0.5. What is y?",
+  "options": {
+   "A": "3.5",
+   "B": "7.5",
+   "C": "0.5",
+   "D": "1"
+  },
+  "answer": "A",
+  "gloss": "给输入和两个 ReLU 隐单元，做一遍前向求 y。",
+  "gold": [
+   51,
+   52,
+   53
+  ]
+ },
+ {
+  "id": "2.9",
+  "part": 2,
+  "q": "One neuron receives inputs 1, 2, 3 with weights 4, 5, 6, sums them, and applies a linear activation that multiplies by 3. Output?",
+  "options": {
+   "A": "32",
+   "B": "96",
+   "C": "9",
+   "D": "18"
+  },
+  "answer": "B",
+  "gloss": "一个神经元三个输入三个权重，加权求和后乘 3，求输出。",
+  "gold": []
+ },
+ {
+  "id": "2.10",
+  "part": 2,
+  "q": "Which activation is the usual default in hidden layers, helps against vanishing gradients, but can \"die\" (output zero for all inputs)?",
+  "options": {
+   "A": "Sigmoid",
+   "B": "tanh",
+   "C": "ReLU",
+   "D": "Linear"
+  },
+  "answer": "C",
+  "gloss": "哪个激活函数是默认首选、缓解梯度消失但会\"死掉\"。",
+  "gold": [
+   56
+  ]
+ },
+ {
+  "id": "2.11",
+  "part": 2,
+  "q": "Which is a listed limitation of the sigmoid activation?",
+  "options": {
+   "A": "Its output is unbounded",
+   "B": "It is prone to vanishing gradients and is not zero-centered",
+   "C": "It has no derivative",
+   "D": "It cannot be used in an output layer"
+  },
+  "answer": "B",
+  "gloss": "sigmoid 激活有什么缺点。",
+  "gold": [
+   55
+  ]
+ },
+ {
+  "id": "2.12",
+  "part": 2,
+  "q": "How do you tell the sigmoid curve from the tanh curve on a plot?",
+  "options": {
+   "A": "Sigmoid ranges from 0 to 1; tanh ranges from −1 to 1",
+   "B": "Sigmoid ranges from −1 to 1; tanh from 0 to 1",
+   "C": "Sigmoid has a sharp corner at 0",
+   "D": "tanh is linear for positive inputs"
+  },
+  "answer": "A",
+  "gloss": "图上怎么区分 sigmoid 和 tanh 曲线。",
+  "gold": []
+ },
+ {
+  "id": "2.13",
+  "part": 2,
+  "q": "Input width 32, kernel 3, padding 1, stride 1. Output width?",
+  "options": {
+   "A": "30",
+   "B": "31",
+   "C": "32",
+   "D": "34"
+  },
+  "answer": "C",
+  "gloss": "用卷积输出公式算宽度：n=32, k=3, p=1, s=1。",
+  "gold": [
+   73,
+   74
+  ]
+ },
+ {
+  "id": "2.14",
+  "part": 2,
+  "q": "Input width 28, kernel 5, padding 0, stride 1. Output width?",
+  "options": {
+   "A": "23",
+   "B": "24",
+   "C": "25",
+   "D": "28"
+  },
+  "answer": "B",
+  "gloss": "用卷积输出公式算宽度：n=28, k=5, p=0, s=1。",
+  "gold": [
+   74
+  ]
+ },
+ {
+  "id": "2.15",
+  "part": 2,
+  "q": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+  "options": {
+   "A": "5",
+   "B": "6",
+   "C": "10",
+   "D": "11"
+  },
+  "answer": "B",
+  "gloss": "用卷积输出公式算宽度：n=11, k=3, p=1, s=2。",
+  "gold": [
+   73,
+   74
+  ]
+ },
+ {
+  "id": "2.16",
+  "part": 2,
+  "q": "Input width n = 9, padding 1, kernel 3, stride 2. How many outputs?",
+  "options": {
+   "A": "4",
+   "B": "5",
+   "C": "7",
+   "D": "9"
+  },
+  "answer": "B",
+  "gloss": "用卷积输出公式算宽度：n=9, k=3, p=1, s=2。",
+  "gold": [
+   74
+  ]
+ },
+ {
+  "id": "2.17",
+  "part": 2,
+  "q": "A 30×30×3 input passes through one convolution with a square K×K kernel, stride 1, padding 0, giving 26×26×8. What is K?",
+  "options": {
+   "A": "3",
+   "B": "4",
+   "C": "5",
+   "D": "8"
+  },
+  "answer": "C",
+  "gloss": "已知输入 30×30 输出 26×26，反推卷积核大小 K。",
+  "gold": [
+   84,
+   85
+  ]
+ },
+ {
+  "id": "2.18",
+  "part": 2,
+  "q": "A first conv layer maps (32, 32, 3) to (28, 28, 4), no padding, stride 1. Its kernel shape as (input channels, height, width, output channels)?",
+  "options": {
+   "A": "(3, 5, 5, 4)",
+   "B": "(4, 5, 5, 3)",
+   "C": "(3, 4, 4, 4)",
+   "D": "(3, 28, 28, 4)"
+  },
+  "answer": "A",
+  "gloss": "已知输入输出形状，写出卷积核的四维形状。",
+  "gold": []
+ },
+ {
+  "id": "2.19",
+  "part": 2,
+  "q": "Two 3×3 filters over a 3-channel input, one bias per filter. How many parameters?",
+  "options": {
+   "A": "18",
+   "B": "54",
+   "C": "56",
+   "D": "20"
+  },
+  "answer": "C",
+  "gloss": "两个 3×3 滤波器、输入 3 通道，数参数。",
+  "gold": [
+   75
+  ]
+ },
+ {
+  "id": "2.20",
+  "part": 2,
+  "q": "Ten 5×5 filters over a 3-channel input, with biases. How many parameters?",
+  "options": {
+   "A": "250",
+   "B": "750",
+   "C": "760",
+   "D": "2,560"
+  },
+  "answer": "C",
+  "gloss": "十个 5×5 滤波器、输入 3 通道，数参数。",
+  "gold": [
+   75,
+   76
+  ]
+ },
+ {
+  "id": "2.21",
+  "part": 2,
+  "q": "The same conv layer is applied to a 64×64 image instead of a 32×32 image. What happens to its parameter count?",
+  "options": {
+   "A": "It quadruples",
+   "B": "It doubles",
+   "C": "It stays the same",
+   "D": "It depends on padding"
+  },
+  "answer": "C",
+  "gloss": "同一个卷积层换成更大的图片，参数量会不会变。",
+  "gold": [
+   57,
+   75
+  ]
+ },
+ {
+  "id": "2.22",
+  "part": 2,
+  "q": "An image is 64×64×3. How many parameters does ONE 1×1 conv filter have, without bias?",
+  "options": {
+   "A": "1",
+   "B": "3",
+   "C": "4,096",
+   "D": "12,288"
+  },
+  "answer": "B",
+  "gloss": "64×64×3 图上一个 1×1 滤波器（无偏置）有几个参数。",
+  "gold": []
+ },
+ {
+  "id": "2.23",
+  "part": 2,
+  "q": "A 1×1 conv layer maps 64 input channels to 16 output channels, with biases. Parameters?",
+  "options": {
+   "A": "1,024",
+   "B": "1,040",
+   "C": "80",
+   "D": "65"
+  },
+  "answer": "B",
+  "gloss": "1×1 卷积 64 通道→16 通道（有偏置），数参数。",
+  "gold": [
+   78
+  ]
+ },
+ {
+  "id": "2.24",
+  "part": 2,
+  "q": "A direct 3×3 conv maps 64 channels to 32 channels, with biases. Parameters?",
+  "options": {
+   "A": "18,432",
+   "B": "18,464",
+   "C": "4,640",
+   "D": "5,680"
+  },
+  "answer": "B",
+  "gloss": "3×3 卷积 64 通道→32 通道（有偏置），数参数。",
+  "gold": [
+   78
+  ]
+ },
+ {
+  "id": "2.25",
+  "part": 2,
+  "q": "A 1×1 conv has weights (3, −1) over 2 channels and bias 2. At one position the channels are (1, 4). Output?",
+  "options": {
+   "A": "1",
+   "B": "3",
+   "C": "9",
+   "D": "−1"
+  },
+  "answer": "A",
+  "gloss": "给 1×1 卷积的权重、偏置和某位置的通道值，算输出。",
+  "gold": [
+   77
+  ]
+ },
+ {
+  "id": "2.26",
+  "part": 2,
+  "q": "What does a 1×1 convolution compute?",
+  "options": {
+   "A": "A blur over neighboring pixels",
+   "B": "A learned combination of the channels at one spatial position",
+   "C": "A max over a 1×1 window",
+   "D": "Nothing; it is an identity"
+  },
+  "answer": "B",
+  "gloss": "1×1 卷积到底在算什么。",
+  "gold": [
+   77,
+   78
+  ]
+ },
+ {
+  "id": "2.27",
+  "part": 2,
+  "q": "A 3×3 conv (stride 1, padding 1) maps 8×8×64 to 8×8×16. You change only the filter count from 16 to 24. What changes?",
+  "options": {
+   "A": "Output channels become 24; height, width, and each filter's 3×3×64 shape stay the same",
+   "B": "Each filter covers more neighboring positions",
+   "C": "Output height and width grow",
+   "D": "Each filter now reads only 24 input channels"
+  },
+  "answer": "A",
+  "gloss": "只把滤波器个数从 16 改成 24，哪些东西会变。",
+  "gold": [
+   79,
+   80
+  ]
+ },
+ {
+  "id": "2.28",
+  "part": 2,
+  "q": "A batch of 2 RGB images of size 32×32 goes through 6 filters of size 5×5, stride 1, no padding. Output tensor shape (N × C × H × W)?",
+  "options": {
+   "A": "2×3×28×28",
+   "B": "2×6×28×28",
+   "C": "6×2×32×32",
+   "D": "2×6×32×32"
+  },
+  "answer": "B",
+  "gloss": "一批 2 张 RGB 图经过 6 个 5×5 滤波器，求输出张量形状。",
+  "gold": [
+   71,
+   72
+  ]
+ },
+ {
+  "id": "2.29",
+  "part": 2,
+  "q": "2×2 max pooling with stride 2 is applied to rows [1,1,2,4], [5,6,7,8], [3,2,1,0], [1,2,3,4]. Output?",
+  "options": {
+   "A": "[[6, 8], [3, 4]]",
+   "B": "[[5, 8], [3, 4]]",
+   "C": "[[3.25, 5.25], [2, 2]]",
+   "D": "[[6, 7], [2, 3]]"
+  },
+  "answer": "A",
+  "gloss": "对 4×4 矩阵做 2×2、步长 2 的最大池化，求结果。",
+  "gold": [
+   81
+  ]
+ },
+ {
+  "id": "2.30",
+  "part": 2,
+  "q": "Which statement about max pooling is true?",
+  "options": {
+   "A": "It has learnable weights",
+   "B": "It is a linear operation",
+   "C": "It has no learnable parameters and is not linear",
+   "D": "It increases the number of channels"
+  },
+  "answer": "C",
+  "gloss": "关于最大池化哪个说法对。",
+  "gold": [
+   82,
+   83
+  ]
+ },
+ {
+  "id": "2.31",
+  "part": 2,
+  "q": "Which CNN layer is the cheapest in floating-point operations?",
+  "options": {
+   "A": "Convolution with bias",
+   "B": "Max pooling",
+   "C": "Sigmoid activation",
+   "D": "Batch normalization"
+  },
+  "answer": "B",
+  "gloss": "CNN 里哪种层计算量（浮点运算）最小。",
+  "gold": []
+ },
+ {
+  "id": "2.32",
+  "part": 2,
+  "q": "An 8×8 image goes through a 1×1 conv (stride 1) and then an 8×8 max pool. Pixels are shuffled; weights unchanged. Does the output change?",
+  "options": {
+   "A": "Yes",
+   "B": "No",
+   "C": "Depends on the shuffle",
+   "D": "Depends on the weights"
+  },
+  "answer": "B",
+  "gloss": "1×1 卷积后接覆盖全图的最大池化，打乱像素后输出变不变。",
+  "gold": [
+   246
+  ]
+ },
+ {
+  "id": "2.33",
+  "part": 2,
+  "q": "Are pooling layers necessary in a CNN?",
+  "options": {
+   "A": "Yes, without them spatial correlation is lost",
+   "B": "Yes, without them gradients vanish",
+   "C": "No, they mainly reduce spatial size and help against overfitting",
+   "D": "No, they mainly add nonlinearity"
+  },
+  "answer": "C",
+  "gloss": "CNN 是否一定需要池化层。",
+  "gold": [
+   82
+  ]
+ },
+ {
+  "id": "2.34",
+  "part": 2,
+  "q": "When a CNN is called \"deep,\" this refers to:",
+  "options": {
+   "A": "The number of filters per layer",
+   "B": "The filter size",
+   "C": "The number of layers",
+   "D": "The number of pooling layers"
+  },
+  "answer": "C",
+  "gloss": "说 CNN \"深\" 指的是什么。",
+  "gold": []
+ },
+ {
+  "id": "3.1",
+  "part": 3,
+  "q": "A spam classifier outputs a score s and predicts spam if s ≥ 0. For a known spam email, the score moves from −2 to −1. What happens to the 0/1 loss?",
+  "options": {
+   "A": "It drops from 1 to 0.5",
+   "B": "It stays at 1",
+   "C": "It drops to 0",
+   "D": "It becomes undefined"
+  },
+  "answer": "B",
+  "gloss": "垃圾邮件分数从 −2 变到 −1，0/1 损失变不变。",
+  "gold": [
+   87
+  ]
+ },
+ {
+  "id": "3.2",
+  "part": 3,
+  "q": "Why can't gradient descent train a classifier directly on the 0/1 (mistake-count) loss?",
+  "options": {
+   "A": "It is too slow to compute",
+   "B": "Its slope is zero on flat regions and undefined at the jump, so it gives no direction",
+   "C": "It only works for regression",
+   "D": "It causes exploding gradients"
+  },
+  "answer": "B",
+  "gloss": "为什么不能直接对 0/1 损失做梯度下降。",
+  "gold": [
+   88
+  ]
+ },
+ {
+  "id": "3.3",
+  "part": 3,
+  "q": "Loss L = (ŷ − t)² with target t = 2 and prediction ŷ = 3. What is dL/dŷ, and which way should ŷ move?",
+  "options": {
+   "A": "+2; decrease ŷ",
+   "B": "−2; increase ŷ",
+   "C": "+1; decrease ŷ",
+   "D": "+2; increase ŷ"
+  },
+  "answer": "A",
+  "gloss": "平方损失（无 ½）求 dL/dŷ，并判断 ŷ 该往哪边调。",
+  "gold": [
+   89
+  ]
+ },
+ {
+  "id": "3.4",
+  "part": 3,
+  "q": "Loss L = ½(ŷ − t)² with t = 5 and ŷ = 2. What is dL/dŷ?",
+  "options": {
+   "A": "−6",
+   "B": "−3",
+   "C": "3",
+   "D": "9"
+  },
+  "answer": "B",
+  "gloss": "带 ½ 的平方损失求 dL/dŷ。",
+  "gold": [
+   104
+  ]
+ },
+ {
+  "id": "3.5",
+  "part": 3,
+  "q": "Gradient descent uses w ← w − η·(dL/dw) with η > 0. Backprop reports dL/dw < 0. What does the update do?",
+  "options": {
+   "A": "Decreases w",
+   "B": "Leaves w unchanged, since a negative slope means a minimum",
+   "C": "Increases w, because raising w lowers the loss locally",
+   "D": "Flips the sign of η"
+  },
+  "answer": "C",
+  "gloss": "梯度是负数时，梯度下降会让 w 变大还是变小。",
+  "gold": [
+   114,
+   115
+  ]
+ },
+ {
+  "id": "3.6",
+  "part": 3,
+  "q": "Current weight 2.0, gradient −0.5, learning rate 0.1. New weight?",
+  "options": {
+   "A": "1.95",
+   "B": "2.05",
+   "C": "2.5",
+   "D": "1.5"
+  },
+  "answer": "B",
+  "gloss": "已知权重、梯度、学习率，做一步更新。",
+  "gold": [
+   113
+  ]
+ },
+ {
+  "id": "3.7",
+  "part": 3,
+  "q": "f(x, y, z) = (x + y)·z with x = −2, y = 5, z = −4. What is ∂f/∂x?",
+  "options": {
+   "A": "3",
+   "B": "−4",
+   "C": "−12",
+   "D": "1"
+  },
+  "answer": "B",
+  "gloss": "计算图 f=(x+y)z，用链式法则求 ∂f/∂x。",
+  "gold": [
+   90,
+   91,
+   92,
+   93,
+   94
+  ]
+ },
+ {
+  "id": "3.8",
+  "part": 3,
+  "q": "One path: x = 2, z = wx + b with w = 2, b = −1, h = ReLU(z), ŷ = v·h with v = 1, target t = 1, L = ½(ŷ − t)². What is dL/dw?",
+  "options": {
+   "A": "2",
+   "B": "4",
+   "C": "8",
+   "D": "6"
+  },
+  "answer": "B",
+  "gloss": "单条路径 x→wx+b→ReLU→v·h→损失，求 dL/dw。",
+  "gold": [
+   104
+  ]
+ },
+ {
+  "id": "3.9",
+  "part": 3,
+  "q": "A 2-2-1 network has ŷ = v₁h₁ + v₂h₂ + c with h₁ = 1.5, h₂ = 1, prediction ŷ = 1, target t = 2, and L = (ŷ − t)². What is ∂L/∂v₁?",
+  "options": {
+   "A": "−2",
+   "B": "−3",
+   "C": "3",
+   "D": "−1.5"
+  },
+  "answer": "B",
+  "gloss": "2-2-1 网络里求输出层权重 v₁ 的梯度。",
+  "gold": [
+   97,
+   98
+  ]
+ },
+ {
+  "id": "3.10",
+  "part": 3,
+  "q": "Same network: hidden signals δ = ∂L/∂z = (−2, +1), inputs x = (1, 2). What is ∂L/∂w₁₂ (input 2 → hidden 1)?",
+  "options": {
+   "A": "−2",
+   "B": "−4",
+   "C": "2",
+   "D": "1"
+  },
+  "answer": "B",
+  "gloss": "已知隐藏层的 δ 和输入，求某个第一层权重的梯度。",
+  "gold": [
+   100
+  ]
+ },
+ {
+  "id": "3.11",
+  "part": 3,
+  "q": "With learning rate 0.05, a parameter v₁ = 1 has gradient −3. After one step, v₁ = ?",
+  "options": {
+   "A": "0.85",
+   "B": "1.15",
+   "C": "4",
+   "D": "−2"
+  },
+  "answer": "B",
+  "gloss": "已知参数、梯度、学习率，求更新后的 v₁。",
+  "gold": [
+   102
+  ]
+ },
+ {
+  "id": "3.12",
+  "part": 3,
+  "q": "A value feeds two branches in a network. How is its gradient computed in backprop?",
+  "options": {
+   "A": "The larger branch gradient",
+   "B": "The product of the branch gradients",
+   "C": "The sum of the branch contributions",
+   "D": "Only the first branch counts"
+  },
+  "answer": "C",
+  "gloss": "一个值流向两个分支时，反向传播怎么算它的梯度。",
+  "gold": []
+ },
+ {
+  "id": "3.13",
+  "part": 3,
+  "q": "A ReLU unit has w = −0.7, b = −0.5, and input x = 1. What is dL/dw?",
+  "options": {
+   "A": "0",
+   "B": "−1.2",
+   "C": "−0.7",
+   "D": "1"
+  },
+  "answer": "A",
+  "gloss": "ReLU 输入为负时，dL/dw 是多少。",
+  "gold": [
+   105
+  ]
+ },
+ {
+  "id": "3.14",
+  "part": 3,
+  "q": "For a dead ReLU, what is the actual problem?",
+  "options": {
+   "A": "The single point z = 0 has no derivative",
+   "B": "The unit stays in the negative region for relevant inputs, so its incoming weights get zero gradient",
+   "C": "Its output explodes",
+   "D": "It outputs negative values"
+  },
+  "answer": "B",
+  "gloss": "dead ReLU 的真正问题是什么。",
+  "gold": [
+   105
+  ]
+ },
+ {
+  "id": "3.15",
+  "part": 3,
+  "q": "A sigmoid unit receives input x = 10. What happens to the gradient flowing back?",
+  "options": {
+   "A": "It is about 0.25, the maximum",
+   "B": "It is tiny (about 4.5×10⁻⁵), so weights barely move",
+   "C": "It explodes",
+   "D": "It is exactly 1"
+  },
+  "answer": "B",
+  "gloss": "sigmoid 输入 x=10 时，回传的梯度会怎样。",
+  "gold": [
+   106,
+   107,
+   108
+  ]
+ },
+ {
+  "id": "3.16",
+  "part": 3,
+  "q": "Why does the vanishing gradient problem mainly affect deep networks?",
+  "options": {
+   "A": "Shallow networks do not use gradients",
+   "B": "Deep networks have more parameters",
+   "C": "Backprop multiplies many small local derivatives, so the gradient shrinks exponentially with depth",
+   "D": "Deep networks overfit more"
+  },
+  "answer": "C",
+  "gloss": "为什么梯度消失主要出现在深网络里。",
+  "gold": []
+ },
+ {
+  "id": "3.17",
+  "part": 3,
+  "q": "A residual block computes y = x + F(x). Given ∂L/∂y = 2 and F′(x) = 0.5, what is ∂L/∂x?",
+  "options": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4"
+  },
+  "answer": "C",
+  "gloss": "残差块 y=x+F(x)，已知上游梯度和 F′，求 ∂L/∂x。",
+  "gold": [
+   109
+  ]
+ },
+ {
+  "id": "3.18",
+  "part": 3,
+  "q": "How do residual connections help with vanishing gradients?",
+  "options": {
+   "A": "They let gradients flow through an extra identity path that bypasses nonlinear transforms",
+   "B": "They reduce the network depth",
+   "C": "They add a constant to the gradient at each layer",
+   "D": "They force every layer to learn the identity"
+  },
+  "answer": "A",
+  "gloss": "残差连接为什么能缓解梯度消失。",
+  "gold": [
+   109
+  ]
+ },
+ {
+  "id": "3.19",
+  "part": 3,
+  "q": "Global norm clipping with threshold c = 5 is applied to g = (6, 8). Result?",
+  "options": {
+   "A": "(5, 5)",
+   "B": "(3, 4)",
+   "C": "(6, 8)",
+   "D": "(0.6, 0.8)"
+  },
+  "answer": "B",
+  "gloss": "按总范数裁剪，阈值 5，g=(6,8)，求裁剪结果。",
+  "gold": [
+   112
+  ]
+ },
+ {
+  "id": "3.20",
+  "part": 3,
+  "q": "Global norm clipping with threshold 2 is applied to g = (3, 4). Result?",
+  "options": {
+   "A": "(2, 2)",
+   "B": "(1.2, 1.6)",
+   "C": "(0.6, 0.8)",
+   "D": "(3, 4)"
+  },
+  "answer": "B",
+  "gloss": "按总范数裁剪，阈值 2，g=(3,4)，求裁剪结果。",
+  "gold": [
+   112
+  ]
+ },
+ {
+  "id": "3.21",
+  "part": 3,
+  "q": "Global norm clipping with threshold 1 uses factor min(1, 1/‖g‖). g = (0.03, 0.04). What happens?",
+  "options": {
+   "A": "Multiplied by 20",
+   "B": "Set to zero",
+   "C": "Shrunk by a factor of 20",
+   "D": "Unchanged"
+  },
+  "answer": "D",
+  "gloss": "梯度本来就很小（范数小于阈值），裁剪后会怎样。",
+  "gold": [
+   158,
+   159
+  ]
+ },
+ {
+  "id": "3.22",
+  "part": 3,
+  "q": "Can gradient clipping fix vanishing gradients?",
+  "options": {
+   "A": "Yes, it enlarges small gradients",
+   "B": "Yes, it normalizes gradients into a fixed range",
+   "C": "Partly",
+   "D": "No, clipping is a tool for exploding gradients"
+  },
+  "answer": "D",
+  "gloss": "梯度裁剪能不能解决梯度消失。",
+  "gold": []
+ },
+ {
+  "id": "3.23",
+  "part": 3,
+  "q": "While training an RNN, all weights become NaN. Most likely cause?",
+  "options": {
+   "A": "Vanishing gradients",
+   "B": "Exploding gradients",
+   "C": "Large ReLU inputs",
+   "D": "Large sigmoid inputs"
+  },
+  "answer": "B",
+  "gloss": "训练 RNN 时权重全变成 NaN，最可能原因是什么。",
+  "gold": [
+   110,
+   111
+  ]
+ },
+ {
+  "id": "3.24",
+  "part": 3,
+  "q": "Why does SGD use a minibatch of examples instead of the full dataset for each update?",
+  "options": {
+   "A": "The full sum over N examples is expensive when N is large; a minibatch approximates it",
+   "B": "Minibatches give the exact gradient",
+   "C": "Minibatches remove the need for a learning rate",
+   "D": "Minibatches prevent overfitting completely"
+  },
+  "answer": "A",
+  "gloss": "SGD 为什么每步只用一个 minibatch 而不是全部数据。",
+  "gold": [
+   116
+  ]
+ },
+ {
+  "id": "3.25",
+  "part": 3,
+  "q": "With momentum m_new = 0.5·m_old + g and w_new = w − 0.1·m_new: g = 2 and m_old = 4. How much does w change?",
+  "options": {
+   "A": "−0.2",
+   "B": "−0.4",
+   "C": "−0.6",
+   "D": "−0.8"
+  },
+  "answer": "B",
+  "gloss": "按给定动量公式算一步，求 w 的变化量。",
+  "gold": [
+   119
+  ]
+ },
+ {
+  "id": "3.26",
+  "part": 3,
+  "q": "What is the main purpose of momentum?",
+  "options": {
+   "A": "To make each step ignore the current gradient",
+   "B": "To reuse recent gradient directions so updates zigzag less",
+   "C": "To increase the learning rate automatically",
+   "D": "To replace backpropagation"
+  },
+  "answer": "B",
+  "gloss": "动量（momentum）的主要作用是什么。",
+  "gold": [
+   117,
+   118,
+   119
+  ]
+ },
+ {
+  "id": "3.27",
+  "part": 3,
+  "q": "A model predicts wx with loss (wx − y)² (no ½). x = 2, y = 4, w = 1, learning rate 0.1. w after one SGD step?",
+  "options": {
+   "A": "1.8",
+   "B": "1.4",
+   "C": "0.2",
+   "D": "0.8"
+  },
+  "answer": "A",
+  "gloss": "模型 wx、损失 (wx−y)²，做一步 SGD 求新 w。",
+  "gold": []
+ },
+ {
+  "id": "3.28",
+  "part": 3,
+  "q": "Same setup but x = 3, y = 5, w = 1, learning rate 0.05. New w?",
+  "options": {
+   "A": "−0.6",
+   "B": "0.4",
+   "C": "1.3",
+   "D": "1.6"
+  },
+  "answer": "D",
+  "gloss": "同上，换一组数字，做一步 SGD 求新 w。",
+  "gold": [
+   120,
+   121
+  ]
+ },
+ {
+  "id": "3.29",
+  "part": 3,
+  "q": "A linear neuron with squared error (y − Wᵀx)² and learning rate λ. What is the update rule?",
+  "options": {
+   "A": "Wᵢ ← Wᵢ + λ·2xᵢ(y − Wᵀx)",
+   "B": "Wᵢ ← Wᵢ − λ·2xᵢ(y − Wᵀx)",
+   "C": "Wᵢ ← Wᵢ + λxᵢ",
+   "D": "Wᵢ ← Wᵢ + λ·2xᵢ(y − Wᵀx) + ‖W‖²"
+  },
+  "answer": "A",
+  "gloss": "线性神经元平方误差，写出梯度下降的更新公式。",
+  "gold": []
+ },
+ {
+  "id": "4.1",
+  "part": 4,
+  "q": "Two hidden units start with identical weights and biases, and both feed the output with the same weight. What happens during training?",
+  "options": {
+   "A": "They quickly become different because of random minibatches",
+   "B": "They receive identical gradients every step and stay identical, so they act like one unit",
+   "C": "One of them dies",
+   "D": "Training fails with NaN"
+  },
+  "answer": "B",
+  "gloss": "两个隐单元初始权重完全一样，训练中会怎样。",
+  "gold": [
+   123,
+   124,
+   125
+  ]
+ },
+ {
+  "id": "4.2",
+  "part": 4,
+  "q": "Two hidden units both start with weight 0.4. Each receives gradient 2 and learning rate is 0.1. After one step?",
+  "options": {
+   "A": "0.2 and 0.6",
+   "B": "0.2 and 0.2",
+   "C": "0.4 and 0.4",
+   "D": "0.6 and 0.2"
+  },
+  "answer": "B",
+  "gloss": "两个权重都从 0.4 开始、梯度相同，更新一步后是多少。",
+  "gold": [
+   125
+  ]
+ },
+ {
+  "id": "4.3",
+  "part": 4,
+  "q": "\"Random initialization\" means the starting weights are:",
+  "options": {
+   "A": "All exactly 0",
+   "B": "Small random values that can be positive or negative",
+   "C": "All exactly 1",
+   "D": "Copied from a pretrained network"
+  },
+  "answer": "B",
+  "gloss": "\"随机初始化\" 的权重长什么样。",
+  "gold": [
+   123,
+   124
+  ]
+ },
+ {
+  "id": "4.4",
+  "part": 4,
+  "q": "Which initialization scale is designed for ReLU networks?",
+  "options": {
+   "A": "All zeros",
+   "B": "He initialization (variance ≈ 2 / fan_in)",
+   "C": "All ones",
+   "D": "Variance proportional to the number of output classes"
+  },
+  "answer": "B",
+  "gloss": "哪种初始化是专门给 ReLU 网络设计的。",
+  "gold": [
+   124
+  ]
+ },
+ {
+  "id": "4.5",
+  "part": 4,
+  "q": "BatchNorm (before γ, β) normalizes a feature over the batch [2, 4, 6, 8]. What does 8 become? (Use the population variance.)",
+  "options": {
+   "A": "3",
+   "B": "1.34",
+   "C": "0.6",
+   "D": "1"
+  },
+  "answer": "B",
+  "gloss": "对批 [2,4,6,8] 做 BatchNorm 标准化，8 变成多少。",
+  "gold": [
+   132
+  ]
+ },
+ {
+  "id": "4.6",
+  "part": 4,
+  "q": "BatchNorm: x = 7, batch mean 3, batch variance 4, γ = 0.5, β = −1. Output?",
+  "options": {
+   "A": "2",
+   "B": "0",
+   "C": "1",
+   "D": "−0.5"
+  },
+  "answer": "B",
+  "gloss": "给 x、批均值、批方差、γ、β，算 BatchNorm 输出。",
+  "gold": [
+   132,
+   133
+  ]
+ },
+ {
+  "id": "4.7",
+  "part": 4,
+  "q": "At evaluation time, a BatchNorm layer has running mean 4, running variance 9, γ = 2, β = −1. Input x = 10. Output?",
+  "options": {
+   "A": "3",
+   "B": "2",
+   "C": "11",
+   "D": "5"
+  },
+  "answer": "A",
+  "gloss": "测试模式下用移动均值和方差，算 BatchNorm 输出。",
+  "gold": [
+   133
+  ]
+ },
+ {
+  "id": "4.8",
+  "part": 4,
+  "q": "What statistics does BatchNorm use at evaluation (test) time?",
+  "options": {
+   "A": "The mean and variance of the current test batch",
+   "B": "Running averages of mean and variance collected during training",
+   "C": "Mean 0 and variance 1 always",
+   "D": "The statistics of the validation set"
+  },
+  "answer": "B",
+  "gloss": "BatchNorm 在测试时用哪套均值和方差。",
+  "gold": [
+   133,
+   134
+  ]
+ },
+ {
+  "id": "4.9",
+  "part": 4,
+  "q": "A feature has value 7 in a batch [7, 3]. In train mode, BatchNorm gives x̂ = 1 (mean 5, std 2). In eval mode with running mean 1 and running variance 9, what is x̂ ?",
+  "options": {
+   "A": "1",
+   "B": "2",
+   "C": "6",
+   "D": "0"
+  },
+  "answer": "B",
+  "gloss": "同一个值在 train 模式和 eval 模式下 BatchNorm 结果不同，求 eval 的 x̂ 。",
+  "gold": [
+   133,
+   134
+  ]
+ },
+ {
+  "id": "4.10",
+  "part": 4,
+  "q": "Which statement about BatchNorm's γ and β is correct?",
+  "options": {
+   "A": "They are fixed to 1 and 0",
+   "B": "They are learned by gradient descent and let the layer rescale and shift the normalized value",
+   "C": "They are the batch mean and variance",
+   "D": "They are computed only at test time"
+  },
+  "answer": "B",
+  "gloss": "BatchNorm 的 γ 和 β 是什么。",
+  "gold": [
+   132
+  ]
+ },
+ {
+  "id": "4.11",
+  "part": 4,
+  "q": "After BatchNorm, the feature distribution is:",
+  "options": {
+   "A": "Guaranteed to be Gaussian",
+   "B": "Zero mean and unit variance over the batch (before γ, β), but not necessarily Gaussian",
+   "C": "Uniform on [0, 1]",
+   "D": "Unchanged"
+  },
+  "answer": "B",
+  "gloss": "BatchNorm 之后特征的分布是什么样。",
+  "gold": [
+   132
+  ]
+ },
+ {
+  "id": "4.12",
+  "part": 4,
+  "q": "Training loss = data loss + λ‖w‖². Data loss = 1, λ = 0.5, w = (1, 2). Total loss?",
+  "options": {
+   "A": "1.5",
+   "B": "3.5",
+   "C": "6",
+   "D": "2.5"
+  },
+  "answer": "B",
+  "gloss": "损失加上 L2 惩罚项，求总损失。",
+  "gold": [
+   137
+  ]
+ },
+ {
+  "id": "4.13",
+  "part": 4,
+  "q": "How should the L2 strength λ be chosen?",
+  "options": {
+   "A": "By minimizing training loss",
+   "B": "By validation performance",
+   "C": "By test performance",
+   "D": "Always λ = 1"
+  },
+  "answer": "B",
+  "gloss": "L2 正则强度 λ 应该怎么选。",
+  "gold": [
+   137
+  ]
+ },
+ {
+  "id": "4.14",
+  "part": 4,
+  "q": "What does L2 regularization do to the weights?",
+  "options": {
+   "A": "Pushes them toward larger values",
+   "B": "Penalizes large weights, pulling them toward 0 (weight decay)",
+   "C": "Sets exactly half of them to 0",
+   "D": "Has no effect on gradients"
+  },
+  "answer": "B",
+  "gloss": "L2 正则化对权重有什么作用。",
+  "gold": [
+   137
+  ]
+ },
+ {
+  "id": "4.15",
+  "part": 4,
+  "q": "Inverted dropout with keep probability q = 0.75. A kept activation h = 3. Its value during training?",
+  "options": {
+   "A": "2.25",
+   "B": "3",
+   "C": "4",
+   "D": "0.75"
+  },
+  "answer": "C",
+  "gloss": "inverted dropout 保留概率 0.75，保留下来的 h=3 训练时变成多少。",
+  "gold": [
+   140,
+   141
+  ]
+ },
+ {
+  "id": "4.16",
+  "part": 4,
+  "q": "With inverted dropout, what happens at evaluation time?",
+  "options": {
+   "A": "Activations are multiplied by q",
+   "B": "Nothing: all units are used, no scaling",
+   "C": "Units are dropped with probability 1 − q",
+   "D": "Activations are divided by q"
+  },
+  "answer": "B",
+  "gloss": "inverted dropout 在测试时要做什么。",
+  "gold": [
+   141
+  ]
+ },
+ {
+  "id": "4.17",
+  "part": 4,
+  "q": "In classic (non-inverted) dropout with keep probability q, what is done at evaluation?",
+  "options": {
+   "A": "Nothing",
+   "B": "Multiply activations by q",
+   "C": "Divide by q",
+   "D": "Drop units randomly"
+  },
+  "answer": "B",
+  "gloss": "经典（非 inverted）dropout 在测试时要做什么。",
+  "gold": [
+   142
+  ]
+ },
+ {
+  "id": "4.18",
+  "part": 4,
+  "q": "How often is a new dropout mask sampled?",
+  "options": {
+   "A": "Once at the start of training",
+   "B": "Once per epoch",
+   "C": "Every forward pass (each training step)",
+   "D": "Only at test time"
+  },
+  "answer": "C",
+  "gloss": "dropout 的掩码多久重新随机一次。",
+  "gold": [
+   141,
+   142,
+   143
+  ]
+ },
+ {
+  "id": "4.19",
+  "part": 4,
+  "q": "For handwritten digit classification (0–9), which augmentation is NOT label- preserving?",
+  "options": {
+   "A": "Small shifts",
+   "B": "Small rotations (±10°)",
+   "C": "180° rotation",
+   "D": "Slight brightness changes"
+  },
+  "answer": "C",
+  "gloss": "手写数字分类里，哪种数据增广会把标签弄错。",
+  "gold": [
+   145,
+   146
+  ]
+ },
+ {
+  "id": "4.20",
+  "part": 4,
+  "q": "Training loss decreases every epoch; validation loss is lowest at epoch 5 and rises after. With early stopping, which weights do you keep?",
+  "options": {
+   "A": "The last epoch's",
+   "B": "Epoch 5's",
+   "C": "The epoch with lowest training loss",
+   "D": "The first epoch's"
+  },
+  "answer": "B",
+  "gloss": "验证损失在第 5 轮最低之后上升，早停保留哪轮的权重。",
+  "gold": [
+   149,
+   150
+  ]
+ },
+ {
+  "id": "4.21",
+  "part": 4,
+  "q": "Train loss keeps going down but validation loss goes up. This indicates:",
+  "options": {
+   "A": "Underfitting",
+   "B": "Overfitting",
+   "C": "A bug in the optimizer",
+   "D": "Learning rate too small"
+  },
+  "answer": "B",
+  "gloss": "训练损失一直降、验证损失上升，说明什么。",
+  "gold": [
+   149
+  ]
+ },
+ {
+  "id": "4.22",
+  "part": 4,
+  "q": "You have a pretrained ImageNet CNN and a small new dataset of 500 images. Best first approach?",
+  "options": {
+   "A": "Train the whole network from scratch",
+   "B": "Freeze the backbone and train a new classification head",
+   "C": "Use the old ImageNet head unchanged",
+   "D": "Randomly reinitialize the backbone"
+  },
+  "answer": "B",
+  "gloss": "有预训练 CNN 但新数据只有 500 张，第一步怎么做。",
+  "gold": [
+   152,
+   153
+  ]
+ },
+ {
+  "id": "4.23",
+  "part": 4,
+  "q": "With much more target data, how should transfer learning change?",
+  "options": {
+   "A": "Freeze even more layers",
+   "B": "Unfreeze more (later) layers and fine-tune them, often with a small learning rate",
+   "C": "Stop using the pretrained model",
+   "D": "Remove the head"
+  },
+  "answer": "B",
+  "gloss": "新数据很多时，迁移学习的做法要怎么调整。",
+  "gold": [
+   153,
+   154
+  ]
+ },
+ {
+  "id": "4.24",
+  "part": 4,
+  "q": "Which is NOT a regularization technique?",
+  "options": {
+   "A": "L2 weight penalty",
+   "B": "Dropout",
+   "C": "Data augmentation",
+   "D": "Random weight initialization"
+  },
+  "answer": "D",
+  "gloss": "下面哪个不是正则化方法。",
+  "gold": [
+   123,
+   137,
+   138,
+   139,
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146
+  ]
+ },
+ {
+  "id": "4.25",
+  "part": 4,
+  "q": "A deep sigmoid network trains very slowly due to vanishing gradients. Which change is LEAST likely to help?",
+  "options": {
+   "A": "Switch to ReLU",
+   "B": "Add residual connections",
+   "C": "Add BatchNorm",
+   "D": "Switch tanh layers to sigmoid"
+  },
+  "answer": "D",
+  "gloss": "深层 sigmoid 网络梯度消失，哪个改动最没用。",
+  "gold": [
+   156,
+   157,
+   158,
+   159
+  ]
+ },
+ {
+  "id": "4.26",
+  "part": 4,
+  "q": "Your validation accuracy is much higher than training accuracy with dropout on. Most likely reason?",
+  "options": {
+   "A": "A bug: test data leaked into training",
+   "B": "Dropout/augmentation make training harder, while evaluation uses the full network",
+   "C": "Underfitting",
+   "D": "Learning rate too high"
+  },
+  "answer": "B",
+  "gloss": "开着 dropout 时验证准确率比训练还高，最可能的原因。",
+  "gold": [
+   141,
+   156
+  ]
+ },
+ {
+  "id": "5.1",
+  "part": 5,
+  "q": "A scalar RNN uses h_t = 0.5·h_{t−1} + x_t with h_0 = 0. Inputs x = (4, 2, −2). What is h_3?",
+  "options": {
+   "A": "4",
+   "B": "0",
+   "C": "2",
+   "D": "−2"
+  },
+  "answer": "B",
+  "gloss": "简单 RNN 递推三步，求 h₃。",
+  "gold": [
+   161,
+   162
+  ]
+ },
+ {
+  "id": "5.2",
+  "part": 5,
+  "q": "In h_t = f_θ(h_{t−1}, x_t), what does the shared θ mean?",
+  "options": {
+   "A": "Each time step has its own weights",
+   "B": "The same weights are reused at every time step",
+   "C": "θ is the hidden state",
+   "D": "θ changes during the forward pass"
+  },
+  "answer": "B",
+  "gloss": "RNN 公式里共享的 θ 是什么意思。",
+  "gold": [
+   160,
+   161
+  ]
+ },
+ {
+  "id": "5.3",
+  "part": 5,
+  "q": "An RNN trained on length-10 sequences is applied to length-100 sequences. How many parameters does it use?",
+  "options": {
+   "A": "10× more",
+   "B": "The same number",
+   "C": "10× fewer",
+   "D": "Depends on the batch size"
+  },
+  "answer": "B",
+  "gloss": "RNN 用在更长的序列上，参数量会不会变。",
+  "gold": [
+   161,
+   164
+  ]
+ },
+ {
+  "id": "5.4",
+  "part": 5,
+  "q": "For h_t = a·h_{t−1} + x_t with a = 0.5, what is ∂h_3/∂h_1?",
+  "options": {
+   "A": "0.5",
+   "B": "0.25",
+   "C": "1",
+   "D": "0.125"
+  },
+  "answer": "B",
+  "gloss": "线性 RNN 求 ∂h₃/∂h₁（h₁ 对 h₃ 的影响有多大）。",
+  "gold": [
+   167,
+   168
+  ]
+ },
+ {
+  "id": "5.5",
+  "part": 5,
+  "q": "Same RNN with a = 0.5. What is ∂h_4/∂h_1, and what does the trend show?",
+  "options": {
+   "A": "0.125; gradients shrink exponentially with distance (vanishing)",
+   "B": "1.5; gradients grow",
+   "C": "0.5; constant",
+   "D": "0; no dependence"
+  },
+  "answer": "A",
+  "gloss": "求 ∂h₄/∂h₁，并判断梯度随距离的变化趋势。",
+  "gold": [
+   167,
+   168
+  ]
+ },
+ {
+  "id": "5.6",
+  "part": 5,
+  "q": "Because the RNN weight a is shared across time steps, its total gradient is:",
+  "options": {
+   "A": "Only the gradient from the last step",
+   "B": "The sum of the gradient contributions from every time step",
+   "C": "The product of per-step gradients",
+   "D": "The average hidden state"
+  },
+  "answer": "B",
+  "gloss": "RNN 共享权重 a 的总梯度怎么算。",
+  "gold": [
+   167
+  ]
+ },
+ {
+  "id": "5.7",
+  "part": 5,
+  "q": "What is the main cost of full backpropagation through time on a very long sequence?",
+  "options": {
+   "A": "It needs no memory",
+   "B": "All hidden states must be stored, so memory and compute grow with sequence length",
+   "C": "It changes the number of parameters",
+   "D": "It cannot compute gradients"
+  },
+  "answer": "B",
+  "gloss": "在很长序列上做完整 BPTT，主要代价是什么。",
+  "gold": [
+   172
+  ]
+ },
+ {
+  "id": "5.8",
+  "part": 5,
+  "q": "Truncated BPTT does what?",
+  "options": {
+   "A": "Cuts the sequence and throws away the hidden state",
+   "B": "Carries the hidden state forward but only backpropagates through a limited window of steps",
+   "C": "Uses a smaller learning rate",
+   "D": "Removes the recurrent connection"
+  },
+  "answer": "B",
+  "gloss": "截断 BPTT（truncated BPTT）是怎么做的。",
+  "gold": [
+   172,
+   173
+  ]
+ },
+ {
+  "id": "5.9",
+  "part": 5,
+  "q": "h_t = 0.5·h_{t−1} + x_t. At a chunk boundary we detach h_2 = 4, then x_3 = 1. What is h_3, and does gradient flow into h_2?",
+  "options": {
+   "A": "3; no, the value crosses but the gradient stops",
+   "B": "1; yes",
+   "C": "3; yes",
+   "D": "5; no"
+  },
+  "answer": "A",
+  "gloss": "在分段处 detach h₂ 后，求 h₃，并判断梯度能否传回 h₂。",
+  "gold": [
+   173,
+   174
+  ]
+ },
+ {
+  "id": "5.10",
+  "part": 5,
+  "q": "Training an RNN, the loss suddenly spikes to NaN. Which fix is most direct?",
+  "options": {
+   "A": "Gradient clipping",
+   "B": "More epochs",
+   "C": "Remove the activation",
+   "D": "Larger learning rate"
+  },
+  "answer": "A",
+  "gloss": "RNN 训练损失突然变 NaN，最直接的修法是什么。",
+  "gold": [
+   112,
+   168
+  ]
+ },
+ {
+  "id": "5.11",
+  "part": 5,
+  "q": "Which statement about RNN gradient problems is true?",
+  "options": {
+   "A": "RNNs only suffer from vanishing gradients",
+   "B": "RNNs only suffer from exploding gradients",
+   "C": "RNNs can suffer from both, depending on whether repeated factors are below or above 1",
+   "D": "RNNs have neither because weights are shared"
+  },
+  "answer": "C",
+  "gloss": "RNN 的梯度问题是消失、爆炸还是都有。",
+  "gold": [
+   168
+  ]
+ },
+ {
+  "id": "5.12",
+  "part": 5,
+  "q": "LSTM cell update c_new = f·c_old + i·g. With c_old = 2, f = 0.5, i = 1, g = 3, what is c_new?",
+  "options": {
+   "A": "3",
+   "B": "4",
+   "C": "5",
+   "D": "6"
+  },
+  "answer": "B",
+  "gloss": "用 LSTM 的细胞状态更新公式代数计算 c_new。",
+  "gold": [
+   175,
+   176
+  ]
+ },
+ {
+  "id": "5.13",
+  "part": 5,
+  "q": "LSTM: c_old = 3, f = 0.9, i = 0.5, g = 0.7. c_new?",
+  "options": {
+   "A": "3.05",
+   "B": "3.7",
+   "C": "2.7",
+   "D": "0.35"
+  },
+  "answer": "A",
+  "gloss": "同上，换一组数字算 c_new。",
+  "gold": [
+   175,
+   176
+  ]
+ },
+ {
+  "id": "5.14",
+  "part": 5,
+  "q": "Must the forget gate f and input gate i sum to 1?",
+  "options": {
+   "A": "Yes, always",
+   "B": "No; each is an independent sigmoid in [0, 1]",
+   "C": "Yes, they come from a softmax",
+   "D": "Only at test time"
+  },
+  "answer": "B",
+  "gloss": "遗忘门 f 和输入门 i 加起来必须等于 1 吗。",
+  "gold": [
+   175
+  ]
+ },
+ {
+  "id": "5.15",
+  "part": 5,
+  "q": "LSTM output h = o·tanh(c). If the output gate o = 0, then:",
+  "options": {
+   "A": "The cell state is erased",
+   "B": "h = 0, but the cell state c can still be kept for later steps",
+   "C": "h = c",
+   "D": "The gradient explodes"
+  },
+  "answer": "B",
+  "gloss": "LSTM 输出门 o=0 时会发生什么。",
+  "gold": [
+   176
+  ]
+ },
+ {
+  "id": "5.16",
+  "part": 5,
+  "q": "LSTM gates are computed from which inputs, and what range do they have?",
+  "options": {
+   "A": "From c only; range (−∞, ∞)",
+   "B": "From x_t and h_{t−1}; range [0, 1] via sigmoid",
+   "C": "From the loss; range [−1, 1]",
+   "D": "Fixed constants"
+  },
+  "answer": "B",
+  "gloss": "LSTM 的门由什么算出来、取值范围是多少。",
+  "gold": [
+   175
+  ]
+ },
+ {
+  "id": "5.17",
+  "part": 5,
+  "q": "Why does the LSTM cell state help with vanishing gradients?",
+  "options": {
+   "A": "It uses ReLU everywhere",
+   "B": "Its additive update with f ≈ 1 lets gradient pass along c with little shrinking",
+   "C": "It has fewer parameters",
+   "D": "It removes recurrence"
+  },
+  "answer": "B",
+  "gloss": "LSTM 的细胞状态为什么能缓解梯度消失。",
+  "gold": []
+ },
+ {
+  "id": "5.18",
+  "part": 5,
+  "q": "An encoder RNN compresses an entire long sentence into one final hidden vector for a decoder. What problem does this cause, and what fixes it?",
+  "options": {
+   "A": "Too many parameters; use dropout",
+   "B": "An information bottleneck; attention lets the decoder look at all encoder states",
+   "C": "Overfitting; use L2",
+   "D": "Exploding gradients; use clipping"
+  },
+  "answer": "B",
+  "gloss": "编码器把整句压成一个向量会有什么问题，用什么解决。",
+  "gold": [
+   178
+  ]
+ },
+ {
+  "id": "5.19",
+  "part": 5,
+  "q": "Which is a disadvantage of RNNs compared to Transformers during training?",
+  "options": {
+   "A": "RNNs cannot process sequences",
+   "B": "RNN time steps must be computed one after another, so they parallelize poorly over time",
+   "C": "RNNs have no shared weights",
+   "D": "RNNs cannot be trained with backprop"
+  },
+  "answer": "B",
+  "gloss": "跟 Transformer 比，RNN 训练时有什么劣势。",
+  "gold": [
+   178,
+   179
+  ]
+ },
+ {
+  "id": "6.1",
+  "part": 6,
+  "q": "Attention weights are 0.2, 0.3, 0.5 on scalar values 1, 5, 9. What is the output?",
+  "options": {
+   "A": "5",
+   "B": "6.2",
+   "C": "15",
+   "D": "4.5"
+  },
+  "answer": "B",
+  "gloss": "给注意力权重和标量 value，求加权和。",
+  "gold": [
+   183,
+   187
+  ]
+ },
+ {
+  "id": "6.2",
+  "part": 6,
+  "q": "Same weights (0.2, 0.3, 0.5) on value vectors (1, 0), (5, 2), (9, 4). What is the second feature of the output?",
+  "options": {
+   "A": "2",
+   "B": "2.6",
+   "C": "6.2",
+   "D": "6"
+  },
+  "answer": "B",
+  "gloss": "同样的权重作用在二维 value 上，求输出的第二维。",
+  "gold": [
+   187,
+   188
+  ]
+ },
+ {
+  "id": "6.3",
+  "part": 6,
+  "q": "Attention scores for two keys are equal (both 3). After softmax, the weights are:",
+  "options": {
+   "A": "3 and 3",
+   "B": "0.5 and 0.5",
+   "C": "1 and 0",
+   "D": "Undefined"
+  },
+  "answer": "B",
+  "gloss": "两个 key 的分数相同，softmax 后权重是多少。",
+  "gold": [
+   188
+  ]
+ },
+ {
+  "id": "6.4",
+  "part": 6,
+  "q": "Attention weights after softmax always:",
+  "options": {
+   "A": "Sum to 1 and are non-negative",
+   "B": "Are either 0 or 1",
+   "C": "Can be negative",
+   "D": "Sum to the sequence length"
+  },
+  "answer": "A",
+  "gloss": "softmax 后的注意力权重一定满足什么性质。",
+  "gold": [
+   188
+  ]
+ },
+ {
+  "id": "6.5",
+  "part": 6,
+  "q": "In scaled dot-product attention, q·k = 8 and key dimension d = 16. What is the scaled score?",
+  "options": {
+   "A": "0.5",
+   "B": "2",
+   "C": "8",
+   "D": "128"
+  },
+  "answer": "B",
+  "gloss": "缩放点积注意力：q·k=8、d=16，求缩放后的分数。",
+  "gold": [
+   190
+  ]
+ },
+ {
+  "id": "6.6",
+  "part": 6,
+  "q": "In self-attention, what is different between the attention weights and the W_Q, W_K, W_V matrices?",
+  "options": {
+   "A": "Both are learned and fixed after training",
+   "B": "W_Q, W_K, W_V are learned and fixed; attention weights are computed fresh for each input",
+   "C": "Attention weights are learned; W matrices are computed per input",
+   "D": "Both change per input"
+  },
+  "answer": "B",
+  "gloss": "注意力权重和 W_Q/W_K/W_V 矩阵有什么区别。",
+  "gold": [
+   190,
+   191,
+   192
+  ]
+ },
+ {
+  "id": "6.7",
+  "part": 6,
+  "q": "Where do Q, K, V come from in self-attention?",
+  "options": {
+   "A": "Q from the decoder, K and V from labels",
+   "B": "All three are linear projections of the same input token vectors",
+   "C": "They are random at each step",
+   "D": "They are the softmax outputs"
+  },
+  "answer": "B",
+  "gloss": "自注意力里的 Q、K、V 从哪里来。",
+  "gold": [
+   191
+  ]
+ },
+ {
+  "id": "6.8",
+  "part": 6,
+  "q": "Without positional information, self-attention treats the input as:",
+  "options": {
+   "A": "An ordered sequence",
+   "B": "A set: shuffling tokens just shuffles the outputs",
+   "C": "An image",
+   "D": "A graph with no edges"
+  },
+  "answer": "B",
+  "gloss": "不加位置信息时，自注意力把输入当成什么。",
+  "gold": [
+   193,
+   194
+  ]
+ },
+ {
+  "id": "6.9",
+  "part": 6,
+  "q": "How is position typically added to a token's input?",
+  "options": {
+   "A": "Multiply the word vector by its index",
+   "B": "Add a position vector to the word vector",
+   "C": "Append the index as a label",
+   "D": "Sort tokens alphabetically"
+  },
+  "answer": "B",
+  "gloss": "位置信息通常怎么加进 token 的输入里。",
+  "gold": [
+   194
+  ]
+ },
+ {
+  "id": "6.10",
+  "part": 6,
+  "q": "In a decoder with a causal mask, which positions can token 3 attend to?",
+  "options": {
+   "A": "All positions",
+   "B": "Positions 1, 2, 3",
+   "C": "Only position 3",
+   "D": "Positions 3 and later"
+  },
+  "answer": "B",
+  "gloss": "带因果掩码的解码器里，第 3 个 token 能看到哪些位置。",
+  "gold": [
+   201,
+   202
+  ]
+ },
+ {
+  "id": "6.11",
+  "part": 6,
+  "q": "Which statement is correct?",
+  "options": {
+   "A": "Position vectors stop tokens from seeing the future",
+   "B": "The causal mask tells the model the order of tokens",
+   "C": "Attention weights are fixed learned parameters",
+   "D": "Position vectors give order; the causal mask blocks future tokens; attention weights are recomputed per input"
+  },
+  "answer": "D",
+  "gloss": "区分位置向量、因果掩码、注意力权重三者的作用，选正确说法。",
+  "gold": [
+   194,
+   201,
+   202
+  ]
+ },
+ {
+  "id": "6.12",
+  "part": 6,
+  "q": "Inside one Transformer layer during training, how are the token rows computed?",
+  "options": {
+   "A": "One token at a time, like an RNN",
+   "B": "All token positions in parallel; layers are still applied one after another",
+   "C": "All layers in parallel",
+   "D": "Only the last token"
+  },
+  "answer": "B",
+  "gloss": "训练时一个 Transformer 层里各个 token 是怎么计算的。",
+  "gold": [
+   192,
+   203
+  ]
+ },
+ {
+  "id": "6.13",
+  "part": 6,
+  "q": "Training a language model on \"The dog ran\", the inputs are [The, dog]. What are the targets?",
+  "options": {
+   "A": "[The, dog]",
+   "B": "[dog, ran]",
+   "C": "[ran, The]",
+   "D": "[ran]"
+  },
+  "answer": "B",
+  "gloss": "语言模型训练时输入 [The, dog]，目标是什么。",
+  "gold": [
+   203,
+   204
+  ]
+ },
+ {
+  "id": "6.14",
+  "part": 6,
+  "q": "Training vs generation in a decoder-only Transformer:",
+  "options": {
+   "A": "Both process one token at a time",
+   "B": "Training processes all positions in parallel (with a mask); generation produces one token at a time, feeding each back in",
+   "C": "Training is one token at a time; generation is parallel",
+   "D": "Generation does not use the mask"
+  },
+  "answer": "B",
+  "gloss": "解码器 Transformer 训练和生成时的计算方式有什么不同。",
+  "gold": [
+   204,
+   205
+  ]
+ },
+ {
+  "id": "6.15",
+  "part": 6,
+  "q": "What is the role of the MLP (feed-forward) sublayer in a Transformer block?",
+  "options": {
+   "A": "It mixes information across tokens",
+   "B": "It transforms each token's vector independently (same MLP applied at every position)",
+   "C": "It computes attention weights",
+   "D": "It adds positional encoding"
+  },
+  "answer": "B",
+  "gloss": "Transformer 块里的 MLP（前馈层）起什么作用。",
+  "gold": [
+   192,
+   201
+  ]
+ },
+ {
+  "id": "6.16",
+  "part": 6,
+  "q": "A Transformer stacks 12 blocks. Which is true?",
+  "options": {
+   "A": "All 12 blocks share the same weights",
+   "B": "Each block has its own weights; depth = number of blocks",
+   "C": "Only the first block has attention",
+   "D": "Blocks are computed in parallel"
+  },
+  "answer": "B",
+  "gloss": "堆了 12 个 Transformer 块，哪个说法对。",
+  "gold": [
+   201,
+   202,
+   203
+  ]
+ },
+ {
+  "id": "6.17",
+  "part": 6,
+  "q": "Multi-head attention means:",
+  "options": {
+   "A": "Several attention computations with different learned projections run in parallel, and their outputs are concatenated",
+   "B": "The same head is applied many times in sequence",
+   "C": "Each head attends to only one token",
+   "D": "Heads share Q, K, V projections exactly"
+  },
+  "answer": "A",
+  "gloss": "多头注意力（multi-head）是什么意思。",
+  "gold": [
+   192
+  ]
+ },
+ {
+  "id": "6.18",
+  "part": 6,
+  "q": "Compared with an RNN, a key advantage of attention for long sequences is:",
+  "options": {
+   "A": "Fewer computations for every length",
+   "B": "Any two positions are connected directly, so long-range information does not have to pass through many steps",
+   "C": "It needs no training",
+   "D": "It cannot overfit"
+  },
+  "answer": "B",
+  "gloss": "处理长序列时，注意力相比 RNN 的关键优势是什么。",
+  "gold": [
+   179,
+   183
+  ]
+ },
+ {
+  "id": "7.1",
+  "part": 7,
+  "q": "What is A after one layer?",
+  "options": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4"
+  },
+  "answer": "B",
+  "gloss": "按给定 GNN 更新公式，求一层后节点 A 的值。",
+  "gold": [
+   213,
+   214,
+   215
+  ]
+ },
+ {
+  "id": "7.2",
+  "part": 7,
+  "q": "What is B after one layer (all nodes updated simultaneously from old values)?",
+  "options": {
+   "A": "3",
+   "B": "3.25",
+   "C": "4.5",
+   "D": "2"
+  },
+  "answer": "A",
+  "gloss": "同时更新所有节点，求一层后节点 B 的值。",
+  "gold": []
+ },
+ {
+  "id": "7.3",
+  "part": 7,
+  "q": "Why must all nodes in a layer be updated from the previous layer's values?",
+  "options": {
+   "A": "To save memory",
+   "B": "So the result does not depend on an arbitrary update order of the nodes",
+   "C": "Because mean aggregation requires it mathematically",
+   "D": "It does not matter"
+  },
+  "answer": "B",
+  "gloss": "为什么同一层所有节点都要用上一层的旧值更新。",
+  "gold": [
+   215
+  ]
+ },
+ {
+  "id": "7.4",
+  "part": 7,
+  "q": "What is A after a second layer? (After layer 1: A = 2, B = 3, C = 4.)",
+  "options": {
+   "A": "2",
+   "B": "2.5",
+   "C": "3",
+   "D": "3.5"
+  },
+  "answer": "B",
+  "gloss": "再过一层，求节点 A 的值。",
+  "gold": [
+   221,
+   222
+  ]
+ },
+ {
+  "id": "7.5",
+  "part": 7,
+  "q": "In a chain V – W – X – Y – Z, how many GNN layers are needed for information from Z to reach V?",
+  "options": {
+   "A": "1",
+   "B": "2",
+   "C": "4",
+   "D": "5"
+  },
+  "answer": "C",
+  "gloss": "五个节点连成一条链，Z 的信息传到 V 需要几层 GNN。",
+  "gold": [
+   221,
+   222
+  ]
+ },
+ {
+  "id": "7.6",
+  "part": 7,
+  "q": "Why are sum and mean popular neighbor aggregators?",
+  "options": {
+   "A": "They are the fastest possible functions",
+   "B": "They do not depend on the order of the neighbors and work for any number of neighbors",
+   "C": "They always give the largest value",
+   "D": "They make the GNN linear"
+  },
+  "answer": "B",
+  "gloss": "为什么常用 sum 和 mean 来聚合邻居。",
+  "gold": [
+   213,
+   226
+  ]
+ },
+ {
+  "id": "7.7",
+  "part": 7,
+  "q": "Relabel the nodes of a graph (permute the order). What happens to node-level GNN outputs and to a summed graph-level output?",
+  "options": {
+   "A": "Both unchanged",
+   "B": "Node outputs permute the same way (equivariant); the summed output is unchanged (invariant)",
+   "C": "Node outputs unchanged; graph output permutes",
+   "D": "Both change values"
+  },
+  "answer": "B",
+  "gloss": "节点重新编号后，节点输出和求和后的图输出分别怎么变。",
+  "gold": [
+   231,
+   232,
+   233,
+   234
+  ]
+ },
+ {
+  "id": "7.8",
+  "part": 7,
+  "q": "After one layer the graph A, B, C has node values 2, 3, 4. With a sum readout, what is the graph output, and what is it if nodes are listed as C, A, B?",
+  "options": {
+   "A": "9 and 9",
+   "B": "9 and 10",
+   "C": "3 and 3",
+   "D": "[2,3,4] and [4,2,3]"
+  },
+  "answer": "A",
+  "gloss": "用求和读出得到的图输出是多少，换节点顺序后变不变。",
+  "gold": [
+   233,
+   234
+  ]
+ },
+ {
+  "id": "7.9",
+  "part": 7,
+  "q": "You reorder the nodes with permutation P. How should the feature matrix X and adjacency matrix M change?",
+  "options": {
+   "A": "X → PX; M unchanged",
+   "B": "X unchanged; M → PM",
+   "C": "X → PX; M → PMPᵀ (reorder both rows and columns)",
+   "D": "X → XP; M → MP"
+  },
+  "answer": "C",
+  "gloss": "节点用置换 P 重排后，特征矩阵 X 和邻接矩阵 M 该怎么改。",
+  "gold": [
+   235,
+   236
+  ]
+ },
+ {
+  "id": "7.10",
+  "part": 7,
+  "q": "A GNN layer maps 16-dim node features to 32-dim using W_self (16×32), W_neighbor (16×32), and a 32-dim bias. How many parameters?",
+  "options": {
+   "A": "544",
+   "B": "1056",
+   "C": "1024",
+   "D": "Depends on the number of nodes"
+  },
+  "answer": "B",
+  "gloss": "GNN 一层 16 维→32 维，有两个 W 和偏置，数参数。",
+  "gold": [
+   226,
+   227
+  ]
+ },
+ {
+  "id": "7.11",
+  "part": 7,
+  "q": "A GNN trained on graphs with ~20 nodes is applied to a new graph with 500 nodes and the same feature width. What is true?",
+  "options": {
+   "A": "Impossible: the weight shapes depend on node count",
+   "B": "Possible, because weights are shared across nodes and depend only on feature width; whether it works well must be checked on held-out graphs",
+   "C": "Possible and guaranteed accurate",
+   "D": "Requires retraining from scratch"
+  },
+  "answer": "B",
+  "gloss": "在小图上训练的 GNN 能不能用到 500 个节点的新图上。",
+  "gold": [
+   240,
+   243
+  ]
+ },
+ {
+  "id": "7.12",
+  "part": 7,
+  "q": "Why can't you simply flatten a graph's adjacency matrix into a vector and feed an MLP?",
+  "options": {
+   "A": "Matrices cannot be flattened",
+   "B": "The same graph with nodes relabeled gives a different vector, so the MLP's prediction would depend on arbitrary node order (and size is fixed)",
+   "C": "MLPs cannot take numbers in [0, 1]",
+   "D": "It would have too few parameters"
+  },
+  "answer": "B",
+  "gloss": "为什么不能把邻接矩阵直接拉平喂给 MLP。",
+  "gold": [
+   207,
+   211
+  ]
+ },
+ {
+  "id": "7.13",
+  "part": 7,
+  "q": "Which is the key difference between pixels in an image and nodes in a graph?",
+  "options": {
+   "A": "Pixels have a fixed grid position and neighbor order; graph nodes have no canonical order and variable numbers of neighbors",
+   "B": "Pixels have features, nodes do not",
+   "C": "Graphs are always smaller",
+   "D": "Images cannot be represented as graphs"
+  },
+  "answer": "A",
+  "gloss": "图像的像素和图的节点关键区别是什么。",
+  "gold": []
+ },
+ {
+  "id": "7.14",
+  "part": 7,
+  "q": "F(X, M) returns one vector per node; G(X, M) sums them into one vector. Under node permutation, which output changes order?",
+  "options": {
+   "A": "Only G",
+   "B": "Only F",
+   "C": "Both",
+   "D": "Neither"
+  },
+  "answer": "B",
+  "gloss": "节点级输出 F 和求和输出 G，节点重排后哪个的顺序会变。",
+  "gold": [
+   232,
+   233,
+   234
+  ]
+ },
+ {
+  "id": "7.15",
+  "part": 7,
+  "q": "For predicting a property of a whole molecule versus each atom, which heads are used?",
+  "options": {
+   "A": "Whole molecule: pool node embeddings (sum/mean) then predict; each atom: predict from each node embedding directly",
+   "B": "Both use pooling",
+   "C": "Both predict per node",
+   "D": "Whole molecule: use only the first node"
+  },
+  "answer": "A",
+  "gloss": "预测整个分子的性质和预测每个原子的性质，输出头有什么不同。",
+  "gold": [
+   233,
+   246,
+   247
+  ]
+ },
+ {
+  "id": "7.16",
+  "part": 7,
+  "q": "What do CNNs, RNNs, and GNNs have in common?",
+  "options": {
+   "A": "They all use attention",
+   "B": "They all reuse the same weights across positions/time steps/nodes (shared computation)",
+   "C": "They all require fixed-size inputs",
+   "D": "None of them use backprop"
+  },
+  "answer": "B",
+  "gloss": "CNN、RNN、GNN 有什么共同点。",
+  "gold": [
+   247,
+   248,
+   249
+  ]
+ },
+ {
+  "id": "7.17",
+  "part": 7,
+  "q": "Can L2 regularization and dropout be used in GNNs?",
+  "options": {
+   "A": "No, they only work for CNNs",
+   "B": "Yes, they apply to the GNN's weights and activations like any other network",
+   "C": "Only L2",
+   "D": "Only dropout"
+  },
+  "answer": "B",
+  "gloss": "GNN 能不能用 L2 正则和 dropout。",
+  "gold": [
+   248,
+   249
+  ]
+ },
+ {
+  "id": "7.18",
+  "part": 7,
+  "q": "What is the purpose of the neighbor-aggregation step in a GNN layer?",
+  "options": {
+   "A": "To sort the nodes",
+   "B": "To let each node collect information from its neighbors so its representation reflects local graph structure",
+   "C": "To remove edges",
+   "D": "To count nodes"
+  },
+  "answer": "B",
+  "gloss": "GNN 层里邻居聚合这一步的目的是什么。",
+  "gold": [
+   213,
+   214,
+   215
+  ]
+ }
+]

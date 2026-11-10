@@ -40,6 +40,10 @@ question → search slides → gateScore (0–1)
 
 ## 3. Interface contract (Part 3 ↔ Part 2)
 
+> **Superseded 2026-11-09:** evaluation now adapts to Part 2's existing trace format instead of
+> asking for the dict below. See §10 and `eval/ALIGNMENT.md`. The fields below remain the
+> *target* semantics; `adapters.py` maps Part 2's record onto them.
+
 Part 2 delivers **one Python function**; Part 3 calls it and runs all experiments.
 
 ```python
@@ -159,14 +163,20 @@ Extra analysis: items where the course convention differs from common web usage 
 
 ---
 
-## 7. Toolkit (local `eval/` folder; not yet committed)
+## 7. Toolkit (`eval/` on branch `eval`)
 
 | file | purpose |
 |---|---|
+| `adapters.py` | reads Part 2's trace (`schema_version` 1) or closed-book records → one normalized record; filename-aware page matching |
+| `run_system.py` | calls Part 2's `run_course_question` per item (MCQ bank or open `questions.jsonl`), saves `{id, condition, trace}`; `--dry` for plumbing tests |
+| `corpusdb_retriever.py` | Part 2 `Retriever` over Part 1 `CorpusDB.search` (SQLite FTS5); move into `backend/` after merge |
+| `grade_open.py` | Part 2's 18-item dev pack: status match, citation hit, blinded rating sheet + separate key |
+| `ALIGNMENT.md` | field mapping, asks for Part 2, corpus/model decisions |
+| `bank.json`, `permuted_bank.json`, `midterm.json`, `extra_out_of_slides.json` | evaluation data (see §4) |
 | `parse_pdfs.py` | PDFs → `bank.json`, `midterm.json` |
-| `permute_bank.py` | fixed-seed option shuffle → `permuted_bank.json` |
-| `run_closedbook.py` | closed-book baseline (OpenAI-compatible or Anthropic; stdlib only; `--limit`, `--provider dry`) |
-| `grade.py` | records + bank → `report.md`, `summary.csv`, `risk_coverage.csv` |
+| `permute_bank.py` | fixed-seed option shuffle → `permuted_bank.json` (now also writes `gold_file`) |
+| `run_closedbook.py` | closed-book baseline (OpenAI-compatible, Anthropic, **Gemini**; stdlib only; `--limit`, `--condition`, `--provider dry`) |
+| `grade.py` | any mix of record formats + bank → `report.md`, `summary.csv`, `risk_coverage.csv`; adds retrieval hit, label honesty, latency, calls |
 | `make_mock.py` | mock data (tagged `"mock": true`) to test the grader; mock numbers are meaningless |
 | `meeting_message.md` | message to teammates (page numbering, output format, gateScore) |
 | `eval_interface.md` | human-readable version of sections 3–5 |
@@ -207,6 +217,60 @@ python3 grade.py permuted_bank.json closedbook.jsonl results/
 - [ ] Write `run_system.py` (loop over bank → `answer()` → `records.jsonl`; stub function until Part 2 delivers).
 - [ ] Open-ended set (20–30 student-style questions) + fixed rubric (needed for "unsupported claims" metric; can go into the updated plan for the midterm report).
 - [ ] Draft report sections: Experimental Design + Initial Results.
+- [ ] Decide the corpus manifest (six decks + midterm-review-250p; resolve block3 272p vs 278p).
+- [ ] Pick one Gemini model id; re-run closed-book on it (`--provider gemini`).
+- [ ] Wire `corpusdb_retriever.py` into Part 2 (replace `FixtureRetriever` for real runs).
+- [ ] Convert the Fall 2026 midterm + official key into the bank format (final held-out set).
 - [ ] Rotate the OpenAI API key that was exposed in screenshots during the session.
 
 Minimum for 11/15: closed-book number + this design + a working grader.
+
+---
+
+## 10. Changelog
+
+### 2026-11-09 — align evaluation to Part 2's implementation
+
+Read branch `prototype/course-qa-v1` (Part 2 LangGraph backend, Part 1 corpus with OCR,
+18-item dev pack). Findings:
+
+- Workflow: `retrieve → assess → generate | abstain → record`; Gemini; validated citations;
+  rich JSONL trace (`schema_version` 1). **No web node yet.**
+- Gate output is categorical (`sufficient` / `insufficient` / `conflicting`); **no continuous score**.
+- `QuestionInput` has no `options`; `CourseResult` has no `choice`.
+- `Passage.page_number` is one-based (`ge=1`) → matches the question bank.
+- Live API uses `FixtureRetriever` (38 hand-picked pages), **not** Part 1's SQLite index.
+- Part 2 corpus = six decks (blocks 2–7); **midterm-review-250p is not included**, but all
+  167-MCQ gold pages point to it. block3 exists as 272p (`main`) and 278p (prototype).
+- Model default differs inside Part 2: `GeminiModel` → `gemini-3.8-flash`, `api.py` → `gemini-3.5-flash-lite`.
+
+Decision: **evaluation adapts to Part 2's trace; Part 2 renames nothing.** Asks reduced to four
+additive fields/nodes (`options`/`choice`, `confidence`, mode switch, web node).
+
+Changes in `eval/`:
+
+| file | change |
+|---|---|
+| `adapters.py` | **new.** Part 2 trace / closed-book / legacy records → normalized record. `status` → path, `citations[].page_number` → cited pages, `retrieved_passages` → retrieved pages, `len(model_calls)` → calls, `timings_ms.total` → latency. Reads `confidence`, `choice`, `path`, `labeled_background` when they appear. Parses `Answer: X` when `choice` is absent. |
+| `grade.py` | **rewritten** on top of `adapters.py`. Gold pages carry filenames; matching uses filename + page. New metrics: retrieval hit, label honesty, unparsed answers, gate-decision counts, mean latency / calls, model per condition. Reports when no continuous gate score exists. |
+| `run_system.py` | **new.** Runs Part 2's real graph over the bank or an open `questions.jsonl`. Options go into the question text until `run_course_question` accepts `options` (detected automatically). `--retriever corpusdb` (real) or `fixture` (plumbing only). `--dry` produces trace-shaped mock records. |
+| `corpusdb_retriever.py` | **new.** Implements Part 2's `Retriever` over `CorpusDB.search(question, k=, corpus_id=)`. |
+| `grade_open.py` | **new.** For `course_path_dev_v1`: expected vs actual status, citation hit on `gold_evidence_pages`, "cited only related-but-insufficient pages", blinded `rating_sheet.csv` + `rating_key.csv` (seed 20261106). |
+| `run_closedbook.py` | Gemini provider (REST, `x-goog-api-key`, temperature 0); `--condition` flag. |
+| `permute_bank.py` / `permuted_bank.json` | adds `gold_file = F26-midterm-review-250p.pdf`; shuffle verified identical to the 2026-11-06 version. |
+| `ALIGNMENT.md` | **new.** Mapping table, Part 2 asks, corpus and model decisions, evaluation-set roles. |
+
+Tests run (mock data only — **no new real numbers**): closed-book + trace-shaped system runs
+graded together; today's exact Part 2 record shape (no `confidence`) → `gate_score = null`;
+choice parser cases; open-set grading and rating sheet on a mock pack in Part 2's key format;
+legacy mock format still grades.
+
+New evaluation-data note: the instructor released the **Fall 2026 midterm + official answer key
+with explanations**. Use it as the final held-out test set (run once, after prompts/thresholds are
+frozen); never as prompt examples; keep it in the private repo only. Not yet converted (`<TBD>`).
+
+Open items added: corpus manifest incl. midterm-review deck; pick one Gemini model id and re-run
+closed-book on it; wire `corpusdb_retriever` into Part 2; convert Fall 2026 midterm.
+
+### 2026-11-06 — initial planning
+Interface draft, closed-book baseline (gpt-4o-mini 79.6%), question-bank parsing, grader v1.
