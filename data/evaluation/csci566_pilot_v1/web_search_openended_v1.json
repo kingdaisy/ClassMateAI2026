@@ -1,0 +1,281 @@
+{
+  "dataset_name": "CSCI 566 Web-Search Open-Ended Benchmark v1",
+  "schema_version": 1,
+  "documents": [
+    {"document_id": "block1_week1", "filename": "F26-block1-week1-352p (1).pdf", "module_id": "block_1", "page_count": 351},
+    {"document_id": "block2_classical_ml", "filename": "F26-block2-classical-ML-213p (1).pdf", "module_id": "block_2", "page_count": 213},
+    {"document_id": "block3_neural_nets", "filename": "F26-block3-neural-nets-278p.pdf", "module_id": "block_3", "page_count": 278},
+    {"document_id": "block4_cnn", "filename": "F26-block4-CNN-317p.pdf", "module_id": "block_4", "page_count": 317},
+    {"document_id": "block5_rnn_transformer", "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf", "module_id": "block_5", "page_count": 231},
+    {"document_id": "block6_gnn", "filename": "F26-block6-GNN-225p.pdf", "module_id": "block_6", "page_count": 176},
+    {"document_id": "block7_training_transfer", "filename": "F26-block7-training-transfer-352p.pdf", "module_id": "block_7", "page_count": 340},
+    {"document_id": "block8_genai", "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf", "module_id": "block_8", "page_count": 253},
+    {"document_id": "block9_attention_moe", "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf", "module_id": "block_9", "page_count": 212},
+    {"document_id": "midterm_review", "filename": "F26-midterm-review-250p (1).pdf", "module_id": "midterm_review", "page_count": 250}
+  ],
+  "questions": [
+    {
+      "question_id": "we001",
+      "category": "framework_documentation",
+      "subtype": "api_tensor_shapes",
+      "question_text": "I am debugging a batched GRU with batch_first=True. How should I interpret the shapes of the input, output, and h_n tensors, especially when the GRU has multiple layers or is bidirectional?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The slides discuss recurrent networks and LSTMs but do not specify the PyTorch torch.nn.GRU API tensor-shape contract.",
+      "gold_answer": "For batch_first=True, a batched GRU input has shape (N, L, H_in), where N is batch size and L is sequence length. The output has shape (N, L, D * H_out) and contains output features from the last layer at every time step; D is 2 for bidirectional and 1 otherwise. h_n has shape (D * num_layers, N, H_out) and contains final hidden states for every layer and direction.",
+      "required_answer_units": [
+        "Input shape is (N, L, H_in) for a batched batch_first=True input.",
+        "Output shape is (N, L, D * H_out).",
+        "Output contains last-layer features at each time step.",
+        "h_n shape is (D * num_layers, N, H_out).",
+        "D accounts for directions, with D=2 when bidirectional and D=1 otherwise."
+      ],
+      "prohibited_claims": [
+        "h_n has one state only, regardless of layers or directions.",
+        "The output tensor contains only the final time step."
+      ],
+      "gold_rationale": "This is an official-library API contract absent from the course slides.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "PyTorch torch.nn.GRU documentation",
+          "url": "https://pytorch.org/docs/stable/generated/torch.nn.GRU.html",
+          "source_type": "official_documentation"
+        }
+      ]
+    },
+    {
+      "question_id": "we002",
+      "category": "framework_documentation",
+      "subtype": "loss_api_semantics",
+      "question_text": "My classification code sometimes passes integer labels and sometimes passes soft target distributions to CrossEntropyLoss. What target representations does the PyTorch API support, and how should each target shape relate to the logits?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The slides explain logits and softmax conceptually but do not provide the torch.nn.CrossEntropyLoss target-type and tensor-shape API semantics.",
+      "gold_answer": "CrossEntropyLoss accepts either class-index targets or class-probability targets. For input logits shaped (N, C) or (N, C, d1, ..., dK), class-index targets omit the C dimension and contain integer class labels in [0, C). Probability targets have the same shape as the input and contain a probability distribution over C classes for each example or spatial position.",
+      "required_answer_units": [
+        "Identify class-index targets and class-probability targets.",
+        "State that input logits have a class dimension C.",
+        "State that index targets omit the C dimension and use integer class labels.",
+        "State that probability targets have the same shape as the input logits and distribute mass over classes."
+      ],
+      "prohibited_claims": [
+        "Class-index targets have the same class dimension as input logits.",
+        "Probability targets consist only of integer class IDs."
+      ],
+      "gold_rationale": "The question requires a framework-specific distinction not specified in the course material.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "PyTorch torch.nn.CrossEntropyLoss documentation",
+          "url": "https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+          "source_type": "official_documentation"
+        }
+      ]
+    },
+    {
+      "question_id": "we003",
+      "category": "framework_documentation",
+      "subtype": "graph_layer_semantics",
+      "question_text": "A PyTorch Geometric model gives unexpected results after I change the graph normalization settings. For GCNConv, what normalized neighborhood computation is performed, and when are self-loops added by default?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The course contains a toy GNN aggregation example but does not provide the PyTorch Geometric GCNConv formula or its add_self_loops default behavior.",
+      "gold_answer": "GCNConv transforms and aggregates neighbor features with symmetric degree normalization. Its documented formula sums transformed features from a node's neighborhood including itself, weighted by 1 over the square root of the two normalized degrees. add_self_loops defaults to None; when normalize=True, which is the default, self-loops are added unless that behavior is disabled explicitly.",
+      "required_answer_units": [
+        "Describe aggregation over neighbors including the node itself.",
+        "Mention symmetric degree normalization or equivalent inverse-square-root degree weighting.",
+        "State that add_self_loops defaults to None.",
+        "State that normalization is enabled by default and self-loops are then added by default."
+      ],
+      "prohibited_claims": [
+        "GCNConv ignores the node's own feature by default when normalized.",
+        "Self-loops are never added unless add_self_loops=True is passed explicitly."
+      ],
+      "gold_rationale": "The official layer documentation specifies both the normalized aggregation formula and the conditional default for self-loops.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "PyTorch Geometric GCNConv documentation",
+          "url": "https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.nn.conv.GCNConv.html",
+          "source_type": "official_documentation"
+        }
+      ]
+    },
+    {
+      "question_id": "we004",
+      "category": "research_paper",
+      "subtype": "paper_result_lookup",
+      "question_text": "The original Transformer paper reports results on machine translation. What BLEU score did its model achieve on WMT 2014 English-to-German, and how did the paper characterize that result relative to previous best results?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The slides discuss Transformers and attention but do not report the original paper's WMT 2014 BLEU result or its comparison with prior systems.",
+      "gold_answer": "The Transformer achieved 28.4 BLEU on WMT 2014 English-to-German. The paper reported that this improved over the existing best results, including ensembles, by more than 2 BLEU points.",
+      "required_answer_units": [
+        "Identify the WMT 2014 English-to-German task.",
+        "Give the BLEU score as 28.4.",
+        "State that the paper reported an improvement of more than 2 BLEU over existing best results, including ensembles."
+      ],
+      "prohibited_claims": [
+        "The reported English-to-German score is 41.8, which is the English-to-French result.",
+        "Claim that the paper's comparison was only against a single untuned baseline."
+      ],
+      "gold_rationale": "This tests a stable numerical result from the original Transformer paper, which is not present in the course slides or existing benchmark.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "source_type": "primary_paper"
+        }
+      ]
+    },
+    {
+      "question_id": "we005",
+      "category": "research_paper",
+      "subtype": "pretraining_objective",
+      "question_text": "According to the original BERT paper, how are tokens selected and corrupted for the masked language model objective, and what second pretraining task was used in the original model?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The slides mention BERT as a pretrained model but do not specify the original masked-language-model corruption proportions or the second pretraining objective.",
+      "gold_answer": "BERT selects 15% of WordPiece tokens for prediction. For selected tokens, 80% are replaced by [MASK], 10% are replaced by a random token, and 10% are left unchanged. The original BERT model also used next sentence prediction, which predicts whether the second sentence follows the first in the source text.",
+      "required_answer_units": [
+        "State that 15% of WordPiece tokens are selected for prediction.",
+        "Give the 80% [MASK], 10% random-token, and 10% unchanged split.",
+        "Identify next sentence prediction as the second original pretraining task.",
+        "Explain that NSP predicts whether the second sentence follows the first."
+      ],
+      "prohibited_claims": [
+        "All selected BERT tokens are replaced by [MASK].",
+        "The original second task was next-token prediction."
+      ],
+      "gold_rationale": "The original BERT paper supplies stable details absent from the provided slides.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "url": "https://arxiv.org/abs/1810.04805",
+          "source_type": "primary_paper"
+        }
+      ]
+    },
+    {
+      "question_id": "we006",
+      "category": "research_paper",
+      "subtype": "zero_shot_classification",
+      "question_text": "A vision system must classify images into arbitrary user-provided concepts rather than a fixed training label set. How does CLIP turn text descriptions into a zero-shot classifier, and why can prompt ensembling help?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The slides introduce CLIP contrastive learning and joint image-text embeddings but do not describe CLIP's zero-shot classifier construction or prompt ensembling procedure.",
+      "gold_answer": "CLIP encodes each class name or natural-language description with its text encoder, uses the resulting normalized text features as classifier weights, and compares them with a normalized image feature to obtain class scores. Prompt ensembling averages text features from multiple templates for the same class, which can make the class representation less dependent on one wording.",
+      "required_answer_units": [
+        "State that text descriptions or class-name prompts are encoded into text features.",
+        "Explain that normalized text and image features are compared to produce zero-shot class scores.",
+        "Explain that text features can act as the classifier weights for the classes.",
+        "Explain that prompt ensembling combines multiple templates for a class and reduces sensitivity to one wording."
+      ],
+      "prohibited_claims": [
+        "Claim that CLIP needs supervised image labels for each new class at inference time.",
+        "Claim that prompt ensembling changes the image encoder weights at inference time."
+      ],
+      "gold_rationale": "The external CLIP paper describes zero-shot prediction from text-derived classifier weights and prompt ensembling, beyond the course's high-level contrastive-learning slides.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "Learning Transferable Visual Models From Natural Language Supervision",
+          "url": "https://arxiv.org/abs/2103.00020",
+          "source_type": "primary_paper"
+        }
+      ]
+    },
+    {
+      "question_id": "we007",
+      "category": "framework_documentation",
+      "subtype": "tree_pruning_api",
+      "question_text": "According to the official scikit-learn DecisionTreeClassifier documentation, what does ccp_alpha control, what is its default value, and how should changing it affect cost-complexity pruning?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The course covers decision-tree behavior but does not define the scikit-learn ccp_alpha parameter or its documented default.",
+      "gold_answer": "ccp_alpha is the non-negative complexity parameter used for Minimal Cost-Complexity Pruning. Its default is 0.0. Increasing it increases the penalty for tree complexity, so more aggressive pruning is favored; with the default 0.0, no cost-complexity pruning penalty is applied through this parameter.",
+      "required_answer_units": [
+        "Identify ccp_alpha as a non-negative cost-complexity pruning parameter.",
+        "Give the default value 0.0.",
+        "Explain that a larger value favors stronger pruning by penalizing complexity more."
+      ],
+      "prohibited_claims": [
+        "ccp_alpha controls the maximum tree depth directly.",
+        "The documented default ccp_alpha is 1.0."
+      ],
+      "gold_rationale": "This is an official-library control absent from the supplied decision-tree slides and from the existing benchmark's decision-tree items.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "scikit-learn DecisionTreeClassifier documentation",
+          "url": "https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html",
+          "source_type": "official_documentation"
+        }
+      ]
+    },
+    {
+      "question_id": "we008",
+      "category": "research_paper",
+      "subtype": "inductive_graph_learning",
+      "question_text": "According to the original GraphSAGE paper, what makes GraphSAGE inductive, and how does it produce an embedding for a previously unseen node at inference time?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The slides contain graph-learning examples but do not explain GraphSAGE's learned inductive aggregation mechanism for unseen nodes.",
+      "gold_answer": "GraphSAGE is inductive because it learns functions that aggregate a node's features and sampled neighborhood features instead of learning only one free embedding per training-graph node. At inference, it applies the learned aggregation functions to the features and neighborhood of a new node, allowing that node to receive an embedding without retraining a separate embedding table for it.",
+      "required_answer_units": [
+        "State that GraphSAGE learns aggregation functions rather than only per-node embeddings.",
+        "Use a node's features and neighborhood features or sampled neighbors.",
+        "Explain that the learned functions can be applied to previously unseen nodes at inference.",
+        "State that this avoids needing a separately learned embedding for each new node."
+      ],
+      "prohibited_claims": [
+        "GraphSAGE can embed unseen nodes only after retraining all node embeddings.",
+        "GraphSAGE requires every inference node to have appeared in the training graph."
+      ],
+      "gold_rationale": "GraphSAGE's inductive generalization is a primary-paper detail beyond the supplied course slides.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "Inductive Representation Learning on Large Graphs",
+          "url": "https://arxiv.org/abs/1706.02216",
+          "source_type": "primary_paper"
+        }
+      ]
+    }
+  ]
+}
