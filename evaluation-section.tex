@@ -1,0 +1,272 @@
+% =====================================================================
+%  CSCI 566 Midterm Progress Report — Part 3: Evaluation
+%  Author: Ziyi Jia
+%
+%  这是可以直接 \input 进组里报告的 section，没有 preamble。
+%  需要的宏包：booktabs, xcolor, graphicx
+%  未确定的地方一律 \tbd{...}，编译出来是红色，交之前搜一遍。
+% =====================================================================
+
+\section{Evaluation}
+\label{sec:eval}
+
+\subsection{Design: evaluation as an independent component}
+
+The evaluation harness is deliberately decoupled from any particular
+implementation of the question-answering pipeline. It consumes an
+\emph{adapter} satisfying one contract: given a question, its answer
+options where they exist, the corpus, and an ablation switch, the
+adapter returns a record containing the option selected, the pages
+cited, a confidence value, the assembled context size, the number of
+model calls, latency, and whether the system abstained. Any system
+emitting that record can be scored without the harness knowing how it
+works.
+
+This decoupling was not a stylistic choice, and it has already paid
+for itself twice. The source-selection module the harness was first
+written against was removed in a rewrite, and the workflow component
+is still under construction; in both cases the harness and its
+datasets were unaffected, and the condition reported in
+Section~\ref{sec:eval-results} runs with no dependency on either.
+
+Three adapters are in scope. \emph{Closed-book} and
+\emph{retrieval-only} are implemented and have produced the results
+below. The \emph{full-system} adapter calls the workflow component's
+entry point directly and normalizes its trace; it is written and
+waiting on that component.
+
+The contract places one requirement on any implementation: the
+confidence value must be continuous rather than categorical. A
+risk--coverage curve is produced by sweeping a threshold over that
+value, so a categorical sufficiency decision yields a single operating
+point and no curve.
+
+\subsection{Datasets}
+
+\begin{table}[htbp]
+\caption{Evaluation datasets. Only the first has been used for the
+results in this report.}
+\label{tab:data}
+\centering
+\begin{tabular}{lrl}
+\toprule
+\textbf{Set} & \textbf{N} & \textbf{Role} \\
+\midrule
+Practice bank          & 167 & primary, answer keys + gold pages \\
+Past midterm           & 56  & held out, official keys \\
+Pilot set (v1 draft)   & 60  & abstention and routing, not yet run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Practice bank (167).} Four-option multiple-choice questions
+written against the 250-page midterm review deck, across seven topic
+blocks: evaluation and classical ML; forward computation and CNNs;
+losses, gradients and updates; initialization, normalization,
+regularization and transfer; RNN, BPTT and LSTM; attention and
+Transformers; graph neural networks. Every question carries a correct
+option; 152 additionally carry the deck pages that support the answer,
+covering 176 distinct pages. This supplies, without manual
+annotation, the two quantities that normally cost the most: answer
+correctness and whether retrieval surfaced the supporting page.
+
+\textbf{Answer-key position bias.} The correct option is not uniformly
+distributed in the bank (A 19\%, B 63\%, C 14\%, D 4\%), so a constant
+``always answer B'' baseline would score 62.9\%. Because language
+models carry option-position preferences, we permute the four options
+of every question under a fixed seed and remap the key before any
+condition runs. After permutation a constant-letter baseline falls to
+22--27\%, against 25\% for random guessing. All reported numbers use
+the permuted bank.
+
+\textbf{Pilot set (60, draft).} A second set adds 40 mixed-format
+questions, 12 open-ended course questions with required answer units
+and prohibited claims, and 8 questions the slides cannot answer. It
+covers two dimensions the practice bank cannot: three questions whose
+correct behavior is to abstain, and ten whose correct behavior is to
+leave the course corpus. It is not used below because its page
+references point at a different snapshot of the decks than the one we
+indexed; reconciling the two is scheduled before any number from it is
+reported.
+
+\subsection{Metrics}
+
+\emph{Automatic.} Answer accuracy against the key; \emph{hit@$k$},
+whether an annotated supporting page appears in the top $k$ retrieved
+passages; \emph{recall@$k$}, the fraction of a question's supporting
+pages that appear there; mean reciprocal rank of the first supporting
+page; assembled context size; model calls per question; latency.
+
+\emph{Threshold-dependent.} Coverage and risk, swept over the gate
+confidence to give a risk--coverage curve and its area. Pending the
+continuous confidence value described above.
+
+\emph{Manual, on a sample.} Unsupported claims: statements in a
+generated answer that the cited pages do not support. This is the one
+quantity the multiple-choice format cannot measure, and the one the
+system exists to minimize.
+
+\subsection{Results}
+\label{sec:eval-results}
+
+\subsubsection{Closed-book control}
+
+\begin{table}[htbp]
+\caption{Closed-book control on the permuted bank. No corpus, no
+retrieval.}
+\label{tab:closedbook}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Condition} & \textbf{N} & \textbf{Correct} & \textbf{Accuracy} \\
+\midrule
+Constant letter (degenerate) & 167 & --- & 22--27\% \\
+Closed-book, \texttt{gpt-4o-mini} & 167 & 133 & \textbf{79.6\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We ran this condition first because its result determines whether the
+bank can separate the others. It cannot, or not by much: the generator
+answers four questions in five with no access to the deck, leaving 34
+questions on which retrieval can change the outcome. At that sample
+size a difference of ten points between conditions is inside the
+noise, so aggregate answer accuracy is not a metric this bank can
+settle.
+
+This is the concern raised by Mallen et al.~\cite{mallen2023when} in
+its sharpest form, and it is a property of the questions rather than a
+defect in the system: the bank asks about standard deep-learning
+material that a strong model already knows, not about facts unique to
+this course. We therefore report accuracy but do not build the
+argument on it, and we move the primary measurement to source
+selection, which the next section shows is both measurable at full
+sample size and the thing our research question is actually about.
+
+The closed-book run used a different model from the one the workflow
+component uses. A matched re-run is a prerequisite for comparing the
+system against this control and is scheduled with that comparison, not
+before it.
+
+\subsubsection{Retrieval quality against corpus size}
+
+The question-answering pipeline retrieves eight passages. Whether the
+supporting page is among them is therefore a hard ceiling on
+everything downstream: no amount of evidence assessment or careful
+generation recovers a page the retriever never returned.
+
+We measured this directly, holding the question set, the chunking
+parameters (1000 characters, 150 overlap), the BM25 index and the
+matching rule fixed, and varying only how many lecture decks the index
+contains. Of the 167 questions, 151 are gradable here; the remaining
+16 either carry no page annotation or are marked as not answerable
+from the slides.
+
+\begin{table}[htbp]
+\caption{Retrieval against corpus size. Same questions, same
+retriever, same matching rule; only the number of indexed decks
+changes. ``Never found'' counts questions with no supporting page
+anywhere in the top 16.}
+\label{tab:scale}
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Corpus} & \textbf{Psg.} & \textbf{hit@1} & \textbf{hit@5} & \textbf{hit@8} & \textbf{MRR} & \textbf{Never} \\
+\midrule
+1 deck   &  250 & 0.431 & 0.676 & \textbf{0.768} & 0.536 & 23 \\
+5 decks  & 1422 & 0.378 & 0.583 & \textbf{0.649} & 0.472 & 38 \\
+10 decks & 2642 & 0.311 & 0.497 & \textbf{0.536} & 0.397 & 54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The trend is monotone across every cutoff. Growing the corpus by a
+factor of ten costs 23 points of hit@8 and more than doubles the
+number of questions whose supporting page is never retrieved at all,
+from 23 to 54 of 151. Page-level recall@8 falls from 0.659 to 0.447
+over the same range.
+
+The practical reading of the last row is that under the full course
+corpus, the page that answers the question reaches the model's context
+only about half the time. This is the single largest loss in the
+pipeline we have measured, and it occurs before the model is invoked.
+
+It is also, directly, evidence for the position this project
+argues. Attaching more of the corpus is not a free improvement: the
+supporting passage has to compete with nine decks of plausible
+lexical matches, and it loses. A policy that narrows the search before
+retrieving is not an optimization here, it is what makes the retrieval
+usable at all.
+
+\subsubsection{Where retrieval fails}
+
+The aggregate hides a four-fold spread across topics.
+
+\begin{table}[htbp]
+\caption{Retrieval by topic block, full 10-deck corpus.}
+\label{tab:topic}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Topic block} & \textbf{N} & \textbf{hit@8} & \textbf{MRR} & \textbf{Never} \\
+\midrule
+Evaluation, classical ML      & 22 & 0.818 & 0.770 & 3 \\
+Forward computation, CNNs     & 27 & 0.704 & 0.524 & 5 \\
+Losses, gradients, updates    & 24 & 0.708 & 0.511 & 5 \\
+Init., norm., regularization  & 26 & 0.462 & 0.253 & 9 \\
+RNN, BPTT, LSTM               & 18 & 0.444 & 0.314 & 8 \\
+Attention and Transformers    & 18 & 0.167 & 0.134 & 14 \\
+Graph neural networks         & 16 & 0.250 & 0.125 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first three blocks are usable; the last two are not. On attention
+and Transformers the supporting page reaches the top eight in one case
+in six, and fourteen of eighteen questions never surface it at all. A
+single aggregate number for this system would be misleading in both
+directions.
+
+We have not yet established the cause. The plausible explanation,
+which the next phase tests, is that these decks carry their content in
+equations and figures rather than in the extractable text layer, which
+leaves lexical retrieval with little to match. The workflow branch
+already contains OCR previews for several decks, which suggests the
+same suspicion arose independently.
+
+\subsubsection{Query construction}
+
+On an earlier five-deck index we compared two query forms: the
+question stem alone, and the stem concatenated with its four answer
+options. Including the options helped slightly and consistently
+(hit@1 0.358 to 0.397, hit@8 0.662 to 0.676, MRR 0.460 to 0.495).
+The effect is small enough that query construction is not where the
+remaining loss lives.
+
+\subsection{Limitations}
+
+The retrieval results rest on one question bank written against one
+deck, and its page annotations were produced by a team member rather
+than independently; a sample has not been re-checked. Only lexical
+retrieval is measured, so the topic gaps may narrow under a dense
+retriever. The closed-book control used a different model from the
+system, so it is a reference point for the bank's difficulty rather
+than a baseline the system can yet be compared against. No answer
+quality beyond multiple-choice correctness has been measured, and no
+human scoring has been performed.
+
+\subsection{Next steps for this component}
+
+\begin{enumerate}
+  \item Reconcile the pilot set's deck snapshot with the indexed one,
+  then report abstention correctness and routing correctness, the two
+  dimensions the practice bank cannot measure.
+  \item Re-run the closed-book control on the system's model, and run
+  the full-system adapter once the workflow component exposes a
+  continuous confidence value.
+  \item Produce risk--coverage curves across conditions.
+  \item Diagnose the attention and GNN blocks: establish whether the
+  text layer is the cause, and if so quantify what OCR recovers.
+  \item Score unsupported claims on a stratified sample under a frozen
+  rubric, blind to condition.
+\end{enumerate}
