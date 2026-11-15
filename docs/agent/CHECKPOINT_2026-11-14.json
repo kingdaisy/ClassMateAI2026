@@ -1,0 +1,34 @@
+{
+  "checkpoint_date_local": "2026-11-14",
+  "timezone": "America/Los_Angeles",
+  "base_implementation_commit": "fe67a59a7efd38cce0782167a6ee7e327296b020",
+  "publication_scope": "Documentation and saved evaluation records only; no executable source or test changes included.",
+  "evaluated_local_code_not_included_in_checkpoint": {
+    "backend/course_workflow/agent.py": "83619b98447c92f54a160361219b3b6ec14e9dee673c6441600ebed5283736db",
+    "backend/tests/test_agent.py": "68eaedabb67a1aeed10807f20a0e90e51ec952887e8ad98772679d290ffaec22",
+    "backend/tests/test_billing_retry.py": "522ca320e5c0d0b9ce5ed134532708bc91605352b8dc545bcfa0fda813e5cd21",
+    "backend/tests/test_live_comparison.py": "406f9aecdef0855c3730f1b4d419a5c9b4e473e268b594ca0aead2cb4929eb6f",
+    "backend/tests/test_report_live_mcq.py": "83d086402345085f9d818d0c2b4f279c86abfebc22f2a55d3e51b79d755054c9",
+    "backend/tests/test_resume_agent_bank.py": "b85a37657fa06e9612a45dc611bd7bd0ddd1b3474f8f0c55ca767d3dd95f225a",
+    "eval/finalize_agent_bank.py": "227cb06984d2bdceae661114d8e487f929433b02f7e63f333c8b888e90fb2ddb",
+    "eval/live_mcq_comparison.py": "f6b2b0ed7adc0461fad986872de17024c57d869f58ac30c630c464bdf857c398",
+    "eval/report_live_mcq.py": "c3c22ecb16ad9c08aee9596785bb3205633ee9ad39db5ba0441f380b99126efc",
+    "eval/resume_agent_bank.py": "df548e6b69955d1b33156568ee2cfc27a12ffcc93f71e3526363d361700e543c",
+    "eval/retry_billing_blocked.py": "c787af7020515652b8f358aa70366ce767dc44a3a3142f80c54177a273045ede"
+  },
+  "state": "halted_by_user_at56",
+  "completed_unique_agent_questions": 56,
+  "remaining_without_completed_outcome": 111,
+  "overall_mcq_accuracy": {
+    "correct": 23,
+    "n": 56
+  },
+  "accuracy_answered_only": {
+    "correct": 23,
+    "n": 24
+  },
+  "abstained": 5,
+  "errors": 27,
+  "source_of_truth": "results/agent-full167-steady-2026-11-14/snapshot56-analysis.json",
+  "note": "Live measurements used uncommitted local Gemini schema/feedback fixes and evaluation runners. Their hashes are recorded for provenance, but their code is deliberately excluded at the user\u2019s request."
+}

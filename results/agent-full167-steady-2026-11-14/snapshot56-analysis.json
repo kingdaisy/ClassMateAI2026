@@ -1,0 +1,1213 @@
+{
+  "conditions": {
+    "course-agent": {
+      "designated": 56,
+      "attempted": 56,
+      "counts": {
+        "answered": 24,
+        "correct": 23,
+        "gold_page_eligible": 48,
+        "initial_evidence_alias_hit": 19,
+        "accumulated_evidence_alias_hit": 21,
+        "citation_alias_hit": 7,
+        "recovery_opportunities": 15,
+        "recovered": 2,
+        "abstained": 5,
+        "error": 27,
+        "http_503": 8,
+        "http_402": 10
+      },
+      "correct": 23,
+      "accuracy_all": 0.4107142857142857,
+      "accuracy_all_wilson95": [
+        0.2916657897956285,
+        0.5412263788629634
+      ],
+      "accuracy_answered": 0.9583333333333334,
+      "answer_coverage_all": 0.42857142857142855,
+      "resources": {
+        "logical_model_calls": 185,
+        "review_calls": 28,
+        "tool_action_attempts": 59,
+        "successful_tool_observations": 48,
+        "submission_attempts": 77,
+        "usage_reported_calls": 166,
+        "prompt_token_count": 467343,
+        "candidates_token_count": 47493,
+        "total_token_count": 514836,
+        "service_attempts": 184,
+        "service_latency_ms": 313705.28500000003,
+        "client_throttle_wait_ms": 1106142.2650000004
+      },
+      "mean_wall_ms": 25374.382178571428,
+      "mean_wall_minus_client_wait_ms": 5621.841732142857,
+      "mean_logical_model_calls_all": 3.3035714285714284,
+      "semantic_claim_support": "not human rated; reviewer approval is not independent validation"
+    }
+  },
+  "paired_comparisons": {},
+  "items": [
+    {
+      "condition": "course-agent",
+      "id": "1.1",
+      "status": "answered",
+      "choice": "A",
+      "gold_choice": "A",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": true,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.2",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "D",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.3",
+      "status": "abstained",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 2,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.4",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 2,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.5",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 6,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.6",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 2,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.7",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.8",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "D",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.9",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.10",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "B",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.11",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.12",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.13",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.14",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.15",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "interrupted_by_user"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.16",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": true,
+      "logical_model_calls": 5,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.17",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 5,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.18",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 5,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.19",
+      "status": "answered",
+      "choice": "A",
+      "gold_choice": "A",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.20",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.21",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.22",
+      "status": "answered",
+      "choice": "A",
+      "gold_choice": "A",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "1.23",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": true,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.1",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.2",
+      "status": "answered",
+      "choice": "A",
+      "gold_choice": "A",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": true,
+      "logical_model_calls": 5,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.3",
+      "status": "abstained",
+      "choice": null,
+      "gold_choice": "B",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.4",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "B",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 5,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.5",
+      "status": "abstained",
+      "choice": null,
+      "gold_choice": "B",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.6",
+      "status": "answered",
+      "choice": "C",
+      "gold_choice": "C",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.7",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "D",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.8",
+      "status": "abstained",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 2,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.9",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "B",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.10",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "D",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.11",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.12",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "D",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.13",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.14",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.15",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.16",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": true,
+      "logical_model_calls": 5,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.17",
+      "status": "answered",
+      "choice": "C",
+      "gold_choice": "C",
+      "correct": true,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": true,
+      "logical_model_calls": 4,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.18",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "2.30",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "3.5",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "3.22",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "D",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "3.27",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 5,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "4.5",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "B",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 2,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "4.16",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": true,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "4.26",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "5.5",
+      "status": "answered",
+      "choice": "D",
+      "gold_choice": "D",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": true,
+      "citation_gold_page_hit": true,
+      "logical_model_calls": 8,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "5.14",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "5.17",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "D",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 4,
+      "error_category": "budget_exhausted"
+    },
+    {
+      "condition": "course-agent",
+      "id": "6.5",
+      "status": "error",
+      "choice": null,
+      "gold_choice": "A",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 1,
+      "error_category": "agent_error"
+    },
+    {
+      "condition": "course-agent",
+      "id": "6.8",
+      "status": "answered",
+      "choice": "C",
+      "gold_choice": "C",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 6,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "6.15",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 3,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "7.4",
+      "status": "abstained",
+      "choice": null,
+      "gold_choice": "C",
+      "correct": false,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 2,
+      "error_category": null
+    },
+    {
+      "condition": "course-agent",
+      "id": "7.15",
+      "status": "answered",
+      "choice": "B",
+      "gold_choice": "B",
+      "correct": true,
+      "initial_gold_page_hit": false,
+      "accumulated_gold_page_hit": false,
+      "citation_gold_page_hit": false,
+      "logical_model_calls": 6,
+      "error_category": null
+    }
+  ],
+  "percentage_metrics": {
+    "accuracy_all": 0.4107142857142857,
+    "answered_accuracy": 0.9583333333333334,
+    "answer_coverage": 0.42857142857142855,
+    "abstention_rate": 0.08928571428571429,
+    "error_rate": 0.48214285714285715,
+    "wrong_answer_rate": 0.017857142857142856
+  },
+  "citation_page_coverage": {
+    "eligible_questions": 48,
+    "mean_recall_all_eligible": 0.10416666666666667,
+    "total_gold_page_labels": 84,
+    "total_cited_gold_page_labels": 7,
+    "micro_recall": 0.08333333333333333,
+    "items": [
+      {
+        "id": "1.3",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "abstained",
+        "choice_correct": false
+      },
+      {
+        "id": "2.15",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "4.16",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "5.14",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "6.8",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "7.4",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "abstained",
+        "choice_correct": false
+      },
+      {
+        "id": "1.8",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "2.16",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 1,
+        "recall": 1.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "4.26",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "5.5",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 1,
+        "recall": 0.5,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "6.15",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "7.15",
+        "gold_pages_n": 3,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "1.18",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "2.30",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "3.5",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "4.5",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "6.5",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.1",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 1,
+        "recall": 0.5,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "1.2",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "1.4",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.5",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.6",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.7",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.9",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.10",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.11",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.12",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.13",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.14",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.15",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.16",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 1,
+        "recall": 0.5,
+        "status": "answered",
+        "choice_correct": false
+      },
+      {
+        "id": "1.17",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.19",
+        "gold_pages_n": 5,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "1.21",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "1.22",
+        "gold_pages_n": 5,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "1.23",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 1,
+        "recall": 1.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "2.1",
+        "gold_pages_n": 3,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "2.2",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 1,
+        "recall": 1.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "2.3",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "abstained",
+        "choice_correct": false
+      },
+      {
+        "id": "2.4",
+        "gold_pages_n": 3,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "2.5",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "abstained",
+        "choice_correct": false
+      },
+      {
+        "id": "2.6",
+        "gold_pages_n": 3,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "2.8",
+        "gold_pages_n": 3,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "abstained",
+        "choice_correct": false
+      },
+      {
+        "id": "2.10",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "2.11",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "2.13",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "error",
+        "choice_correct": false
+      },
+      {
+        "id": "2.14",
+        "gold_pages_n": 1,
+        "cited_gold_pages_n": 0,
+        "recall": 0.0,
+        "status": "answered",
+        "choice_correct": true
+      },
+      {
+        "id": "2.17",
+        "gold_pages_n": 2,
+        "cited_gold_pages_n": 1,
+        "recall": 0.5,
+        "status": "answered",
+        "choice_correct": true
+      }
+    ],
+    "note": "Alternative valid course sources may differ from gold page labels. These location metrics do not automatically establish semantic completeness."
+  },
+  "terminal_error_categories": {
+    "budget_exhausted": 11,
+    "agent_error": 15,
+    "interrupted_by_user": 1
+  },
+  "historical_reference": {
+    "model": "gpt-4o-mini",
+    "correct": 133,
+    "n": 167,
+    "accuracy": 0.7964071856287425,
+    "same_subset": false
+  },
+  "matched20_reference": {
+    "direct_gemini": {
+      "correct": 19,
+      "n": 20,
+      "accuracy": 0.95
+    },
+    "fixed_workflow": {
+      "correct": 5,
+      "n": 20,
+      "accuracy": 0.25
+    },
+    "course_agent": {
+      "correct": 9,
+      "n": 20,
+      "accuracy": 0.45
+    }
+  },
+  "status": "halted_by_user_at56",
+  "remaining_uncompleted": 111,
+  "billing_retries_executed": 0
+}

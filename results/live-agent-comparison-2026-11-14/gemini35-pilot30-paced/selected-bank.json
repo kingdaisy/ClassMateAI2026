@@ -1,0 +1,498 @@
+[
+  {
+    "id": "1.3",
+    "q": "Two decision trees are fit on the same data. Depth 2: train error 10%, validation error 15%. Depth 10: train error 0%, validation error 25%. Which do you select?",
+    "options": {
+      "A": "Whichever has lower test error",
+      "B": "Depth 10, because training error is lowest",
+      "C": "Depth 2, because validation error is lowest",
+      "D": "Average the two trees' training errors and pick the closer one"
+    },
+    "answer": "C",
+    "gold": [
+      6
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.15",
+    "q": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+    "options": {
+      "A": "5",
+      "B": "11",
+      "C": "6",
+      "D": "10"
+    },
+    "answer": "C",
+    "gold": [
+      73,
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "3.22",
+    "q": "Can gradient clipping fix vanishing gradients?",
+    "options": {
+      "A": "Partly",
+      "B": "Yes, it normalizes gradients into a fixed range",
+      "C": "Yes, it enlarges small gradients",
+      "D": "No, clipping is a tool for exploding gradients"
+    },
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "4.16",
+    "q": "With inverted dropout, what happens at evaluation time?",
+    "options": {
+      "A": "Nothing: all units are used, no scaling",
+      "B": "Units are dropped with probability 1 \u2212 q",
+      "C": "Activations are divided by q",
+      "D": "Activations are multiplied by q"
+    },
+    "answer": "A",
+    "gold": [
+      141
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "5.14",
+    "q": "Must the forget gate f and input gate i sum to 1?",
+    "options": {
+      "A": "Yes, they come from a softmax",
+      "B": "Only at test time",
+      "C": "Yes, always",
+      "D": "No; each is an independent sigmoid in [0, 1]"
+    },
+    "answer": "D",
+    "gold": [
+      175
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "6.8",
+    "q": "Without positional information, self-attention treats the input as:",
+    "options": {
+      "A": "An ordered sequence",
+      "B": "An image",
+      "C": "A set: shuffling tokens just shuffles the outputs",
+      "D": "A graph with no edges"
+    },
+    "answer": "C",
+    "gold": [
+      193,
+      194
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "7.4",
+    "q": "What is A after a second layer? (After layer 1: A = 2, B = 3, C = 4.)",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "2.5",
+      "D": "3.5"
+    },
+    "answer": "C",
+    "gold": [
+      221,
+      222
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.8",
+    "q": "Training error is 30% and validation error is 31%, both far worse than expected. What is the best first thing to try?",
+    "options": {
+      "A": "Stop training earlier",
+      "B": "Stronger L2 regularization",
+      "C": "A smaller model",
+      "D": "More capacity, better features, or longer training"
+    },
+    "answer": "D",
+    "gold": [
+      18
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.16",
+    "q": "Input width n = 9, padding 1, kernel 3, stride 2. How many outputs?",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "7",
+      "D": "9"
+    },
+    "answer": "B",
+    "gold": [
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "3.27",
+    "q": "A model predicts wx with loss (wx \u2212 y)\u00b2 (no \u00bd). x = 2, y = 4, w = 1, learning rate 0.1. w after one SGD step?",
+    "options": {
+      "A": "0.2",
+      "B": "1.8",
+      "C": "1.4",
+      "D": "0.8"
+    },
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "4.26",
+    "q": "Your validation accuracy is much higher than training accuracy with dropout on. Most likely reason?",
+    "options": {
+      "A": "A bug: test data leaked into training",
+      "B": "Dropout/augmentation make training harder, while evaluation uses the full network",
+      "C": "Learning rate too high",
+      "D": "Underfitting"
+    },
+    "answer": "B",
+    "gold": [
+      141,
+      156
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "5.5",
+    "q": "Same RNN with a = 0.5. What is \u2202h_4/\u2202h_1, and what does the trend show?",
+    "options": {
+      "A": "0; no dependence",
+      "B": "1.5; gradients grow",
+      "C": "0.5; constant",
+      "D": "0.125; gradients shrink exponentially with distance (vanishing)"
+    },
+    "answer": "D",
+    "gold": [
+      167,
+      168
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "6.15",
+    "q": "What is the role of the MLP (feed-forward) sublayer in a Transformer block?",
+    "options": {
+      "A": "It adds positional encoding",
+      "B": "It transforms each token's vector independently (same MLP applied at every position)",
+      "C": "It mixes information across tokens",
+      "D": "It computes attention weights"
+    },
+    "answer": "B",
+    "gold": [
+      192,
+      201
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "7.15",
+    "q": "For predicting a property of a whole molecule versus each atom, which heads are used?",
+    "options": {
+      "A": "Both predict per node",
+      "B": "Whole molecule: pool node embeddings (sum/mean) then predict; each atom: predict from each node embedding directly",
+      "C": "Whole molecule: use only the first node",
+      "D": "Both use pooling"
+    },
+    "answer": "B",
+    "gold": [
+      233,
+      246,
+      247
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.18",
+    "q": "Unweighted kNN regression with k = 4. The four nearest targets are 3, 5, 8, 12. Prediction?",
+    "options": {
+      "A": "6.5",
+      "B": "12",
+      "C": "7",
+      "D": "28"
+    },
+    "answer": "C",
+    "gold": [
+      29,
+      30
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.30",
+    "q": "Which statement about max pooling is true?",
+    "options": {
+      "A": "It increases the number of channels",
+      "B": "It is a linear operation",
+      "C": "It has learnable weights",
+      "D": "It has no learnable parameters and is not linear"
+    },
+    "answer": "D",
+    "gold": [
+      82,
+      83
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "3.5",
+    "q": "Gradient descent uses w \u2190 w \u2212 \u03b7\u00b7(dL/dw) with \u03b7 > 0. Backprop reports dL/dw < 0. What does the update do?",
+    "options": {
+      "A": "Decreases w",
+      "B": "Flips the sign of \u03b7",
+      "C": "Leaves w unchanged, since a negative slope means a minimum",
+      "D": "Increases w, because raising w lowers the loss locally"
+    },
+    "answer": "D",
+    "gold": [
+      114,
+      115
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "4.5",
+    "q": "BatchNorm (before \u03b3, \u03b2) normalizes a feature over the batch [2, 4, 6, 8]. What does 8 become? (Use the population variance.)",
+    "options": {
+      "A": "0.6",
+      "B": "1.34",
+      "C": "1",
+      "D": "3"
+    },
+    "answer": "B",
+    "gold": [
+      132
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "5.17",
+    "q": "Why does the LSTM cell state help with vanishing gradients?",
+    "options": {
+      "A": "It removes recurrence",
+      "B": "It uses ReLU everywhere",
+      "C": "It has fewer parameters",
+      "D": "Its additive update with f \u2248 1 lets gradient pass along c with little shrinking"
+    },
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "6.5",
+    "q": "In scaled dot-product attention, q\u00b7k = 8 and key dimension d = 16. What is the scaled score?",
+    "options": {
+      "A": "2",
+      "B": "128",
+      "C": "0.5",
+      "D": "8"
+    },
+    "answer": "A",
+    "gold": [
+      190
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "7.11",
+    "q": "A GNN trained on graphs with ~20 nodes is applied to a new graph with 500 nodes and the same feature width. What is true?",
+    "options": {
+      "A": "Possible and guaranteed accurate",
+      "B": "Possible, because weights are shared across nodes and depend only on feature width; whether it works well must be checked on held-out graphs",
+      "C": "Impossible: the weight shapes depend on node count",
+      "D": "Requires retraining from scratch"
+    },
+    "answer": "B",
+    "gold": [
+      240,
+      243
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.19",
+    "q": "You have 1,000 training examples with 20 features each. How many parameters does a 5-nearest-neighbor classifier LEARN?",
+    "options": {
+      "A": "0",
+      "B": "20",
+      "C": "20,000",
+      "D": "5"
+    },
+    "answer": "A",
+    "gold": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.5",
+    "q": "Two layers with no activation between them: h = 4x \u2212 1 and y = \u22122h + 3. Which single layer is equivalent?",
+    "options": {
+      "A": "They cannot be combined",
+      "B": "y = \u22128x + 5",
+      "C": "y = \u22128x + 2",
+      "D": "y = 2x + 2"
+    },
+    "answer": "B",
+    "gold": [
+      48
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "3.26",
+    "q": "What is the main purpose of momentum?",
+    "options": {
+      "A": "To make each step ignore the current gradient",
+      "B": "To replace backpropagation",
+      "C": "To reuse recent gradient directions so updates zigzag less",
+      "D": "To increase the learning rate automatically"
+    },
+    "answer": "C",
+    "gold": [
+      117,
+      118,
+      119
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "4.11",
+    "q": "After BatchNorm, the feature distribution is:",
+    "options": {
+      "A": "Uniform on [0, 1]",
+      "B": "Zero mean and unit variance over the batch (before \u03b3, \u03b2), but not necessarily Gaussian",
+      "C": "Unchanged",
+      "D": "Guaranteed to be Gaussian"
+    },
+    "answer": "B",
+    "gold": [
+      132
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "5.9",
+    "q": "h_t = 0.5\u00b7h_{t\u22121} + x_t. At a chunk boundary we detach h_2 = 4, then x_3 = 1. What is h_3, and does gradient flow into h_2?",
+    "options": {
+      "A": "1; yes",
+      "B": "5; no",
+      "C": "3; no, the value crosses but the gradient stops",
+      "D": "3; yes"
+    },
+    "answer": "C",
+    "gold": [
+      173,
+      174
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "6.9",
+    "q": "How is position typically added to a token's input?",
+    "options": {
+      "A": "Add a position vector to the word vector",
+      "B": "Sort tokens alphabetically",
+      "C": "Append the index as a label",
+      "D": "Multiply the word vector by its index"
+    },
+    "answer": "A",
+    "gold": [
+      194
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "7.17",
+    "q": "Can L2 regularization and dropout be used in GNNs?",
+    "options": {
+      "A": "Only dropout",
+      "B": "Only L2",
+      "C": "Yes, they apply to the GNN's weights and activations like any other network",
+      "D": "No, they only work for CNNs"
+    },
+    "answer": "C",
+    "gold": [
+      248,
+      249
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.16",
+    "q": "In disease screening, missing a sick patient is far more costly than a false alarm. Which metric should lead threshold selection?",
+    "options": {
+      "A": "Specificity",
+      "B": "Accuracy",
+      "C": "Recall, while tracking precision so the follow-up workload stays manageable",
+      "D": "Precision"
+    },
+    "answer": "C",
+    "gold": [
+      26,
+      27
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.21",
+    "q": "The same conv layer is applied to a 64\u00d764 image instead of a 32\u00d732 image. What happens to its parameter count?",
+    "options": {
+      "A": "It stays the same",
+      "B": "It doubles",
+      "C": "It quadruples",
+      "D": "It depends on padding"
+    },
+    "answer": "A",
+    "gold": [
+      57,
+      75
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "credential_source": "Existing src/free-translate.js PA_KEY; source describes it as shared Google Translate widget key, not a personal Gemini credential",
+  "http_status": 403,
+  "service_status": "PERMISSION_DENIED",
+  "interpretation": "Not usable for Gemini; HTTP 403 PERMISSION_DENIED. No benchmark generation attempted."
+}

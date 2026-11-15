@@ -1,0 +1,21 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "key_configured": true,
+  "openai_calls": 0,
+  "status": "success",
+  "reply": {
+    "message": "Connection test successful."
+  },
+  "usage": {
+    "prompt_token_count": 20,
+    "candidates_token_count": 9,
+    "total_token_count": 29
+  },
+  "transport_attempts": [
+    {
+      "attempt": 1,
+      "status": "success",
+      "latency_ms": 748.952
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "status": "running_gemini_conditions",
+  "credential_file": "backend/.env",
+  "primary_dataset": "eval/permuted_bank.json",
+  "primary_questions": 167,
+  "conditions": [
+    {
+      "name": "direct_gemini",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": false,
+      "agent_tools": false,
+      "key_variable": "GEMINI_API_KEY"
+    },
+    {
+      "name": "fixed_gemini_workflow",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": "SQLite FTS5/BM25",
+      "agent_tools": false,
+      "key_variable": "GEMINI_API_KEY"
+    },
+    {
+      "name": "course_gemini_agent",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": "same SQLite corpus",
+      "agent_tools": "course tools; web disabled for primary comparison",
+      "key_variable": "GEMINI_API_KEY"
+    }
+  ],
+  "protocol": [
+    "Check model access and run development smoke before freezing configuration.",
+    "Use the same question IDs and option ordering.",
+    "Match direct-provider prompts/settings; record differences from the 2026 Zia baseline rather than assuming reproduction.",
+    "Report all attempted items, errors and abstentions.",
+    "Compare the three Gemini conditions to isolate retrieval/investigation effects; GPT-4o-mini is an additional cross-model baseline.",
+    "Keep the newer 40/12/8 sets separate from the 167-question bank.",
+    "Run the web extension separately if TAVILY_API_KEY is configured.",
+    "Do not write credentials to results or commit them."
+  ],
+  "historical_reference": {
+    "name": "Zia GPT-4o-mini closed-book",
+    "correct": 133,
+    "n": 167,
+    "accuracy": 0.7964071856287425,
+    "new_openai_calls": 0,
+    "raw_runs_available": false
+  }
+}

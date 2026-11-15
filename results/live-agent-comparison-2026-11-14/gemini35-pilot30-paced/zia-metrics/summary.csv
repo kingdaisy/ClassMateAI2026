@@ -1,0 +1,4 @@
+condition,model,n,errors,acc_all,acc_answered,slide,web,none,cite_hit,cite_recall,retrieval_hit,wrong_abst,label_honesty,aurc,latency_ms,llm_calls,mock
+direct-gemini,gemini-3.5-flash-lite,20,0,0.95,0.95,0,0,0,,,,0.0,,,4657.78345,1.0,False
+fixed-workflow,gemini-3.5-flash-lite,20,6,0.25,1.0,5,0,9,0.6666666666666666,0.6666666666666666,0.45454545454545453,0.7272727272727273,,,7153.844071428571,1.4285714285714286,False
+course-agent,gemini-3.5-flash-lite,20,9,0.45,1.0,9,0,2,0.2857142857142857,0.21428571428571427,0.25,0.2222222222222222,,,21299.607909090908,4.2727272727272725,False

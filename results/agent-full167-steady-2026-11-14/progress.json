@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-11-15T05:48:00.440162+00:00",
+  "status": "halted_by_user",
+  "designated": 167,
+  "completed": 56,
+  "remaining": 111,
+  "correct": 23,
+  "outcomes": {
+    "abstained": 5,
+    "error": 27,
+    "answered": 24
+  },
+  "accuracy_completed": 0.4107142857142857,
+  "accuracy_all_final": null,
+  "historical_gpt4o_mini": {
+    "correct": 133,
+    "n": 167,
+    "accuracy": 0.7964071856287425,
+    "reproduced_here": false,
+    "new_openai_calls": 0
+  },
+  "note": "Combined cohorts: 20 pilot outcomes at max 16 model calls; continuation at max 6. Both use gemini-3.5-flash-lite. Errors/abstentions retained."
+}

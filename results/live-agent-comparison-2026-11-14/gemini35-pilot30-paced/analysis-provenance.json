@@ -1,0 +1,11 @@
+{
+  "runtime_sources_unchanged": true,
+  "analysis_only_changes": [
+    {
+      "file": "eval/report_live_mcq.py",
+      "frozen_sha256": "b85100de4370f854243a008edf96372142cfdb2c372516adb5e2eafc655e945a",
+      "current_sha256": "c3c22ecb16ad9c08aee9596785bb3205633ee9ad39db5ba0441f380b99126efc",
+      "reason": "Offline reporting only: distinguish selected tool attempts (including disabled tools) from successful tool observations. No runtime behavior, scoring denominator or answer selection changed."
+    }
+  ]
+}

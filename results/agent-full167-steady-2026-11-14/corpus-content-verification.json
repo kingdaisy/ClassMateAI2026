@@ -1,0 +1,9 @@
+{
+  "corpus_content_sha256": "ea6a46c2bde1457028c77872c5214d3ae6c791b9dbb9919eca5ead4ef89aff63",
+  "passages": 3179,
+  "verified_against": "results/agent-2026-11-14/corpus-snapshot.jsonl.gz",
+  "snapshot_sha256": "ea75de4a6e27783b02cda53be1b2e47e49e174eed568400e10dcb581f467a5c2",
+  "frozen_binary_sha256": "7eca52fd41a719008256dc51a72bae10792059c615c1d75a55e9208b2f651440",
+  "current_binary_sha256": "50520dc7a97e1fa4ebb66f4bab4d6bbd33ea4ab38995368c623befbcafacff88",
+  "reason": "SQLite metadata/header changed during normal opens; every passage and provenance field matches the original portable snapshot."
+}

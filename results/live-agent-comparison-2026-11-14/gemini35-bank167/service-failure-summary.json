@@ -1,0 +1,45 @@
+{
+  "interpretation": "Service-failure experiment; retain all attempts, do not interpret as comparative answer quality.",
+  "designated_per_condition": 167,
+  "conditions": {
+    "direct-gemini": {
+      "attempted": 167,
+      "statuses": {
+        "answered": 3,
+        "error": 164
+      },
+      "http_errors": {
+        "503": 2,
+        "429": 162
+      },
+      "correct_all": 3,
+      "accuracy_all_including_service_failures": 0.017964071856287425
+    },
+    "fixed-workflow": {
+      "attempted": 167,
+      "statuses": {
+        "answered": 2,
+        "error": 164,
+        "abstained": 1
+      },
+      "http_errors": {
+        "429": 164
+      },
+      "correct_all": 2,
+      "accuracy_all_including_service_failures": 0.011976047904191617
+    },
+    "course-agent": {
+      "attempted": 167,
+      "statuses": {
+        "error": 166,
+        "answered": 1
+      },
+      "http_errors": {
+        "503": 1,
+        "429": 165
+      },
+      "correct_all": 1,
+      "accuracy_all_including_service_failures": 0.005988023952095809
+    }
+  }
+}

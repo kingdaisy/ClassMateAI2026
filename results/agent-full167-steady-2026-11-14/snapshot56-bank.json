@@ -1,0 +1,918 @@
+[
+  {
+    "id": "1.1",
+    "q": "You try four learning rates for a model. Which protocol gives a trustworthy final number?",
+    "options": {
+      "A": "Fit on training, choose the learning rate and checkpoint on validation, then evaluate that choice once on test",
+      "B": "Compute normalization statistics on all data including test, then tune on validation",
+      "C": "Add the test set to training, choose on validation, and report validation accuracy",
+      "D": "Keep the learning rate with the best test accuracy and report that test accuracy"
+    },
+    "answer": "A",
+    "gold": [
+      8,
+      9
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.2",
+    "q": "You standardize a feature (subtract mean, divide by std). Where should the mean and std come from?",
+    "options": {
+      "A": "Each split separately",
+      "B": "Training plus validation",
+      "C": "All data, for the most accurate estimate",
+      "D": "The training set only, then applied unchanged to validation and test"
+    },
+    "answer": "D",
+    "gold": [
+      7
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.3",
+    "q": "Two decision trees are fit on the same data. Depth 2: train error 10%, validation error 15%. Depth 10: train error 0%, validation error 25%. Which do you select?",
+    "options": {
+      "A": "Whichever has lower test error",
+      "B": "Depth 10, because training error is lowest",
+      "C": "Depth 2, because validation error is lowest",
+      "D": "Average the two trees' training errors and pick the closer one"
+    },
+    "answer": "C",
+    "gold": [
+      6
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.4",
+    "q": "After you freeze the depth-2 tree, its test error is 20% (validation was 15%). What should you do?",
+    "options": {
+      "A": "Report 20% as the final estimate and keep the selection",
+      "B": "Retrain on the test set",
+      "C": "Tune the depth again using test error",
+      "D": "Switch to the depth-10 tree in case it does better on test"
+    },
+    "answer": "A",
+    "gold": [
+      6
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.5",
+    "q": "An unpruned tree has zero training error but high validation error. You choose the pruning depth with the lowest validation error, then test once. Which is correct?",
+    "options": {
+      "A": "The pruning depth should minimize training error",
+      "B": "Choosing depth on the test set keeps the estimate unbiased",
+      "C": "Zero training error means the unpruned tree will generalize well",
+      "D": "The selected tree can still have nonzero test error"
+    },
+    "answer": "D",
+    "gold": [
+      20,
+      21
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.6",
+    "q": "As a decision tree's max_depth increases, what usually happens?",
+    "options": {
+      "A": "Training error decreases; validation error first decreases, then increases",
+      "B": "Training and validation error both keep decreasing",
+      "C": "Both stay the same",
+      "D": "Training error increases; validation error decreases"
+    },
+    "answer": "A",
+    "gold": [
+      14,
+      15
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.7",
+    "q": "Training error is 2% and validation error is 25% (same data source). What is the best first thing to try?",
+    "options": {
+      "A": "Add regularization, get more data, or use a simpler model",
+      "B": "Increase model capacity",
+      "C": "Tune on the test set",
+      "D": "Train for more epochs"
+    },
+    "answer": "A",
+    "gold": [
+      18
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.8",
+    "q": "Training error is 30% and validation error is 31%, both far worse than expected. What is the best first thing to try?",
+    "options": {
+      "A": "Stop training earlier",
+      "B": "Stronger L2 regularization",
+      "C": "A smaller model",
+      "D": "More capacity, better features, or longer training"
+    },
+    "answer": "D",
+    "gold": [
+      18
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.9",
+    "q": "A recipe is refit on four independent training sets. At x\u2080 it predicts 2, 18, 6, 14; the target is 10. Describe it.",
+    "options": {
+      "A": "High bias, high variance",
+      "B": "Low bias, low variance",
+      "C": "Low bias, high variance",
+      "D": "High bias, low variance"
+    },
+    "answer": "C",
+    "gold": [
+      16,
+      17
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.10",
+    "q": "Refits predict 5, 6, 5, 6 at x\u2080; the target is 10. Describe it.",
+    "options": {
+      "A": "High bias, high variance",
+      "B": "High bias, low variance",
+      "C": "Low bias, low variance",
+      "D": "Low bias, high variance"
+    },
+    "answer": "B",
+    "gold": [
+      17
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.11",
+    "q": "Three trees trained on resampled data predict 3, 6, 12 for the same input. What does the averaged ensemble output, and what does averaging mainly aim to reduce?",
+    "options": {
+      "A": "12; bias",
+      "B": "6; variance",
+      "C": "7; bias",
+      "D": "7; variance (sensitivity to the training sample)"
+    },
+    "answer": "D",
+    "gold": [
+      19
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.12",
+    "q": "A defect detector gives TP = 18, FP = 6, FN = 12. What are precision and recall?",
+    "options": {
+      "A": "Precision 0.75, recall 0.60",
+      "B": "Precision 0.60, recall 0.75",
+      "C": "Precision 0.75, recall 0.40",
+      "D": "Precision 0.60, recall 0.40"
+    },
+    "answer": "A",
+    "gold": [
+      23,
+      24
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.13",
+    "q": "Precision is 0.5 and recall is 1.0. What is the F1 score?",
+    "options": {
+      "A": "0.5",
+      "B": "0.75",
+      "C": "1.0",
+      "D": "0.67"
+    },
+    "answer": "D",
+    "gold": [
+      23
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.14",
+    "q": "Of 2,000 transactions, 20 are fraud (positive). A model labels every transaction as legitimate. Which is correct?",
+    "options": {
+      "A": "Accuracy 99%, recall 100%, precision 0%",
+      "B": "Accuracy 99%, recall 0%, precision 0%",
+      "C": "Accuracy 99%, recall 0%, precision undefined",
+      "D": "Accuracy 1%, recall 0%, precision undefined"
+    },
+    "answer": "C",
+    "gold": [
+      22
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.15",
+    "q": "You RAISE the flagging threshold (fewer items flagged positive). Which must be true?",
+    "options": {
+      "A": "Both precision and recall decrease",
+      "B": "Precision must increase",
+      "C": "Recall cannot increase",
+      "D": "Recall must increase"
+    },
+    "answer": "C",
+    "gold": [
+      25
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.16",
+    "q": "In disease screening, missing a sick patient is far more costly than a false alarm. Which metric should lead threshold selection?",
+    "options": {
+      "A": "Specificity",
+      "B": "Accuracy",
+      "C": "Recall, while tracking precision so the follow-up workload stays manageable",
+      "D": "Precision"
+    },
+    "answer": "C",
+    "gold": [
+      26,
+      27
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.17",
+    "q": "Neighbors sorted nearest to farthest have labels: cat, dog, dog, cat, cat. Unweighted vote. Predictions for k = 1, 3, 5?",
+    "options": {
+      "A": "dog, dog, cat",
+      "B": "cat, dog, dog",
+      "C": "cat, cat, cat",
+      "D": "cat, dog, cat"
+    },
+    "answer": "D",
+    "gold": [
+      28
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.18",
+    "q": "Unweighted kNN regression with k = 4. The four nearest targets are 3, 5, 8, 12. Prediction?",
+    "options": {
+      "A": "6.5",
+      "B": "12",
+      "C": "7",
+      "D": "28"
+    },
+    "answer": "C",
+    "gold": [
+      29,
+      30
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.19",
+    "q": "You have 1,000 training examples with 20 features each. How many parameters does a 5-nearest-neighbor classifier LEARN?",
+    "options": {
+      "A": "0",
+      "B": "20",
+      "C": "20,000",
+      "D": "5"
+    },
+    "answer": "A",
+    "gold": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.20",
+    "q": "Compared with a trained CNN, why is kNN slow at prediction time on a huge training set?",
+    "options": {
+      "A": "It recomputes k for each query",
+      "B": "It has too many layers",
+      "C": "It must compute distances to all stored training examples",
+      "D": "It must run gradient descent for each query"
+    },
+    "answer": "C",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "1.21",
+    "q": "A k-means cluster contains points 0, 4, 8. With the center at the cluster mean, what is the cluster's objective J?",
+    "options": {
+      "A": "48",
+      "B": "8",
+      "C": "32",
+      "D": "16"
+    },
+    "answer": "C",
+    "gold": [
+      39
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.22",
+    "q": "In the k-means loop, after each point is assigned to its nearest center, how is each center updated?",
+    "options": {
+      "A": "Set to the mean of its assigned points",
+      "B": "Set to the farthest point",
+      "C": "Set to the median of its points",
+      "D": "Chosen at random again"
+    },
+    "answer": "A",
+    "gold": [
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "1.23",
+    "q": "Two converged k-means runs on the same data and k give J = 8 and J = 10. Which is correct?",
+    "options": {
+      "A": "k-means always finds the global optimum, so this cannot happen",
+      "B": "Prefer the J = 8 run, but this does not prove it is the global optimum",
+      "C": "Prefer J = 10 because it explored more",
+      "D": "They are equally good because both converged"
+    },
+    "answer": "B",
+    "gold": [
+      40
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.1",
+    "q": "Each example is a 28\u00d728 image flattened into features, and the first hidden layer has 128 neurons. What is the shape of W1 (row-vector convention), and the layer output for one example?",
+    "options": {
+      "A": "128\u00d7784; 1\u00d7784",
+      "B": "784\u00d7784; 1\u00d7128",
+      "C": "28\u00d7128; 1\u00d7128",
+      "D": "784\u00d7128; 1\u00d7128"
+    },
+    "answer": "D",
+    "gold": [
+      42,
+      43,
+      44
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.2",
+    "q": "A dense network has widths 3 \u2192 5 \u2192 2 (input, hidden, output), with biases. How many trainable parameters?",
+    "options": {
+      "A": "32",
+      "B": "25",
+      "C": "40",
+      "D": "30"
+    },
+    "answer": "A",
+    "gold": [
+      45
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.3",
+    "q": "A dense network with NO biases has widths 4, 6, 6, 3. If both hidden widths double to 12, how many weights does it have?",
+    "options": {
+      "A": "156",
+      "B": "228",
+      "C": "312",
+      "D": "456"
+    },
+    "answer": "B",
+    "gold": [
+      46,
+      47
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.4",
+    "q": "An MLP 784 \u2192 128 \u2192 128 \u2192 10 with biases. How many parameters?",
+    "options": {
+      "A": "118,016",
+      "B": "118,282",
+      "C": "16,512",
+      "D": "100,480"
+    },
+    "answer": "B",
+    "gold": [
+      43,
+      44,
+      45
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.5",
+    "q": "Two layers with no activation between them: h = 4x \u2212 1 and y = \u22122h + 3. Which single layer is equivalent?",
+    "options": {
+      "A": "They cannot be combined",
+      "B": "y = \u22128x + 5",
+      "C": "y = \u22128x + 2",
+      "D": "y = 2x + 2"
+    },
+    "answer": "B",
+    "gold": [
+      48
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.6",
+    "q": "Why do neural networks need a nonlinearity (like ReLU) between layers?",
+    "options": {
+      "A": "To make training deterministic",
+      "B": "To reduce the number of parameters",
+      "C": "Without it, stacked layers collapse into one linear function",
+      "D": "To keep outputs positive"
+    },
+    "answer": "C",
+    "gold": [
+      48,
+      49,
+      50
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.7",
+    "q": "An MLP with one hidden layer and NO activations. Which function can it fit exactly?",
+    "options": {
+      "A": "Both B and C",
+      "B": "y = |x|",
+      "C": "y = x\u00b2",
+      "D": "y = 3x \u2212 1"
+    },
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "2.8",
+    "q": "Inputs x\u2081 = 2, x\u2082 = \u22121. Hidden h\u2081 = ReLU(x\u2081 + 2x\u2082 + 1), h\u2082 = ReLU(\u2212x\u2081). Output y = 3h\u2081 \u2212 2h\u2082 + 0.5. What is y?",
+    "options": {
+      "A": "3.5",
+      "B": "7.5",
+      "C": "1",
+      "D": "0.5"
+    },
+    "answer": "A",
+    "gold": [
+      51,
+      52,
+      53
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.9",
+    "q": "One neuron receives inputs 1, 2, 3 with weights 4, 5, 6, sums them, and applies a linear activation that multiplies by 3. Output?",
+    "options": {
+      "A": "32",
+      "B": "96",
+      "C": "18",
+      "D": "9"
+    },
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "2.10",
+    "q": "Which activation is the usual default in hidden layers, helps against vanishing gradients, but can \"die\" (output zero for all inputs)?",
+    "options": {
+      "A": "Linear",
+      "B": "tanh",
+      "C": "Sigmoid",
+      "D": "ReLU"
+    },
+    "answer": "D",
+    "gold": [
+      56
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.11",
+    "q": "Which is a listed limitation of the sigmoid activation?",
+    "options": {
+      "A": "Its output is unbounded",
+      "B": "It is prone to vanishing gradients and is not zero-centered",
+      "C": "It has no derivative",
+      "D": "It cannot be used in an output layer"
+    },
+    "answer": "B",
+    "gold": [
+      55
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.12",
+    "q": "How do you tell the sigmoid curve from the tanh curve on a plot?",
+    "options": {
+      "A": "tanh is linear for positive inputs",
+      "B": "Sigmoid ranges from \u22121 to 1; tanh from 0 to 1",
+      "C": "Sigmoid has a sharp corner at 0",
+      "D": "Sigmoid ranges from 0 to 1; tanh ranges from \u22121 to 1"
+    },
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "2.13",
+    "q": "Input width 32, kernel 3, padding 1, stride 1. Output width?",
+    "options": {
+      "A": "32",
+      "B": "30",
+      "C": "34",
+      "D": "31"
+    },
+    "answer": "A",
+    "gold": [
+      73,
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.14",
+    "q": "Input width 28, kernel 5, padding 0, stride 1. Output width?",
+    "options": {
+      "A": "28",
+      "B": "24",
+      "C": "25",
+      "D": "23"
+    },
+    "answer": "B",
+    "gold": [
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.15",
+    "q": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+    "options": {
+      "A": "5",
+      "B": "11",
+      "C": "6",
+      "D": "10"
+    },
+    "answer": "C",
+    "gold": [
+      73,
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.16",
+    "q": "Input width n = 9, padding 1, kernel 3, stride 2. How many outputs?",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "7",
+      "D": "9"
+    },
+    "answer": "B",
+    "gold": [
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.17",
+    "q": "A 30\u00d730\u00d73 input passes through one convolution with a square K\u00d7K kernel, stride 1, padding 0, giving 26\u00d726\u00d78. What is K?",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "8"
+    },
+    "answer": "C",
+    "gold": [
+      84,
+      85
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "2.18",
+    "q": "A first conv layer maps (32, 32, 3) to (28, 28, 4), no padding, stride 1. Its kernel shape as (input channels, height, width, output channels)?",
+    "options": {
+      "A": "(4, 5, 5, 3)",
+      "B": "(3, 5, 5, 4)",
+      "C": "(3, 4, 4, 4)",
+      "D": "(3, 28, 28, 4)"
+    },
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "2.30",
+    "q": "Which statement about max pooling is true?",
+    "options": {
+      "A": "It increases the number of channels",
+      "B": "It is a linear operation",
+      "C": "It has learnable weights",
+      "D": "It has no learnable parameters and is not linear"
+    },
+    "answer": "D",
+    "gold": [
+      82,
+      83
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "3.5",
+    "q": "Gradient descent uses w \u2190 w \u2212 \u03b7\u00b7(dL/dw) with \u03b7 > 0. Backprop reports dL/dw < 0. What does the update do?",
+    "options": {
+      "A": "Decreases w",
+      "B": "Flips the sign of \u03b7",
+      "C": "Leaves w unchanged, since a negative slope means a minimum",
+      "D": "Increases w, because raising w lowers the loss locally"
+    },
+    "answer": "D",
+    "gold": [
+      114,
+      115
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "3.22",
+    "q": "Can gradient clipping fix vanishing gradients?",
+    "options": {
+      "A": "Partly",
+      "B": "Yes, it normalizes gradients into a fixed range",
+      "C": "Yes, it enlarges small gradients",
+      "D": "No, clipping is a tool for exploding gradients"
+    },
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "3.27",
+    "q": "A model predicts wx with loss (wx \u2212 y)\u00b2 (no \u00bd). x = 2, y = 4, w = 1, learning rate 0.1. w after one SGD step?",
+    "options": {
+      "A": "0.2",
+      "B": "1.8",
+      "C": "1.4",
+      "D": "0.8"
+    },
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "4.5",
+    "q": "BatchNorm (before \u03b3, \u03b2) normalizes a feature over the batch [2, 4, 6, 8]. What does 8 become? (Use the population variance.)",
+    "options": {
+      "A": "0.6",
+      "B": "1.34",
+      "C": "1",
+      "D": "3"
+    },
+    "answer": "B",
+    "gold": [
+      132
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "4.16",
+    "q": "With inverted dropout, what happens at evaluation time?",
+    "options": {
+      "A": "Nothing: all units are used, no scaling",
+      "B": "Units are dropped with probability 1 \u2212 q",
+      "C": "Activations are divided by q",
+      "D": "Activations are multiplied by q"
+    },
+    "answer": "A",
+    "gold": [
+      141
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "4.26",
+    "q": "Your validation accuracy is much higher than training accuracy with dropout on. Most likely reason?",
+    "options": {
+      "A": "A bug: test data leaked into training",
+      "B": "Dropout/augmentation make training harder, while evaluation uses the full network",
+      "C": "Learning rate too high",
+      "D": "Underfitting"
+    },
+    "answer": "B",
+    "gold": [
+      141,
+      156
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "5.5",
+    "q": "Same RNN with a = 0.5. What is \u2202h_4/\u2202h_1, and what does the trend show?",
+    "options": {
+      "A": "0; no dependence",
+      "B": "1.5; gradients grow",
+      "C": "0.5; constant",
+      "D": "0.125; gradients shrink exponentially with distance (vanishing)"
+    },
+    "answer": "D",
+    "gold": [
+      167,
+      168
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "5.14",
+    "q": "Must the forget gate f and input gate i sum to 1?",
+    "options": {
+      "A": "Yes, they come from a softmax",
+      "B": "Only at test time",
+      "C": "Yes, always",
+      "D": "No; each is an independent sigmoid in [0, 1]"
+    },
+    "answer": "D",
+    "gold": [
+      175
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "5.17",
+    "q": "Why does the LSTM cell state help with vanishing gradients?",
+    "options": {
+      "A": "It removes recurrence",
+      "B": "It uses ReLU everywhere",
+      "C": "It has fewer parameters",
+      "D": "Its additive update with f \u2248 1 lets gradient pass along c with little shrinking"
+    },
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": null
+  },
+  {
+    "id": "6.5",
+    "q": "In scaled dot-product attention, q\u00b7k = 8 and key dimension d = 16. What is the scaled score?",
+    "options": {
+      "A": "2",
+      "B": "128",
+      "C": "0.5",
+      "D": "8"
+    },
+    "answer": "A",
+    "gold": [
+      190
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "6.8",
+    "q": "Without positional information, self-attention treats the input as:",
+    "options": {
+      "A": "An ordered sequence",
+      "B": "An image",
+      "C": "A set: shuffling tokens just shuffles the outputs",
+      "D": "A graph with no edges"
+    },
+    "answer": "C",
+    "gold": [
+      193,
+      194
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "6.15",
+    "q": "What is the role of the MLP (feed-forward) sublayer in a Transformer block?",
+    "options": {
+      "A": "It adds positional encoding",
+      "B": "It transforms each token's vector independently (same MLP applied at every position)",
+      "C": "It mixes information across tokens",
+      "D": "It computes attention weights"
+    },
+    "answer": "B",
+    "gold": [
+      192,
+      201
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "7.4",
+    "q": "What is A after a second layer? (After layer 1: A = 2, B = 3, C = 4.)",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "2.5",
+      "D": "3.5"
+    },
+    "answer": "C",
+    "gold": [
+      221,
+      222
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  },
+  {
+    "id": "7.15",
+    "q": "For predicting a property of a whole molecule versus each atom, which heads are used?",
+    "options": {
+      "A": "Both predict per node",
+      "B": "Whole molecule: pool node embeddings (sum/mean) then predict; each atom: predict from each node embedding directly",
+      "C": "Whole molecule: use only the first node",
+      "D": "Both use pooling"
+    },
+    "answer": "B",
+    "gold": [
+      233,
+      246,
+      247
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf",
+    "inSlides": true
+  }
+]

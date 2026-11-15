@@ -1,0 +1,32 @@
+{
+  "course-agent": {
+    "designated": 56,
+    "expected_status_labeled_n": 0,
+    "expected_status_match_all": 0,
+    "attempted": 56,
+    "missing": 0,
+    "answered": 24,
+    "abstained": 5,
+    "errors": 27,
+    "mcq_n": 56,
+    "mcq_correct": 23,
+    "gold_evidence_n": 48,
+    "citation_alias_hit": 7,
+    "accumulated_evidence_alias_hit": 21,
+    "initial_search_alias_hit": 19,
+    "recovery_opportunities": 15,
+    "recovered": 2,
+    "accumulated_gold_page_recall_alias_sum": 16.266666666666666,
+    "cited_gold_page_recall_alias_sum": 5.0,
+    "llm_calls": 185,
+    "tool_calls": 141,
+    "latency_ms_total": 1420965.4020000005,
+    "answer_coverage_all": 0.42857142857142855,
+    "mcq_accuracy_all": 0.4107142857142857,
+    "accumulated_gold_page_recall_alias_mean": 0.33888888888888885,
+    "cited_gold_page_recall_alias_mean": 0.10416666666666667,
+    "semantic_required_unit_coverage": null,
+    "unsupported_or_prohibited_claims": null,
+    "semantic_validation": "unrated; requires blinded human review"
+  }
+}

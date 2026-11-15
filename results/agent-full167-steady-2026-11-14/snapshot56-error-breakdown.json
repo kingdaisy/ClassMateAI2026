@@ -1,0 +1,71 @@
+{
+  "agent_answered_accuracy": {
+    "correct": 23,
+    "returned_answers": 24,
+    "rate": 0.9583333333333334
+  },
+  "agent_overall_accuracy": {
+    "correct": 23,
+    "completed_outcomes": 56,
+    "rate": 0.4107142857142857
+  },
+  "classification_rule": "Mutually exclusive primary cause: interrupted, HTTP402, HTTP503, then submission-validation exhaustion. Some questions had earlier validation issues before a service failure.",
+  "groups": {
+    "submission_validation_exhausted": {
+      "questions": [
+        "2.15",
+        "4.16",
+        "5.14",
+        "1.18",
+        "5.17",
+        "1.17",
+        "1.20",
+        "2.1",
+        "2.4",
+        "2.13"
+      ],
+      "count": 10,
+      "share_of_errors": 0.37037037037037035,
+      "share_of_all_questions": 0.17857142857142858
+    },
+    "billing_http402": {
+      "questions": [
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.9",
+        "1.10",
+        "1.11",
+        "1.12",
+        "1.13",
+        "1.14"
+      ],
+      "count": 9,
+      "share_of_errors": 0.3333333333333333,
+      "share_of_all_questions": 0.16071428571428573
+    },
+    "temporary_service_http503": {
+      "questions": [
+        "2.30",
+        "3.5",
+        "4.5",
+        "6.5",
+        "1.4",
+        "1.21",
+        "2.9"
+      ],
+      "count": 7,
+      "share_of_errors": 0.25925925925925924,
+      "share_of_all_questions": 0.125
+    },
+    "interrupted_during_billing_stop": {
+      "questions": [
+        "1.15"
+      ],
+      "count": 1,
+      "share_of_errors": 0.037037037037037035,
+      "share_of_all_questions": 0.017857142857142856
+    }
+  },
+  "note": "Question counts differ from HTTP-response counts: 10 HTTP402 responses affected 9 failed questions; 8 HTTP503 responses included 7 failed questions and one recovered case."
+}

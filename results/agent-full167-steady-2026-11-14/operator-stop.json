@@ -1,0 +1,6 @@
+{
+  "reason": "Repeated HTTP 402 service failures; stopped queue to avoid futile calls. This was not a user-requested halt.",
+  "stopped_process_ids": [
+    38503
+  ]
+}

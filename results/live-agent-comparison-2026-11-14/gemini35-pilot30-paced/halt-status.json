@@ -1,0 +1,132 @@
+{
+  "status": "halted_by_user",
+  "completed_records": 60,
+  "designated_records": 90,
+  "remaining_without_completed_record": [
+    {
+      "id": "7.11",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "7.11",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "7.11",
+      "condition": "course-agent"
+    },
+    {
+      "id": "1.19",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "1.19",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "1.19",
+      "condition": "course-agent"
+    },
+    {
+      "id": "2.5",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "2.5",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "2.5",
+      "condition": "course-agent"
+    },
+    {
+      "id": "3.26",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "3.26",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "3.26",
+      "condition": "course-agent"
+    },
+    {
+      "id": "4.11",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "4.11",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "4.11",
+      "condition": "course-agent"
+    },
+    {
+      "id": "5.9",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "5.9",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "5.9",
+      "condition": "course-agent"
+    },
+    {
+      "id": "6.9",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "6.9",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "6.9",
+      "condition": "course-agent"
+    },
+    {
+      "id": "7.17",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "7.17",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "7.17",
+      "condition": "course-agent"
+    },
+    {
+      "id": "1.16",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "1.16",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "1.16",
+      "condition": "course-agent"
+    },
+    {
+      "id": "2.21",
+      "condition": "direct-gemini"
+    },
+    {
+      "id": "2.21",
+      "condition": "fixed-workflow"
+    },
+    {
+      "id": "2.21",
+      "condition": "course-agent"
+    }
+  ],
+  "possibly_interrupted_inflight_record": {
+    "id": "7.11",
+    "condition": "direct-gemini"
+  },
+  "note": "Sequential runner terminated immediately at user request. At most one question had in-flight calls whose partial trace was not persisted; do not treat that as an answered question. No further API calls will be started."
+}

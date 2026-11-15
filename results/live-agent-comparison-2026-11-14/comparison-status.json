@@ -1,0 +1,34 @@
+{
+  "status": "halted_by_user",
+  "source_revision": "fe67a59a7efd38cce0782167a6ee7e327296b020",
+  "dataset": "eval/permuted_bank.json",
+  "designated_questions_per_condition": 167,
+  "conditions": {
+    "direct_gemini": {
+      "benchmark_attempted": 0
+    },
+    "fixed_sqlite_workflow": {
+      "benchmark_attempted": 0
+    },
+    "course_tool_agent": {
+      "benchmark_attempted": 0
+    }
+  },
+  "checks": [
+    "No exported GEMINI_API_KEY or GOOGLE_API_KEY.",
+    "Project .env files contain no usable Gemini credential.",
+    "Expanded project source/build/configuration scan found one distinct Google-key candidate, identified in source as public Google Translate widget key.",
+    "Candidate access check: HTTP 403 PERMISSION_DENIED; not a Gemini benchmark run.",
+    "Frontend ai-service.js stores user-supplied Gemini keys in browser localStorage under ai_api_key__gemini (legacy ai_api_key fallback). Browser storage has not been inspected."
+  ],
+  "answer_quality_results": null,
+  "credentials_written_or_printed": false,
+  "previous_status": "blocked_missing_usable_gemini_credential",
+  "model": "gemini-3.5-flash-lite",
+  "credential_now_loaded_from": "backend/.env; no key printed or copied",
+  "new_openai_calls": 0,
+  "matched_questions_completed": 20,
+  "completed_system_records": 60,
+  "live_api_process_stopped": true,
+  "metrics_file": "gemini35-pilot30-paced/halted-analysis.json"
+}

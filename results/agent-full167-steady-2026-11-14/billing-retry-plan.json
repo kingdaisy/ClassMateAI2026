@@ -1,0 +1,46 @@
+{
+  "status": "paused_at_user_request_after56",
+  "allowed_only_when_first_pass_complete": true,
+  "target_ids": [
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.9",
+    "1.10",
+    "1.11",
+    "1.12",
+    "1.13",
+    "1.14",
+    "1.15"
+  ],
+  "max_total_invocations_per_question_including_original": 6,
+  "minimum_request_interval_seconds": 10,
+  "workers": 1,
+  "original_row_sha256": {
+    "1.5": "84ba3c6611b1bc380fe7d35cb81799ef81d69a366b4353344529d6666c57bf5f",
+    "1.6": "decf75f75ff829c5ea8c1c31bb45df9fcfa7e29fb829af3547e4c658f19c3f01",
+    "1.7": "4ba6cd0c2ac79d303cf586b6a164eeeea608260022fcd8dc01b63619d5c83558",
+    "1.9": "f611d3548639cdcfe2eb701bc93f101c26fcf6727bbe9e8f2e27d67b5ed0ad72",
+    "1.10": "267cff435c3d430a8f740c6a2c274863ef91b388ddc7cc3b364666ca6381e58c",
+    "1.11": "351a6dc62f8eca431705bee441f57d487a9584bcea5a2f76d77943fe058d79c6",
+    "1.12": "5b5f60ebf5f0573882dfe23c4c218f28e420b45185a7559d33c7bfd61d4f3c85",
+    "1.13": "3923683e4fcee5c6fe4f25ff1a1a45201bf97a7a263b2015412cdc334db054f6",
+    "1.14": "77fce2bdb98c09c5e34406a7352849a90b0ec139c0800d125b52110da5cb9419",
+    "1.15": "b96f61f5d7c2907795aef53ba3cab0d959e58c9e12383d977bab7dff9b78f6b0"
+  },
+  "original_invocations": {
+    "1.5": 6,
+    "1.6": 2,
+    "1.7": 1,
+    "1.9": 1,
+    "1.10": 1,
+    "1.11": 1,
+    "1.12": 1,
+    "1.13": 1,
+    "1.14": 1,
+    "1.15": 1
+  },
+  "billing_affected_accounting": "Nine question records have explicit HTTP 402; one was interrupted when the billing-block queue was stopped. Ten HTTP 402 responses occurred because one question encountered it twice.",
+  "selection_policy": "Use the first post-billing retry outcome for every target, regardless of outcome. If original invocation cap is already exhausted, retain original outcome with no new request.",
+  "replacement_policy": "No best-of selection; original first-pass failures remain unchanged."
+}

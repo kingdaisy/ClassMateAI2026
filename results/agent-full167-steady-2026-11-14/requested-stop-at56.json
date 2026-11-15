@@ -1,0 +1,6 @@
+{
+  "target_completed": 56,
+  "observed_recorded_before_stop": 56,
+  "runner_pid": 40378,
+  "reason": "User requested halt after 56 outcomes"
+}

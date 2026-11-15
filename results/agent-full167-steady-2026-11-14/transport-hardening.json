@@ -1,0 +1,9 @@
+{
+  "previous_runner_sha256": "d21a0c9a8eec7b2878428fbebbfcc6de2d1de3140eba1a8ddf43d463b659b7fe",
+  "current_runner_sha256": "df548e6b69955d1b33156568ee2cfc27a12ffcc93f71e3526363d361700e543c",
+  "reason": "Post-stop transport hardening: stop immediately on persistent 400/401/402/403/404, block further invocations inside that question, and permit this documented transport-only resume update. Agent prompts, tools, six-call budget and ten-second spacing are unchanged.",
+  "billing_block": "HTTP 402: prepayment credits depleted",
+  "automatic_live_resume": false,
+  "previous_hardened_runner_sha256": "7c83e1b12ea2e8cc24df9d2e43c2acd88c53d3a852c9b078dbdca54f334d4973",
+  "additional_resume_check": "Accept identical logical passage contents despite normal SQLite header changes; source snapshot verification saved in corpus-content-verification.json."
+}
