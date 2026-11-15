@@ -1,0 +1,644 @@
+[
+ {
+  "id": "M1",
+  "q": "After training a neural network, you observe a large gap between the training accuracy (100%) and the test accuracy (46%). Which of the following methods is least common to reduce this gap?",
+  "options": {
+   "A": "L2 regularization",
+   "B": "Replace Tanh by Sigmoid activation",
+   "C": "Reduce the size of the neural networks",
+   "D": "Adding batch normalization"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M2",
+  "q": "You are benchmarking runtimes for layers commonly encountered in CNNs. Which of the following would you expect to be the fastest (in terms of floating point operations)?",
+  "options": {
+   "A": "Conv layer (convolution operation + bias addition)",
+   "B": "Max pooling",
+   "C": "Sigmoid activation",
+   "D": "Batch Normalization"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M3",
+  "q": "Consider a neural network model with parameters initialized with zeros. w[1] denotes the weight matrix of the first layer. You forward propagate a batch of examples, then backpropagate the gradients and update the parameters. Which of the following statements is true?",
+  "options": {
+   "A": "Entries of w[1] may be positive or negative",
+   "B": "Entries of w[1] are all negative",
+   "C": "Entries of w[1] are all positive due to the gradient direction in the initial batches",
+   "D": "Entries of w[1] are all zeros"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M4",
+  "q": "If your input image is 64x64x3 (i.e., 3 channels), how many parameters are there in single 1x1 convolution filters without bias?",
+  "options": {},
+  "answer": "3",
+  "type": "other"
+ },
+ {
+  "id": "M5",
+  "q": "Which of the below is typical approach to solve the exploding gradient problem?",
+  "options": {
+   "A": "Use SGD optimization with small batch sizes",
+   "B": "Oversample minority classes",
+   "C": "Increase the batch size to reduce overfitting",
+   "D": "Resize gradient by their norm to a predefined threshold"
+  },
+  "answer": "D",
+  "type": "mc"
+ },
+ {
+  "id": "M6",
+  "q": "What is the primary purpose of pruning in decision trees?",
+  "options": {
+   "A": "To reduce the depth of the tree and prevent overfitting",
+   "B": "To optimize the tree's parameters by L2 regularization and prevent overfitting",
+   "C": "To handle missing data",
+   "D": "To improve the tree's interpretability by using a smaller tree"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M7",
+  "q": "You are training an RNN and find that all the weights and parameters are taking on the value NaN (not a number). Which of the following is the most likely cause?",
+  "options": {
+   "A": "Vanishing gradient problem",
+   "B": "Exploding gradient problem",
+   "C": "ReLU activation function g(.) used to compute g(z), where z is too large",
+   "D": "Sigmoid activation function g(.) used to compute g(z), where z is too large"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M8",
+  "q": "Will the general neural network regularization techniques like L2 work in Graph Neural Networks (GNNs)?",
+  "options": {
+   "A": "No. Due to the unique spatial relationship, L2 will push GNN weights to near-zero values, which causes a phenomenon called over-smoothing",
+   "B": "Yes. GNNs are still learning the network weights as a type of neural networks",
+   "C": "No. L2 is not feasible for GNN since the squared loss will cause gradient error in aggregation",
+   "D": "Yes. However, in practice, people most likely rely on early stopping to control GNN complexity but not L2 regularization"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M9",
+  "q": "What is the primary purpose of the aggregation function in Graph Neural Networks (GNNs)?",
+  "options": {
+   "A": "Combine information from a node’s neighbors to update the node’s representation",
+   "B": "To reduce the dimensionality of node features before processing",
+   "C": "To classify the nodes into different categories based on their features",
+   "D": "To predict the presence or absence of edges between nodes in a graph."
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M10",
+  "q": "Are pooling layers necessary in a convolutional neural network (CNN)?",
+  "options": {
+   "A": "Yes. Without pooling layers, the spatial correlation will not be kept",
+   "B": "Yes. Without pooling layers, CNN will likely face the issue of vanishing gradient problems",
+   "C": "No. It is primarily for reducing dimensionality and preventing overfitting",
+   "D": "No. It is primarily for amplifying the non-linearity in CNN"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M11",
+  "q": "Why is the Rectified Linear Unit (ReLU) activation function considered non-linear?",
+  "options": {
+   "A": "Because it can only output positive values",
+   "B": "Because it outputs the same value as its input",
+   "C": "Because it introduces a point of non-linearity at zero, where the function changes slope",
+   "D": "Because it is a piecewise function with two linear segments"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M12",
+  "q": "In the context of neural networks, why is nonlinearity an essential component within the layers of the network?",
+  "options": {
+   "A": "Nonlinearity allows neural networks to compute only linearly separable functions, simplifying calculations",
+   "B": "Nonlinearity enables neural networks to make decisions and binary classifications more efficiently",
+   "C": "Nonlinearity allows neural networks to learn and model complex patterns and relationships within the data that cannot be represented with linear models",
+   "D": "Nonlinearity is primarily used to speed up the training process by reducing the number of required iterations"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M13",
+  "q": "Consider a simple feedforward neural network model, also known as a multi-layer perceptron (MLP), consisting of a single layer with three neurons. Each neuron receives an input and applies a weight to it. For this scenario, the inputs to the three neurons are 1, 2, and 3, respectively. Correspondingly, the weights applied by the neurons are 4, 5, and 6. After the weighted inputs are summed, a linear activation function is applied to the result. This activation function multiplies the sum by a constant value of 3. What is the final output of the network based on these parameters?",
+  "options": {
+   "A": "32",
+   "B": "96",
+   "C": "643",
+   "D": "9"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M14",
+  "q": "Choose a disadvantage of decision trees among the following.",
+  "options": {
+   "A": "Decision trees lack interpretability and are not suited for high-stakes applications",
+   "B": "Decision trees are costly to run in comparison to kNN",
+   "C": "Decision trees are prone to overfit",
+   "D": "All of the above"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M15",
+  "q": "How does a GNN typically handle varying sizes and structures of input graphs?",
+  "options": {
+   "A": "By padding smaller graphs to match the largest one in the dataset",
+   "B": "By utilizing a fixed number of parameters that are shared across different parts of the graph",
+   "C": "By employing a variable number of layers depending on the size of the graph",
+   "D": "By transforming all graphs to a fixed size before processing"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M16",
+  "q": "What is NOT a common method for handling directed graphs in GNNs?",
+  "options": {
+   "A": "Treat them as undirected graphs",
+   "B": "Use different weight matrices for incoming and outgoing edges",
+   "C": "Use the information of the out-degree nodes only",
+   "D": "Allow more flexible weight matrices"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M17",
+  "q": "Which of the following best describes a Graph Autoencoder?",
+  "options": {
+   "A": "A network designed for unsupervised learning on graph data",
+   "B": "A GNN variant used for regression tasks",
+   "C": "A model that predicts the next node in a sequence",
+   "D": "A GNN that only uses convolutional layers"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M18",
+  "q": "Which of the following is not a regularization technique?",
+  "options": {
+   "A": "Model pruning",
+   "B": "L2 norm regularization",
+   "C": "Random weight initialization",
+   "D": "Data augmentation"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M19",
+  "q": "Based on the above figure, which is a sigmoid function?",
+  "options": {},
+  "answer": "E",
+  "type": "other"
+ },
+ {
+  "id": "M20",
+  "q": "Based on the above figure, which is an Exponential Linear Unit (ELU) function?",
+  "options": {},
+  "answer": "C",
+  "type": "other"
+ },
+ {
+  "id": "M21",
+  "q": "For all these non-linear activation functions, which are the primary properties that affect their usages in neural networks?",
+  "options": {
+   "A": "The value range and the rate of response, e.g., the slope",
+   "B": "The value range only",
+   "C": "The ability to handle probability outputs",
+   "D": "The ability to handle probability outputs and the rate of response, e.g., the slope"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M22",
+  "q": "When computing statistics for data preprocessing (for example, a mean of features), which set of data should be used to compute?",
+  "options": {
+   "A": "Training dataset only to avoid data leakage",
+   "B": "Validation dataset only to avoid overfitting on the training dataset",
+   "C": "Training and validation datasets together since both are used for training",
+   "D": "Training, validation, and test datasets altogether since we need as much data as possible to approximate statistics"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M23",
+  "q": "Which of the following statements about batch normalization is true?",
+  "options": {
+   "A": "During the training time, batch normalization will use the mean and variance of the current mini-batch.",
+   "B": "During the test time, batch normalization will use the mean and variance of the current mini- batch.",
+   "C": "When batch size is set to the size of the entire dataset, batch normalization on input is equivalent to performing L1 normalization on input.",
+   "D": "When batch size is set to the size of the entire dataset, batch normalization on input is equivalent to performing L2 normalization on input."
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M24",
+  "q": "You have a fully connected neural network with input layer (i), 2 hidden layers (h 1 and h2) and 1 output layer (𝜎). Dimensions of the layers are i = 10; h1 = 20; h2 = 20; 𝜎 = 10. Assume fully connected layers do not have biases. You decided to double the number of hidden units in every hidden layer. How many times will it increase the number of parameters of the network?",
+  "options": {
+   "A": "1 (the same number of parameters)",
+   "B": "2",
+   "C": "3",
+   "D": "6"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M25",
+  "q": "Which of the following statements about Recurrent Neural Networks (RNNs) is not true?",
+  "options": {
+   "A": "RNNs suffer from the vanishing gradient problem but not the exploding gradient problem",
+   "B": "RNNs can produce a sequence of outputs",
+   "C": "RNNs can deal with variable-length inputs",
+   "D": "RNNs are usually difficult to train due to the vanishing gradient problem"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M26",
+  "q": "For the first convolutional layer, we observe that the shape of input data is (32, 32, 3) and the shape of output data is (28, 28, 4). Assuming there is no spatial padding for this layer and stride is 1, what is the size of C1’s convolutional kernel? The size of a kernel is represented in the form of (input channel, kernel height, kernel width, and output channel). The answer should be four numbers in the parenthesis.",
+  "options": {},
+  "answer": "(3,5,5,4)",
+  "type": "other"
+ },
+ {
+  "id": "M27",
+  "q": "Assume we are trying to learn a decision tree. Our input data consists of N samples, each with k attributes (k<<N). We define the depth of a tree as the maximum number of nodes between the root and any of the leaf nodes (including the leaf, not the root). If all attributes are binary, what is the maximal number of leaf (decision) nodes that we can have in a decision tree for this? (choose the closest one if your answer is slightly off).",
+  "options": {
+   "A": "2𝑘",
+   "B": "𝑁𝐾",
+   "C": "2𝑁𝐾 − 1",
+   "D": "𝑁 𝑘 − 1"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M28",
+  "q": "For the same binary-valued tree, what is the maximum possible depth of a decision tree for this data?",
+  "options": {
+   "A": "𝑂(𝑘).",
+   "B": "𝑂(𝑘 − 1)",
+   "C": "𝑂(𝑙𝑜𝑔𝑘)",
+   "D": "𝑂(log(𝑘 + 𝑁))"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M29",
+  "q": "If all attributes are continuous, what is the maximum number of leaf nodes that we can have in a decision tree for this data?",
+  "options": {
+   "A": "2𝑘−1",
+   "B": "𝑁𝐾 2",
+   "C": "𝐾",
+   "D": "𝑁"
+  },
+  "answer": "D",
+  "type": "mc"
+ },
+ {
+  "id": "M30",
+  "q": "If all attributes are continuous, what is the maximal possible depth for a decision tree for this? (choose the closest one if your answer is slightly off).",
+  "options": {
+   "A": "𝑁𝐾 2",
+   "B": "𝐾",
+   "C": "𝑁 − 1",
+   "D": "2𝑘−1"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M31",
+  "q": "Which of the following layers is not linear activation functions?",
+  "options": {
+   "A": "Convolutional layer",
+   "B": "Pooling layer",
+   "C": "ReLU layer",
+   "D": "Batch normalization Layer"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M32",
+  "q": "There are 100 data instances, each of which is a 64 dimension/feature vector. To have a 3 nearest neighbor classifier on the data, the number of parameters to learn is __.",
+  "options": {},
+  "answer": "0",
+  "type": "other"
+ },
+ {
+  "id": "M33",
+  "q": "In a convolutional layer with 3 filters, each with the size (3, 2, 2) representing C, H, W, the number of parameters in this layer including biases is ____.",
+  "options": {},
+  "answer": "39",
+  "type": "other"
+ },
+ {
+  "id": "M34",
+  "q": "Ss For a 10-way classification task, there are 100 billion images in the training set, each with the size (C, H, W) = (3, 224, 224). After training each of the following models on the task, when a new image comes, which one would be the least efficient to infer the label of the new image?",
+  "options": {
+   "A": "10 nearest neighbor classifier",
+   "B": "AlexNet",
+   "C": "ResNet-50",
+   "D": "An MLP with 100 layers, where each layer is in half the size of the previous layer, and the minimum size is 16"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M35",
+  "q": "Comparing Ridge regression and Lasso regression, which one(s) can help feature selection?",
+  "options": {
+   "A": "Ridge regression (L2)",
+   "B": "Lasso regression (L1)",
+   "C": "Both",
+   "D": "Neither"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M36",
+  "q": "Suppose you have a single neuron with a linear activation function g() as above and input 𝐱 = 𝑥0 , . . . , 𝑥𝑛 and weights 𝐖 = 𝑊0 , . . . , 𝑊𝑛 . Here is the squared error function ((𝑦 − 𝐖 T 𝐱)2 ) for this input and the true output is a scalar y, what is the weight update rule for the neuron based on gradient given the learning rate is 𝜆?",
+  "options": {
+   "A": "𝑊𝑖 ← 𝑊𝑖 + 𝜆2𝑥𝑖 (𝑦 − 𝐖 T 𝐱) 2",
+   "B": "𝑊𝑖 ← 𝑊𝑖 + 𝜆2𝑥𝑖 (𝑦 − 𝐖 T 𝐱) + ||𝐖|| 2",
+   "C": "𝑊𝑖 ← 𝑊𝑖 + 𝜆𝑥𝑖 (𝑦 − 𝐖 T 𝐱) + ||𝐖||",
+   "D": "𝑊𝑖 ← 𝑊𝑖 + 𝜆𝑥𝑖"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M37",
+  "q": "For linear regression models, assume we only observe a single input for each output (that is, a set of {x, y} pairs). We would like to compare the following two models on our input dataset (for each one we split into training and testing set to evaluate the learned model). Assume we have an unlimited amount of data: 𝐴: 𝑦 = 𝑤 2 𝑥 𝐵: 𝑦 = 𝑤𝑥 Which of the following is correct (chose the answer that best describes the outcome):",
+  "options": {
+   "A": "There are datasets for which A would perform better than B",
+   "B": "There are datasets for which B would perform better than A",
+   "C": "Both 1 and 2 are correct.",
+   "D": "They would perform equally well on all datasets."
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M38",
+  "q": "Note that model A now has a new form. Again we assume unlimited data. Which of the following is correct (chose the answer that best describes the outcome): 𝐴: 𝑦 = tan(𝑤) 𝑥 + 𝑤𝑥 𝐵: 𝑦 = 𝑤𝑥",
+  "options": {
+   "A": "There are datasets for which A would perform better than B",
+   "B": "There are datasets for which B would perform better than A",
+   "C": "Both 1 and 2 are correct.",
+   "D": "They would perform equally well on all datasets."
+  },
+  "answer": "D",
+  "type": "mc"
+ },
+ {
+  "id": "M39",
+  "q": "What is an outlier within the context of machine learning and data mining?",
+  "options": {
+   "A": "An error in data collection",
+   "B": "A data point that differs significantly from other observations in the dataset",
+   "C": "A data point that lies within the normal range of the distribution",
+   "D": "A data point that is the most frequent in the dataset"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M40",
+  "q": "When using the k-nearest neighbors (k-NN) algorithm for outlier detection, how are outliers determined?",
+  "options": {
+   "A": "Outliers are the points with the highest density of neighbors",
+   "B": "Outliers are the points with the lowest density of neighbors",
+   "C": "Outliers are the points that are closest to the center of the dataset",
+   "D": "Outliers are the points that are most similar to the k-nearest neighbors"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M41",
+  "q": "Consider a binary classification problem (2 possible classes) on a 2D plane (2 inputs) with a circular decision boundary ((𝑥1 − 𝑎)2 + (𝑥2 − 𝑏)2 < 𝑟 2 → 𝑦 = 0; otherwise, 𝑦 = 1; 𝑎, 𝑏, 𝑟 are learnable parameters). What is the minimum number of distinct points required to make perfect prediction impossible for this classifier?",
+  "options": {
+   "A": "2",
+   "B": "3",
+   "C": "4",
+   "D": "8"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M42",
+  "q": "Consider a supervised learning problem with MSE loss. If the training error is 0, which of the following is true?",
+  "options": {
+   "A": "Test error will always be 0",
+   "B": "True error on any given data will always be 0",
+   "C": "Both (A) and (B)",
+   "D": "Neither (A) nor (B)"
+  },
+  "answer": "D",
+  "type": "mc"
+ },
+ {
+  "id": "M43",
+  "q": "Consider an MLP with one hidden layer of size 8, 4 inputs, and 2 outputs. How many learnable parameters does this network have? (ignore the bias term; assume activation functions don’t have parameters)?",
+  "options": {
+   "A": "48",
+   "B": "40",
+   "C": "24",
+   "D": "8"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M44",
+  "q": "Consider an MLP with one hidden layer, 2 inputs, and 1 output, but no activation after the hidden or the output layer. Which of the following functions can it predict accurately (assuming there is enough data and hidden neurons available for convergence)?",
+  "options": {
+   "A": "𝑦 = 𝑥",
+   "B": "𝑦 = |𝑥|",
+   "C": "𝑦 = 𝑥 2",
+   "D": "Both (A) and (B)"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M45",
+  "q": "Consider a binary classification problem (2 possible classes) with 0/1 loss (loss = 0 if the prediction is correct, loss = 1 otherwise). Can backpropagation + SGD (let us assume magically it is differentiable) be used to train a neural network for this problem?",
+  "options": {
+   "A": "Yes, regardless of the output activations or the NN architecture",
+   "B": "No, regardless of the output activations or the NN architecture",
+   "C": "Yes, but only for some output activations (regardless of the NN architecture)",
+   "D": "Yes, but only for certain NN architectures and output activation functions"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M46",
+  "q": "Consider an 8 × 8 input image passed through a CNN with a 1 × 1 filter and stride of 1. Assume that the convolution operation is followed by an 8 ×8 max pool operation. Will output change if pixels in the input image are shuffled without changing the CNN weights?",
+  "options": {
+   "A": "Yes",
+   "B": "No",
+   "C": "Depends on the shuffling",
+   "D": "Depends on the weights"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M47",
+  "q": "Which of the following functions are permutation invariant (x1, x2, x3 are inputs)?",
+  "options": {
+   "A": "𝑓(𝑥) = 𝑥1 + 2𝑥2 + 𝑥3",
+   "B": "𝑓(𝑥) = average(𝑥1 , 2𝑥2 , 𝑥3 )",
+   "C": "𝑓(𝑥) = max (relu(𝑥1 ), relu(𝑥2 ), relu(𝑥3 ))",
+   "D": "None of above"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M48",
+  "q": "Consider a GNN with the following functions for calculating node embeddings 𝑧𝑣 of node 𝑣: Assume you are solving a problem for which the neighborhood aggregation (AGGREGATE (𝑘) function above) should weigh the neighbors’ embeddings (ℎ𝑢𝑖 ) based on their distance to the (𝑘) embedding of the current node (ℎ𝑣 ). Is it possible to implement such a function while preserving permutation invariance? Answer A or C?",
+  "options": {
+   "A": "Yes",
+   "B": "No",
+   "C": "Yes, but only for some distance functions",
+   "D": "Yes, but only for some graphs"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M49",
+  "q": "In the context of clustering, what does the term \"centroid\" refer to?",
+  "options": {
+   "A": "The center point of a cluster in k-Means clustering.",
+   "B": "The largest point in a dataset.",
+   "C": "The average distance between clusters.",
+   "D": "The initial point selected at random in hierarchical clustering."
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M50",
+  "q": "When using the k-means algorithm, if the initial centroids are chosen poorly, which of the following may occur?",
+  "options": {
+   "A": "The algorithm will not run",
+   "B": "The algorithm may converge to a local minimum",
+   "C": "The number of clusters will automatically increase",
+   "D": "The algorithm will switch to a hierarchical approach"
+  },
+  "answer": "B",
+  "type": "mc"
+ },
+ {
+  "id": "M51",
+  "q": "How does the K-nearest neighbors (KNN) algorithm typically handle regression problems?",
+  "options": {
+   "A": "By calculating the mean value of the nearest neighbors' labels/values",
+   "B": "By taking a majority vote among the labels/values of the nearest neighbors",
+   "C": "By treating it as a classification problem and use the value from the most similar neighbor",
+   "D": "By using gradient descent to minimize the distance between neighbors"
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M52",
+  "q": "The introduction of residual connections in neural networks, as seen in ResNet architectures, helps mitigate the vanishing gradient problem. How do these connections work?",
+  "options": {
+   "A": "By allowing gradients to flow through additional paths, bypassing non-linear transformations.",
+   "B": "By reducing the depth of the network, thereby shortening the gradient propagation path.",
+   "C": "By adding a constant to the gradients at each layer.",
+   "D": "By forcing all layers to learn an identity function, making the network effectively shallower."
+  },
+  "answer": "A",
+  "type": "mc"
+ },
+ {
+  "id": "M53",
+  "q": "How can gradient clipping help in addressing the vanishing gradient problem?",
+  "options": {
+   "A": "It makes the gradients larger when they are too small.",
+   "B": "It prevents gradients from becoming too large, which may be used for vanishing gradients with caution.",
+   "C": "It helps by normalizing the gradients to a specific range to ensure they neither vanish nor explode.",
+   "D": "Gradient clipping is not a method used for addressing vanishing gradients."
+  },
+  "answer": "D",
+  "type": "mc"
+ },
+ {
+  "id": "M54",
+  "q": "Why does the vanishing gradient problem primarily affect deep networks?",
+  "options": {
+   "A": "Because shallow networks do not use gradient-based learning algorithms",
+   "B": "Because deep networks have more parameters and thus higher computational complexity",
+   "C": "Because in deep networks, the multiple layers can cause the gradients to become very small, exponentially fast as they are propagated backward through each layer",
+   "D": "Because deep networks are more prone to overfitting which inherently causes vanishing gradients"
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M55",
+  "q": "When a CNN is described as being \"deep,\" this refers to which of the following?",
+  "options": {
+   "A": "The number of filters in the convolutional layers.",
+   "B": "The size of the filters in the convolutional layers.",
+   "C": "The number of convolutional layers in the network.",
+   "D": "The amount of pooling layers in the network."
+  },
+  "answer": "C",
+  "type": "mc"
+ },
+ {
+  "id": "M56",
+  "q": "Did the instructor mentioned there could be curve for the grade?",
+  "options": {
+   "A": "No. It is clearly stated that there is no curve",
+   "B": "No. But there might be random grade bump",
+   "C": "Yes. It depends on the final score distribution",
+   "D": "Yes. There will be a curve no matter of the score distribution"
+  },
+  "answer": "C",
+  "type": "mc"
+ }
+]

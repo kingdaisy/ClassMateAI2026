@@ -1,0 +1,383 @@
+{
+  "course_openended_v2": {
+    "annotated_evidence_n": 17,
+    "normalized_snippet_match_n": 1,
+    "items": [
+      {
+        "id": "coe001",
+        "file": "F26-block3-neural-nets-278p.pdf",
+        "page": 241,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe001",
+        "file": "F26-block3-neural-nets-278p.pdf",
+        "page": 243,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe002",
+        "file": "F26-block3-neural-nets-278p.pdf",
+        "page": 223,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe003",
+        "file": "F26-midterm-review-250p (1).pdf",
+        "page": 109,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe004",
+        "file": "F26-block4-CNN-317p.pdf",
+        "page": 241,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe004",
+        "file": "F26-block4-CNN-317p.pdf",
+        "page": 243,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe005",
+        "file": "F26-block2-classical-ML-213p (1).pdf",
+        "page": 110,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe006",
+        "file": "F26-block2-classical-ML-213p (1).pdf",
+        "page": 111,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe007",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 31,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe007",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 32,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe008",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 67,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe008",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 70,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe009",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 140,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe009",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 141,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe010",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 117,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "coe011",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 170,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      },
+      {
+        "id": "coe012",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 65,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": false
+      }
+    ]
+  },
+  "benchmark": {
+    "annotated_evidence_n": 35,
+    "normalized_snippet_match_n": 35,
+    "items": [
+      {
+        "id": "a001",
+        "file": "F26-midterm-review-250p (1).pdf",
+        "page": 20,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "a002",
+        "file": "F26-midterm-review-250p (1).pdf",
+        "page": 114,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "a003",
+        "file": "F26-block1-week1-352p (1).pdf",
+        "page": 7,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "a004",
+        "file": "F26-block4-CNN-317p.pdf",
+        "page": 189,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "a005",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 106,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "a006",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 201,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c001",
+        "file": "F26-block2-classical-ML-213p (1).pdf",
+        "page": 37,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c002",
+        "file": "F26-block3-neural-nets-278p.pdf",
+        "page": 68,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c003",
+        "file": "F26-block3-neural-nets-278p.pdf",
+        "page": 74,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c004",
+        "file": "F26-block4-CNN-317p.pdf",
+        "page": 136,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c005",
+        "file": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+        "page": 106,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c006",
+        "file": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+        "page": 128,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c007",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 28,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c008",
+        "file": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+        "page": 23,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c009",
+        "file": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+        "page": 114,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "c010",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 106,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "f001",
+        "file": "F26-block1-week1-352p (1).pdf",
+        "page": 7,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "f002",
+        "file": "F26-block1-week1-352p (1).pdf",
+        "page": 23,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "f003",
+        "file": "F26-block2-classical-ML-213p (1).pdf",
+        "page": 64,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "f004",
+        "file": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+        "page": 146,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "f005",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 201,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "f006",
+        "file": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+        "page": 2,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "f007",
+        "file": "F26-midterm-review-250p (1).pdf",
+        "page": 2,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "m001",
+        "file": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+        "page": 23,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "m002",
+        "file": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+        "page": 110,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "m003",
+        "file": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+        "page": 129,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "m004",
+        "file": "F26-midterm-review-250p (1).pdf",
+        "page": 168,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r001",
+        "file": "F26-block2-classical-ML-213p (1).pdf",
+        "page": 84,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r002",
+        "file": "F26-block4-CNN-317p.pdf",
+        "page": 189,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r003",
+        "file": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+        "page": 143,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r004",
+        "file": "F26-block6-GNN-225p.pdf",
+        "page": 96,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r005",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 210,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r006",
+        "file": "F26-block7-training-transfer-352p.pdf",
+        "page": 229,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r007",
+        "file": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+        "page": 118,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      },
+      {
+        "id": "r008",
+        "file": "F26-midterm-review-250p (1).pdf",
+        "page": 6,
+        "page_indexed": true,
+        "annotated_text_normalized_substring": true
+      }
+    ]
+  },
+  "web_search_openended_v1": {
+    "annotated_evidence_n": 0,
+    "normalized_snippet_match_n": 0,
+    "items": []
+  }
+}

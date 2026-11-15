@@ -1,0 +1,101 @@
+{
+  "live_intended_smoke_invocations": 8,
+  "configuration_errors": 8,
+  "actual_model_service_calls": 0,
+  "frozen_comparison_attempted_per_system": {
+    "benchmark40": 0,
+    "course12": 0,
+    "web8": 0
+  },
+  "frozen_comparison_designated_per_system": {
+    "benchmark40": 40,
+    "course12": 12,
+    "web8": 8
+  },
+  "attempts": [
+    {
+      "file": "development_smoke.jsonl",
+      "id": "dev-smoke-clipping",
+      "condition": "baseline",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "phase": "preflight, not frozen comparison"
+    },
+    {
+      "file": "development_smoke.jsonl",
+      "id": "dev-smoke-clipping",
+      "condition": "agent",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "phase": "preflight, not frozen comparison"
+    },
+    {
+      "file": "runner-baseline-smoke.jsonl",
+      "id": "a001",
+      "condition": "baseline",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "phase": "preflight, not frozen comparison"
+    },
+    {
+      "file": "runner-agent-smoke.jsonl",
+      "id": "a001",
+      "condition": "agent",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "phase": "preflight, not frozen comparison"
+    },
+    {
+      "file": "history/20261115T044159033032Z/development_smoke.jsonl",
+      "id": "dev-smoke-clipping",
+      "condition": "baseline",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "phase": "preflight, not frozen comparison"
+    },
+    {
+      "file": "history/20261115T044159033032Z/development_smoke.jsonl",
+      "id": "dev-smoke-clipping",
+      "condition": "agent",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "phase": "preflight, not frozen comparison"
+    },
+    {
+      "file": null,
+      "id": "dev-smoke-clipping",
+      "condition": "baseline",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "timings_ms_total": 5.906,
+      "phase": "earlier preflight",
+      "provenance": "Outcome and timing preserved from task tool output; raw earlier trace was overwritten before history retention; exact earlier source hash unavailable."
+    },
+    {
+      "file": null,
+      "id": "dev-smoke-clipping",
+      "condition": "agent",
+      "status": "error",
+      "error_category": "configuration_error",
+      "logical_model_call_attempts": 1,
+      "actual_model_service_calls": 0,
+      "timings_ms_total": 0.374,
+      "phase": "earlier preflight",
+      "provenance": "Outcome and timing preserved from task tool output; raw earlier trace was overwritten before history retention; exact earlier source hash unavailable."
+    }
+  ]
+}

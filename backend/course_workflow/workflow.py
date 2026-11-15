@@ -214,6 +214,10 @@ def build_course_graph(
                     corpus_id=state["request"].corpus_id,
                     status="answered",
                     answer_text=answer.answer_text,
+                    choice=(m.group(1).upper() if (m := re.search(
+                        r"^Answer:\s*([A-D])\b", answer.answer_text, re.I
+                    )) else None),
+                    path="slide",
                     citations=citations,
                 )
             }

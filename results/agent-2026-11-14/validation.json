@@ -1,0 +1,13 @@
+{
+  "source_sha256": true,
+  "tests_sha256": true,
+  "dependency_sha256": true,
+  "materials_sha256": true,
+  "corpus_db_sha256": true,
+  "corpus_export_sha256": true,
+  "corpus_export_rows": 3179,
+  "test_result": "118 passed in 3.66s",
+  "lint_result": "All checks passed!",
+  "accounted_smoke_attempts": 8,
+  "full_comparison_quality_metrics": "unavailable; no credentials"
+}

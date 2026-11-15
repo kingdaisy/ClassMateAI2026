@@ -64,6 +64,8 @@ class Citation(StrictModel):
 
 
 class CourseResult(StrictModel):
+    choice: Literal["A", "B", "C", "D"] | None = None
+    path: str | None = None
     run_id: str
     question: str
     corpus_id: str

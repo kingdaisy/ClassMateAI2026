@@ -97,6 +97,9 @@ class GeminiModel:
                         if isinstance(getattr(response.usage_metadata, f, None), int)
                     } or None
                 text = response.text or ""
+            except TimeoutError:
+                # Preserve caller-enforced hard deadlines instead of retrying/wrapping them.
+                raise
             except Exception as exc:
                 # SDK errors can include URLs/headers: retain only safe numeric status/timing.
                 code = getattr(exc, "code", None)

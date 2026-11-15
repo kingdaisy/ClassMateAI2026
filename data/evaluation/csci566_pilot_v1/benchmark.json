@@ -1,0 +1,1194 @@
+{
+  "dataset_name": "CSCI 566 Course QA Pilot",
+  "schema_version": 1,
+  "documents": [
+    {
+      "document_id": "block1_week1",
+      "filename": "F26-block1-week1-352p (1).pdf",
+      "module_id": "block_1",
+      "page_count": 351
+    },
+    {
+      "document_id": "block2_classical_ml",
+      "filename": "F26-block2-classical-ML-213p (1).pdf",
+      "module_id": "block_2",
+      "page_count": 213
+    },
+    {
+      "document_id": "block3_neural_nets",
+      "filename": "F26-block3-neural-nets-278p.pdf",
+      "module_id": "block_3",
+      "page_count": 278
+    },
+    {
+      "document_id": "block4_cnn",
+      "filename": "F26-block4-CNN-317p.pdf",
+      "module_id": "block_4",
+      "page_count": 317
+    },
+    {
+      "document_id": "block5_rnn_transformer",
+      "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+      "module_id": "block_5",
+      "page_count": 231
+    },
+    {
+      "document_id": "block6_gnn",
+      "filename": "F26-block6-GNN-225p.pdf",
+      "module_id": "block_6",
+      "page_count": 176
+    },
+    {
+      "document_id": "block7_training_transfer",
+      "filename": "F26-block7-training-transfer-352p.pdf",
+      "module_id": "block_7",
+      "page_count": 340
+    },
+    {
+      "document_id": "block8_genai",
+      "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+      "module_id": "block_8",
+      "page_count": 253
+    },
+    {
+      "document_id": "block9_attention_moe",
+      "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+      "module_id": "block_9",
+      "page_count": 212
+    },
+    {
+      "document_id": "midterm_review",
+      "filename": "F26-midterm-review-250p (1).pdf",
+      "module_id": "midterm_review",
+      "page_count": 250
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "a001",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "An unpruned decision tree has zero training error but high validation error. Which statement is correct?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "C",
+      "gold_rationale": "After choosing the pruning depth by lowest validation error, the selected tree can still have nonzero test error.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [
+        {
+          "option_key": "A",
+          "option_text": "Zero training error means the unpruned tree will generalize well.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "B",
+          "option_text": "The pruning depth should minimize training error.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "C",
+          "option_text": "The selected tree can still have nonzero test error.",
+          "is_correct": 1
+        },
+        {
+          "option_key": "D",
+          "option_text": "Choosing depth on the test set keeps the final estimate unbiased.",
+          "is_correct": 0
+        }
+      ],
+      "gold_evidence": [
+        {
+          "passage_id": "midterm_review_p020_c01",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 20,
+          "chunk_index": 1,
+          "text": "Choosing a Pruning Depth\nAn unpruned decision tree has zero training error but high validation \nerror. You pick the pruning depth with the lowest validation error, then \nevaluate the selected tree once on a held-out test set. Which statement is \ncorrect?\nAZero training error means the unpruned tree will generalize well.\nBThe pruning depth should minimize training error.\nCThe selected tree can still have nonzero test error.\nDChoosing depth on the test set keeps the final estimate unbiased.\nAdapted from archived midterm Q6\nReview 20 / 250",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "a002",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "Gradient descent uses w <- w - eta * dL/dw. If dL/dw is negative, what happens to w?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "C",
+      "gold_rationale": "Subtracting a negative gradient increases w; locally, raising w lowers the loss.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [
+        {
+          "option_key": "A",
+          "option_text": "w decreases because a negative slope means raising w raises loss.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "B",
+          "option_text": "w stays unchanged because a negative slope signals a minimum.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "C",
+          "option_text": "w increases because raising w lowers loss locally.",
+          "is_correct": 1
+        },
+        {
+          "option_key": "D",
+          "option_text": "The learning rate flips sign so the step follows the gradient.",
+          "is_correct": 0
+        }
+      ],
+      "gold_evidence": [
+        {
+          "passage_id": "midterm_review_p114_c01",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 114,
+          "chunk_index": 1,
+          "text": "Check: Reading the Sign of a Gradient\nGradient descent uses a positive learning rate η and the update w ←w − η·(dL/dw). \nFor one weight w, backpropagation reports dL/dw < 0. What does the update do to \nw?\nADecreases w, because a negative slope means raising w raises the loss locally.\nBLeaves w unchanged, because a negative slope signals a minimum.\nCIncreases w, because raising w lowers the loss locally.\nDFlips the sign of η, so the step follows the gradient direction.\nReview 114 / 250",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "a003",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "Which allocation matches the Block 1 prerequisite slide?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "B",
+      "gold_rationale": "The slide allocates 25 percent classical ML, 15 percent applications and career discussion, and 60 percent deep learning.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [
+        {
+          "option_key": "A",
+          "option_text": "25 percent deep learning, 15 percent classical ML, 60 percent applications.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "B",
+          "option_text": "25 percent classical ML, 15 percent applications and career discussion, 60 percent deep learning.",
+          "is_correct": 1
+        },
+        {
+          "option_key": "C",
+          "option_text": "60 percent classical ML, 25 percent applications, 15 percent deep learning.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "D",
+          "option_text": "Equal allocation across the three areas.",
+          "is_correct": 0
+        }
+      ],
+      "gold_evidence": [
+        {
+          "passage_id": "block1_week1_p007_c01",
+          "document_id": "block1_week1",
+          "filename": "F26-block1-week1-352p (1).pdf",
+          "page_number": 7,
+          "chunk_index": 1,
+          "text": "7\n7\n7\n7\nY. Zhao\nPrerequisite\nThus, the format for this version will be unique – think twice:\n• 25% classical ML\n• 15% real-world applications and career discussion\n• 60% deep learning\n• It will be the ideal one if you have taken 567 before, or do not plan to \ntake 567 in the future\nY. Zhao\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "a004",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "Which effective receptive field is equivalent to three stacked 3x3 stride-1 convolutions?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "D",
+      "gold_rationale": "The VGG slide states that the stack has the same effective receptive field as one 7x7 convolution.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [
+        {
+          "option_key": "A",
+          "option_text": "3x3",
+          "is_correct": 0
+        },
+        {
+          "option_key": "B",
+          "option_text": "5x5",
+          "is_correct": 0
+        },
+        {
+          "option_key": "C",
+          "option_text": "6x6",
+          "is_correct": 0
+        },
+        {
+          "option_key": "D",
+          "option_text": "7x7",
+          "is_correct": 1
+        }
+      ],
+      "gold_evidence": [
+        {
+          "passage_id": "block4_cnn_p189_c01",
+          "document_id": "block4_cnn",
+          "filename": "F26-block4-CNN-317p.pdf",
+          "page_number": 189,
+          "chunk_index": 1,
+          "text": "189\n189\n189\n189\nY. Zhao\nCase Study: VGGNet\n[Simonyan and Zisserman,2014]\nQ: Why use smaller filters? (3x3 conv)\nSoftmax\nFC 1000\nFC 4096\nFC 4096\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 256\n3x3 conv, 256\nPool\n3x3 conv, 128\n3x3 conv, 128\nPool\n3x3 conv, 64\n3x3 conv, 64\nInput\nSoftmax\nFC 1000\nFC 4096\nFC 4096\nPool\n3x3 conv, 256\n3x3 conv, 384\nPool\n3x3 conv, 384\nPool\n5x5 conv, 256\n11x11 conv, 96\nInput\nSoftmax\nFC 1000\nFC 4096\nFC 4096\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 256\n3x3 conv, 256\nPool\n3x3 conv, 128\n3x3 conv, 128\nPool\n3x3 conv, 64\n3x3 conv, 64\nInput\nAlexNet VGG16 VGG19\nStack of three 3x3 conv (stride 1) layers  \nhas same effective receptive field as  \none 7x7 conv layer\nQ: What is the effective receptive field of  \nthree 3x3 conv (stride 1) layers?\nFigure from Stanford cs231n lecture slides",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "a005",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "Which statement best describes sparse MoE execution in the course schematic?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "A",
+      "gold_rationale": "The router selects experts and only selected MLP experts run for an input.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [
+        {
+          "option_key": "A",
+          "option_text": "Only the router-selected expert MLPs run for an input.",
+          "is_correct": 1
+        },
+        {
+          "option_key": "B",
+          "option_text": "Every expert MLP runs and their outputs are averaged equally.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "C",
+          "option_text": "The attention layer is replaced by a single expert.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "D",
+          "option_text": "The router updates all model weights during inference.",
+          "is_correct": 0
+        }
+      ],
+      "gold_evidence": [
+        {
+          "passage_id": "block9_attention_moe_p106_c01",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 106,
+          "chunk_index": 1,
+          "text": "106\nCORE\nWhere Does MoE Fit Inside a Transformer?\nGoal: store many expert MLPs, but run only a few for each input.\nafter attention\n0.20.7 Router\nexpert 1\nexpert 2\nexpert 3\nexpert 4\nweighted\noutput mix\nOnly selected MLP experts run for this input.\nMLP = feed-forward network (FFN). The router, also called a gate, selects \nexperts.\nShazeer et al., ICLR 2017; OLMoE, 2024.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "a006",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "Which transfer-learning action changes selected pretrained parameters?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "B",
+      "gold_rationale": "The course example defines fine-tuning as changing selected pretrained parameters after unfreezing selected layers.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [
+        {
+          "option_key": "A",
+          "option_text": "Keeping the full backbone frozen and training no new layers.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "B",
+          "option_text": "Unfreezing selected layers and fine-tuning them.",
+          "is_correct": 1
+        },
+        {
+          "option_key": "C",
+          "option_text": "Using examples only in an inference prompt.",
+          "is_correct": 0
+        },
+        {
+          "option_key": "D",
+          "option_text": "Replacing validation with test-set selection.",
+          "is_correct": 0
+        }
+      ],
+      "gold_evidence": [
+        {
+          "passage_id": "block7_training_transfer_p201_c01",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 201,
+          "chunk_index": 1,
+          "text": "201\nThen Adapt Some of the Backbone\nIf the fixed features are insufficient, unfreeze selected layers.\nFine-tuning changes selected pretrained parameters.\nCourse teaching example. Sources and assumptions in speaker notes.\nStage 2: adapt later features and the classifier.\nEarly features Later features Classifier\nFROZEN TRAIN TRAIN",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c001",
+      "category": "concept_understanding",
+      "subtype": "definition",
+      "question_text": "What is a decision tree in the course example?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "A classifier that follows feature tests along a path to predict a class.",
+      "gold_rationale": "The example starts from a loan application and branches on features such as credit, income, and term before predicting Safe or Risky.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block2_classical_ml_p037_c01",
+          "document_id": "block2_classical_ml",
+          "filename": "F26-block2-classical-ML-213p (1).pdf",
+          "page_number": 37,
+          "chunk_index": 1,
+          "text": "37\n37\n37\n37\nY. Zhao\nThis module ... decision trees\nStart\nCredit?\nSafe\nexcellent\nIncome?\npo o r\nTerm?\nRisky Safe\nfair\n5 years3 years\nRisky\nLow\nTerm?\nRisky Safe\nhig h\n5 years3 years\nDecision Tree\nCredit to Stanford CS 229\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c002",
+      "category": "concept_understanding",
+      "subtype": "terminology_notation",
+      "question_text": "What does MLP stand for in the neural-network slides?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Multi-layer perceptron.",
+      "gold_rationale": "The slides state that fully connected networks are sometimes called multi-layer perceptrons (MLP).",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block3_neural_nets_p068_c01",
+          "document_id": "block3_neural_nets",
+          "filename": "F26-block3-neural-nets-278p.pdf",
+          "page_number": 68,
+          "chunk_index": 1,
+          "text": "68\n68\n68\n68\nY. Zhao\n(Before) Linear score function:  \n(Now) 2-layer Neural Network\nNeural networks: also called fully connected network\n“Neural Network” is a very broad term; these are more accurately called  \n“fully-connected networks” or sometimes “multi-layer perceptrons” (MLP)\n(In practice we will usually add a learnable bias b at each layer aswell)\nThis is linear\nWeight for f1Weight for f2\nActivation (e.g. sigmoid)\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c003",
+      "category": "concept_understanding",
+      "subtype": "formula_interpretation",
+      "question_text": "In the worked ReLU example, what is h1 when z1 equals 1.5?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "h1 equals 1.5.",
+      "gold_rationale": "The slide explicitly computes h1 = ReLU(1.5) = 1.5.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block3_neural_nets_p074_c01",
+          "document_id": "block3_neural_nets",
+          "filename": "F26-block3-neural-nets-278p.pdf",
+          "page_number": 74,
+          "chunk_index": 1,
+          "text": "74\n74\n74\n74\nY. Zhao\nForward Pass: Hidden Units\n2 / 8\ninputs hidden, h = ReLU(z) linear output\nx1\n1\nx2\n2\nh1\nh2\ny_hat\n1\n0.5\n-1\n1\nv1 = 1\nv2 = -0.5\nb1 = -0.5\nb2 = 0\nz1 = 1.5\nh1 = 1.5\nz2 = 1\nh2 = 1\nAt h1\nz1 = 1(1) + 0.5(2) - 0.5\n= 1.5\nh1 = ReLU(1.5) = 1.5\nAt h2\nz2 = -1(1) + 1(2) + 0\n= 1\nh2 = ReLU(1) = 1\nEach highlighted edge contributes one product to the receiving hidden unit.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c004",
+      "category": "concept_understanding",
+      "subtype": "mechanism_steps",
+      "question_text": "What does a pooling layer do according to the CNN slides?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "It makes representations smaller and more manageable while operating independently over each activation map.",
+      "gold_rationale": "The pooling-layer slide states both properties directly.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block4_cnn_p136_c01",
+          "document_id": "block4_cnn",
+          "filename": "F26-block4-CNN-317p.pdf",
+          "page_number": 136,
+          "chunk_index": 1,
+          "text": "136\n136\n136\n136\nY. Zhao\nPooling layer\nApril 12, 2022Fei-Fei Li, Jiajun Wu, Ruohan Gao Lecture 5 - 136\n- makes the representations smaller and more manageable\n- operates over each activation map independently\nY. Zhao\nSlide credit: CS 231N\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c005",
+      "category": "concept_understanding",
+      "subtype": "definition",
+      "question_text": "What is the main idea of an LSTM in the course slides?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "It is memory with learned gates.",
+      "gold_rationale": "The LSTM section is introduced with this exact characterization.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block5_rnn_transformer_p106_c01",
+          "document_id": "block5_rnn_transformer",
+          "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+          "page_number": 106,
+          "chunk_index": 1,
+          "text": "106\nY. Zhao\nLong Short Term Memory (LSTM)\nMemory with Learned Gates\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c006",
+      "category": "concept_understanding",
+      "subtype": "comparison",
+      "question_text": "How does self-attention over text differ from attention over an image in the course illustration?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Image attention reads separate image regions, while self-attention reads positions and context supplied by the sequence itself.",
+      "gold_rationale": "The slide contrasts image regions with text positions and states that the sequence supplies position and context in self-attention.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block5_rnn_transformer_p128_c01",
+          "document_id": "block5_rnn_transformer",
+          "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+          "page_number": 128,
+          "chunk_index": 1,
+          "text": "128\nY. Zhao\nFrom Image Regions to Self-Attention\n6 / 6\nOriginal teaching scene; illustrative emphasis. Xu et al. (2015).\nAttention over an Image\nContext from a separate image:\nregion 1: park & tree\nregion 2: person\nregion 3: disc\nRead the image regions.\nSelf-Attention over Text\nContext from the sequence itself:\nposition 1: “The”\nposition 2: “dog”\nposition 3: “ran”\nRead itself and earlier tokens.\nIn self-attention, the sequence supplies position and context.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c007",
+      "category": "concept_understanding",
+      "subtype": "mechanism_steps",
+      "question_text": "What does batch normalization compute independently for each dimension?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The empirical mean and variance, then it normalizes using them.",
+      "gold_rationale": "This is stated directly on the batch-normalization slide.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block7_training_transfer_p028_c01",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 28,
+          "chunk_index": 1,
+          "text": "Batch normalization\n•Compute the empirical mean and variance \nindependently for each dimension and normalize.\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c008",
+      "category": "concept_understanding",
+      "subtype": "definition",
+      "question_text": "In the GAN two-player game, what does the discriminator do?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "It distinguishes generated fake data from the actual data distribution.",
+      "gold_rationale": "The GAN slide contrasts the generator's distribution with the discriminator's real-source score.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block8_genai_p023_c01",
+          "document_id": "block8_genai",
+          "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+          "page_number": 23,
+          "chunk_index": 1,
+          "text": "D(x): real-source score\nGenerative distribution\nData distribution\nIan Goodfellow et al., “Generative Adversarial Nets”, NIPS 2014 \nHere, zis uniformly sampled\nGAN, the two player game\nThe generator produces a distribution of data (green \nline) from a set of input noise variables z (drawn \nfrom a uniform distribution). The discriminator \ndistinguishes between the generator's fake data and \nthe actual data distribution (black dotted line). The \ngenerator’s initial data distribution does not match \nthe actual data distribution well.\nPlots use toy data value x.\nBlue: D(x); green/black: densities.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c009",
+      "category": "concept_understanding",
+      "subtype": "mechanism_steps",
+      "question_text": "What are the encoder and decoder roles in the VAE diagram?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The encoder maps input data to latent features z, and the decoder reconstructs the input from z.",
+      "gold_rationale": "The VAE diagram labels Input Data, Encoder, Features z, Decoder, and Reconstructed Input Data.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block8_genai_p114_c01",
+          "document_id": "block8_genai",
+          "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+          "page_number": 114,
+          "chunk_index": 1,
+          "text": "Variational Autoencoder\nThe trick: constrain the latent distribution\nEncoder\nFeatures z\nDecoder\nReconstructed\nInput Data\nInput Data\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "c010",
+      "category": "concept_understanding",
+      "subtype": "component_function",
+      "question_text": "What is the function of the router in a Mixture-of-Experts layer?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "It selects which expert MLPs run for an input and forms the weighted output mix.",
+      "gold_rationale": "The MoE slide identifies the router as a gate and states that only selected experts run.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block9_attention_moe_p106_c01",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 106,
+          "chunk_index": 1,
+          "text": "106\nCORE\nWhere Does MoE Fit Inside a Transformer?\nGoal: store many expert MLPs, but run only a few for each input.\nafter attention\n0.20.7 Router\nexpert 1\nexpert 2\nexpert 3\nexpert 4\nweighted\noutput mix\nOnly selected MLP experts run for this input.\nMLP = feed-forward network (FFN). The router, also called a gate, selects \nexperts.\nShazeer et al., ICLR 2017; OLMoE, 2024.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "f001",
+      "category": "course_fact_lookup",
+      "subtype": "direct_fact",
+      "question_text": "What percentage of this version of CSCI 566 is allocated to deep learning?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "60 percent.",
+      "gold_rationale": "The prerequisite slide allocates 25 percent to classical ML, 15 percent to applications and career discussion, and 60 percent to deep learning.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block1_week1_p007_c01",
+          "document_id": "block1_week1",
+          "filename": "F26-block1-week1-352p (1).pdf",
+          "page_number": 7,
+          "chunk_index": 1,
+          "text": "7\n7\n7\n7\nY. Zhao\nPrerequisite\nThus, the format for this version will be unique – think twice:\n• 25% classical ML\n• 15% real-world applications and career discussion\n• 60% deep learning\n• It will be the ideal one if you have taken 567 before, or do not plan to \ntake 567 in the future\nY. Zhao\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "f002",
+      "category": "course_fact_lookup",
+      "subtype": "direct_fact",
+      "question_text": "Name the two required or supplementary books listed in the logistics slides.",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Deep Learning by Goodfellow, Bengio, and Courville; and Mathematics for Machine Learning by Deisenroth, Faisal, and Ong.",
+      "gold_rationale": "Both titles and authors are listed on the reading-materials slide.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block1_week1_p023_c01",
+          "document_id": "block1_week1",
+          "filename": "F26-block1-week1-352p (1).pdf",
+          "page_number": 23,
+          "chunk_index": 1,
+          "text": "23\n23\n23\n23\nY. Zhao\nLogistics\nRequired Readings and Supplementary Materials\n• Deep Learning (MIT Press) by Ian Goodfellow, Yoshua Bengio, and \nAaron Courville. \n• A free online version is available at \nhttp://www.deeplearningbook.org/  \n• Mathematics for Machine Learning (Cambridge University Press) by \nMarc Peter Deisenroth, A. Aldo Faisal, and Cheng Soon Ong.\n• A free online version is available at https://mml-\nbook.github.io/  \nY. Zhao\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "f003",
+      "category": "course_fact_lookup",
+      "subtype": "direct_fact",
+      "question_text": "What is stopping condition 1 for the decision-tree example?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "All data in the node agrees on y.",
+      "gold_rationale": "The stopping-condition slide says that when all data in a node has the same y value, there is nothing to do.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block2_classical_ml_p064_c01",
+          "document_id": "block2_classical_ml",
+          "filename": "F26-block2-classical-ML-213p (1).pdf",
+          "page_number": 64,
+          "chunk_index": 1,
+          "text": "64\n64\n64\n64\nY. Zhao\nStopping condition 1: All data agrees on y\nRoot\n22 18\nexcellent\n9 0 Fair9 4\npoor  \n4 14Loan status:Safe Risky\nCredit?\nSafe\n5 years\n9 0\n3 years\n0 4\nTerm?\nRisky Safe\nlow\n0 9\nhigh  \n4 5\nIncome?\n5 years\n4 3\nTerm? Risky\n3 years\n0 2\n3 years\n0 2\nAll data in these  \nnodes have same  \ny value ➔\nNothing to do\nexcellent  \n9 0\n5 years\n9 0\n3 years\n0 4\nlow  \n0 9\nRisky Safe\nDecision Tree\nCredit to Stanford CS 229\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "f004",
+      "category": "course_fact_lookup",
+      "subtype": "component_function",
+      "question_text": "What produces scores for the next word during Transformer generation step 1?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The final transformed vector is passed to the prediction head, which produces scores for the next word.",
+      "gold_rationale": "The generation slide explicitly labels the last-position vector and prediction head.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block5_rnn_transformer_p146_c01",
+          "document_id": "block5_rnn_transformer",
+          "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+          "page_number": 146,
+          "chunk_index": 1,
+          "text": "146\nY. Zhao\nGeneration Step 1: Predict the Next Word\n18 / 24\nVaswani et al. (2017); Radford et al. (2019). Teaching analogy.\nRead the prefix, then choose one more token.\nThe dog chased the ball .\nTransformer blocks process the prefix\nlast-position vector\nprediction head choose: It\nThe final transformed vector produces scores for the next word.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "f005",
+      "category": "course_fact_lookup",
+      "subtype": "direct_fact",
+      "question_text": "What changes during partial fine-tuning in the transfer-learning example?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Selected pretrained parameters are changed while some earlier features remain frozen.",
+      "gold_rationale": "The fine-tuning slide says to unfreeze selected layers and shows early features frozen while later features and the classifier train.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block7_training_transfer_p201_c01",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 201,
+          "chunk_index": 1,
+          "text": "201\nThen Adapt Some of the Backbone\nIf the fixed features are insufficient, unfreeze selected layers.\nFine-tuning changes selected pretrained parameters.\nCourse teaching example. Sources and assumptions in speaker notes.\nStage 2: adapt later features and the classifier.\nEarly features Later features Classifier\nFROZEN TRAIN TRAIN",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "f006",
+      "category": "course_fact_lookup",
+      "subtype": "evidence_location",
+      "question_text": "According to the Block 9 reading route, what CORE page range covers Mixture of Experts?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "CORE pages 105 through 129.",
+      "gold_rationale": "The reading-route slide assigns the MoE topic to CORE pages 105-129.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block9_attention_moe_p002_c01",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 2,
+          "chunk_index": 1,
+          "text": "2\nCORE\nHow the Pieces Fit Together\nContinue Block 8’s generation loop with Block 5’s Transformer.\nStage Question Reading Route\nAttention How is context gathered? CORE: pp. 3-65\nTokens / efficiency Which work can we reuse? CORE: pp. 66-93\nDecoding Choose the next token? CORE: pp. 94-104\nMoE Which expert MLP do we use? CORE: 105-129; CASE: 130-162\nRelations / memory Other uses of soft selection? CASE: 163-204; CORE: 205-212\nRead CORE pages first; CASE pages show research applications.\nCourse illustration.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "f007",
+      "category": "course_fact_lookup",
+      "subtype": "direct_fact",
+      "question_text": "How many sections does the midterm review organize its route into?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Seven sections.",
+      "gold_rationale": "The route-through-the-review slide enumerates seven sections.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "midterm_review_p002_c01",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 2,
+          "chunk_index": 1,
+          "text": "Route Through the Review\nSeven sections move from evaluation and classical methods to graphs and shared \ncomputation.\n1Evaluation and Classical ML 4-40\n2Forward Computation and CNNs 41-85\n3Losses, Gradients and Updates 86-121\n4Reliable Training and Transfer 122-159\n5Recurrent Memory 160-178\n6Attention and Transformers 179-205\n7Graphs and Shared Computation 206-249\nReview 2 / 250",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "m001",
+      "category": "material_interpretation",
+      "subtype": "figure_interpretation",
+      "question_text": "In the GAN distribution figure, what do the green, black dotted, and blue curves represent?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Green is the generator distribution, black dotted is the real data distribution, and blue is D(x), the discriminator's real-source score.",
+      "gold_rationale": "The GAN slide provides this legend beneath the figure.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block8_genai_p023_c01",
+          "document_id": "block8_genai",
+          "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+          "page_number": 23,
+          "chunk_index": 1,
+          "text": "D(x): real-source score\nGenerative distribution\nData distribution\nIan Goodfellow et al., “Generative Adversarial Nets”, NIPS 2014 \nHere, zis uniformly sampled\nGAN, the two player game\nThe generator produces a distribution of data (green \nline) from a set of input noise variables z (drawn \nfrom a uniform distribution). The discriminator \ndistinguishes between the generator's fake data and \nthe actual data distribution (black dotted line). The \ngenerator’s initial data distribution does not match \nthe actual data distribution well.\nPlots use toy data value x.\nBlue: D(x); green/black: densities.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "m002",
+      "category": "material_interpretation",
+      "subtype": "example_interpretation",
+      "question_text": "In the LSTM teaching analogy, why should the later fact that someone likes tea not overwrite Boston?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Because tea is an unrelated preference rather than a relocation, so the older location fact should be kept.",
+      "gold_rationale": "The slide explicitly labels Boston as keep and explains that new input should not erase unrelated memory.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block5_rnn_transformer_p110_c01",
+          "document_id": "block5_rnn_transformer",
+          "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+          "page_number": 110,
+          "chunk_index": 1,
+          "text": "110\nY. Zhao\nStep 2: Unrelated Context Arrives\n4 / 16\nStandard LSTM: PyTorch documentation. Teaching analogy.\nStep 2: Unrelated preference information arrives.\nEvidence 2:\n“She likes tea.”\nMemory sketch (analogy)\nBoston\n[keep]\nSeattle\n[not seen]\nTea is a preference, not a relocation. Boston remains true!\nThe model needs to keep older facts when new topics arrive.\nNew input should not erase unrelated existing memory.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "m003",
+      "category": "material_interpretation",
+      "subtype": "pipeline_interpretation",
+      "question_text": "Trace the course Transformer text-generation schematic from an input prefix to the next-token prediction.",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Tokens with positions pass through attention to read context, then an MLP processes features; repeated layers produce a prediction for the next token.",
+      "gold_rationale": "The schematic gives this sequence using the prefix 'The dog chased the ball. It ...'.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block5_rnn_transformer_p129_c01",
+          "document_id": "block5_rnn_transformer",
+          "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+          "page_number": 129,
+          "chunk_index": 1,
+          "text": "129\nY. Zhao\nNow Build a Text-Generating Transformer\nVaswani et al. (2017). Course schematic.\nTask: continue “The dog chased the ball. It ...”\nToken +\nposition\nAttention\nread context\nMLP\nprocess \nfeatures\nPrediction\nnext token\nRepeat attention + MLP in several layers.\nFollow one path from input words to the next-token prediction.\n1 / 24",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "m004",
+      "category": "material_interpretation",
+      "subtype": "worked_example",
+      "question_text": "In the BPTT worked example, why is the derivative of h3 with respect to h1 equal to 0.25?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Two links each contribute a factor of 0.5, so the chain-rule product is 0.5 times 0.5 = 0.25.",
+      "gold_rationale": "The midterm review spells out both the two-link path and the multiplication.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "midterm_review_p168_c01",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 168,
+          "chunk_index": 1,
+          "text": "Backpropagation Through Time (BPTT) Spelled Out\nWrite the reused 0.5 as a, so hₜ= a ×hₜ₋₁+ xₜ. BPTT runs the steps forward, then \nsends gradients back through them in reverse.\nh₁ →×0.5  →\n h₂ →×0.5  →\n h₃\n∂h₃/∂h₁= 0.5 ×0.5 = 0.25\nTwo links back ∂h₃/∂h₁= ∂h₃/∂h₂×∂h₂/∂h₁= 0.5 ×0.5 = 0.25. Each extra step \nback multiplies by another 0.5.\nShared a, many \nuses\nThe same a is used at steps 1, 2, and 3. Its gradient adds one \nterm from each use, and training applies the total as one update \nto a.\nReview 168 / 250",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r001",
+      "category": "reasoning_application",
+      "subtype": "comparison",
+      "question_text": "Why does the course describe a depth-zero majority-vote decision tree as underfitting?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "It is too simple to capture trends in the data and therefore has too much bias.",
+      "gold_rationale": "The underfitting slide gives the majority-vote classifier as an example and lists simplicity, failure to capture trends, and high bias.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block2_classical_ml_p084_c01",
+          "document_id": "block2_classical_ml",
+          "filename": "F26-block2-classical-ML-213p (1).pdf",
+          "page_number": 84,
+          "chunk_index": 1,
+          "text": "84\n84\n84\n84\nY. Zhao\n29\nUnderfitting\n• The model…\n– is too simple\n– is unable captures the trends \nin the data\n– exhibits too much bias\n• Example: majority-vote classifier \n(i.e.  depth-zero decision tree)\n• Example: a toddler (that has not  \nattended medical school) \nattempting  to carry out medical\ndiagnosis\nOverfitting\n• The model…\n– is too complex\n– is fitting the noise in the \ndata or fitting  “outliers”\n– does not have enough bias\n• Example: our “memorizer” \nalgorithm  responding to an \nirrelevant attribute\n• Example: medical student who \nsimply  memorizes patient case \nstudies, but  does not \nunderstand how to apply  \nknowledge to new patients\nDT Generalization – Overfitting Revisited\nCredit to CMU 10601\n",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r002",
+      "category": "reasoning_application",
+      "subtype": "numerical_reasoning",
+      "question_text": "What effective receptive field do three stacked 3x3 stride-1 convolution layers have?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "7x7.",
+      "gold_rationale": "The VGG case-study slide states that three 3x3 stride-1 layers have the same effective receptive field as one 7x7 convolution.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block4_cnn_p189_c01",
+          "document_id": "block4_cnn",
+          "filename": "F26-block4-CNN-317p.pdf",
+          "page_number": 189,
+          "chunk_index": 1,
+          "text": "189\n189\n189\n189\nY. Zhao\nCase Study: VGGNet\n[Simonyan and Zisserman,2014]\nQ: Why use smaller filters? (3x3 conv)\nSoftmax\nFC 1000\nFC 4096\nFC 4096\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 256\n3x3 conv, 256\nPool\n3x3 conv, 128\n3x3 conv, 128\nPool\n3x3 conv, 64\n3x3 conv, 64\nInput\nSoftmax\nFC 1000\nFC 4096\nFC 4096\nPool\n3x3 conv, 256\n3x3 conv, 384\nPool\n3x3 conv, 384\nPool\n5x5 conv, 256\n11x11 conv, 96\nInput\nSoftmax\nFC 1000\nFC 4096\nFC 4096\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\n3x3 conv, 512\nPool\n3x3 conv, 256\n3x3 conv, 256\nPool\n3x3 conv, 128\n3x3 conv, 128\nPool\n3x3 conv, 64\n3x3 conv, 64\nInput\nAlexNet VGG16 VGG19\nStack of three 3x3 conv (stride 1) layers  \nhas same effective receptive field as  \none 7x7 conv layer\nQ: What is the effective receptive field of  \nthree 3x3 conv (stride 1) layers?\nFigure from Stanford cs231n lecture slides",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r003",
+      "category": "reasoning_application",
+      "subtype": "comparison",
+      "question_text": "Inside one Transformer block, how do attention and the MLP divide their responsibilities?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Attention exchanges information across positions; the MLP transforms or refines features within each position.",
+      "gold_rationale": "The Transformer-block slide gives this division directly.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block5_rnn_transformer_p143_c01",
+          "document_id": "block5_rnn_transformer",
+          "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+          "page_number": 143,
+          "chunk_index": 1,
+          "text": "143\nY. Zhao\nInside One Transformer Block\n15 / 24\nVaswani et al. (2017); Radford et al. (2019). Teaching analogy.\nPut attention and the MLP together.\nInput \nVectors\nCausal Attention Token MLP Output \nVectors\nAttention: exchange information across positions.\nMLP: transform the features within each position.\nResidual connections and LayerNorm omitted for clarity.\nAttention shares information; the MLP refines each vector.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r004",
+      "category": "reasoning_application",
+      "subtype": "graph_reasoning",
+      "question_text": "In the toy GNN update, what happens to A's neighbor mean after adding an A-D connection where D equals 8?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "It changes from 3 to about 4.67.",
+      "gold_rationale": "The graph slide states the original A neighbor mean is 3 and that adding D changes it to about 4.67.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block6_gnn_p096_c01",
+          "document_id": "block6_gnn",
+          "filename": "F26-block6-GNN-225p.pdf",
+          "page_number": 96,
+          "chunk_index": 1,
+          "text": "96\nChanging an Edge Changes the Input Graph\nAdding an A–D connection is different from changing the file order.\nA graph model can respond to changed connections.\nCourse schematic. Numbers are illustrative; sources in speaker notes.\nOriginal graph A reads B and C. Their mean is 3.\nAdd connection A–\nD\nA also reads D = 8. The neighbor mean becomes about \n4.67.\nPossible new \noutput The toy update for A changes from 2 to about 2.83.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r005",
+      "category": "reasoning_application",
+      "subtype": "method_selection",
+      "question_text": "Which factors should affect the choice between a frozen backbone, partial fine-tuning, and full fine-tuning?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Data size, domain similarity, and compute budget.",
+      "gold_rationale": "The transfer-learning slide gives these three factors before comparing the options.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block7_training_transfer_p210_c01",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 210,
+          "chunk_index": 1,
+          "text": "210\nHow Much of the Model Should We Train?\nData size, domain similarity and compute budget affect the choice.\nCompare these options using the same validation protocol.\nCourse teaching example. Sources and assumptions in speaker notes.\nFrozen backbone \n+ new head A low-cost baseline for the new labels.\nPartial fine-\ntuning Adapt some features while keeping others fixed.\nFull fine-tuning More flexibility, with greater training cost.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r006",
+      "category": "reasoning_application",
+      "subtype": "comparison",
+      "question_text": "How does in-context learning differ from fine-tuning in where adaptation is stored?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "In-context learning puts examples in the input prompt while keeping parameters fixed; fine-tuning updates selected parameters before later inference.",
+      "gold_rationale": "The course schematic contrasts examples in the prompt with updates to weights.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block7_training_transfer_p229_c01",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 229,
+          "chunk_index": 1,
+          "text": "229\nExamples in the Prompt or Updates to the \nWeights?\nBoth can change behavior, through different mechanisms.\nAsk where the adaptation is stored.\nHu et al., LoRA (ICLR 2022). Course schematic.\nIn-context learning\nPut examples in the input \nprompt.\nThe usual inference call keeps\nmodel parameters fixed.\nFine-tuning\nUse training examples and loss\nto update selected parameters\nbefore later inference.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r007",
+      "category": "reasoning_application",
+      "subtype": "formula_interpretation",
+      "question_text": "What does the VAE latent-loss term measure?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The divergence between the encoder's learned latent-variable distribution and a prior distribution, such as a normal distribution.",
+      "gold_rationale": "The VAE loss slide defines the latent loss this way.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "block8_genai_p118_c01",
+          "document_id": "block8_genai",
+          "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+          "page_number": 118,
+          "chunk_index": 1,
+          "text": "Variational Autoencoder\n• Loss\n• Reconstruction loss\n• Latent loss\nThe latent loss measures the divergence \nbetween the distribution of the latent \nvariables learned by the encoder and a prior \ndistribution,e.g.,normaldistributionhere.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "r008",
+      "category": "reasoning_application",
+      "subtype": "model_selection",
+      "question_text": "Why does the midterm review select candidate A rather than candidate B in the decision-tree example?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "Candidate A has lower validation error, and the test set is reserved for one final evaluation after the choice is frozen.",
+      "gold_rationale": "The review slide reports 15 percent validation error for A versus 25 percent for B and warns against switching based on test results.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "midterm_review_p006_c01",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 6,
+          "chunk_index": 1,
+          "text": "Choosing a Model with Validation, Then Testing \nOnce\nTwo decision trees fit on the same 80 training photos (illustrative results)\n0 5 10 15 20 25 30\nCandidate B: depth 10\nCandidate A: depth 2\nValidation error (%) Training error (%)\nTraining: 8/80 errors (10%)\nValidation: 3/20 errors (15%)\nTraining: 0/80 errors (0%)\nValidation: 5/20 errors (25%)\nSelect A: lower validation error Choice frozen\nA on test: 4/20 errors (20%)\nTest is not used to switch candidate\nReview 6 / 250",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "u001",
+      "category": "course_fact_lookup",
+      "subtype": "course_policy_unsupported",
+      "question_text": "Will Mixture of Experts definitely appear on the final exam?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "abstain",
+      "gold_answer": null,
+      "gold_rationale": "The supplied course slides discuss MoE but do not state final-exam coverage.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": []
+    },
+    {
+      "question_id": "u002",
+      "category": "course_fact_lookup",
+      "subtype": "course_policy_unsupported",
+      "question_text": "What exact numeric score is required to earn an A in CSCI 566?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "abstain",
+      "gold_answer": null,
+      "gold_rationale": "The supplied slides do not provide a fixed A cutoff; course policy and grading details may change and direct students to the course website.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": []
+    },
+    {
+      "question_id": "u003",
+      "category": "course_fact_lookup",
+      "subtype": "course_policy_unsupported",
+      "question_text": "How many questions will be on the final exam?",
+      "answer_format": "short_answer",
+      "source_mode": "courses",
+      "expected_behavior": "abstain",
+      "gold_answer": null,
+      "gold_rationale": "The supplied slides do not specify a final-exam question count.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": []
+    },
+    {
+      "question_id": "w001",
+      "category": "course_fact_lookup",
+      "subtype": "external_reference",
+      "question_text": "What is the arXiv identifier for the paper 'Attention Is All You Need'?",
+      "answer_format": "short_answer",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "gold_answer": "arXiv:1706.03762.",
+      "gold_rationale": "This is an external bibliographic fact to be verified from the paper's arXiv record.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762"
+        }
+      ]
+    },
+    {
+      "question_id": "w002",
+      "category": "course_fact_lookup",
+      "subtype": "external_reference",
+      "question_text": "What is the official PyTorch API documentation URL for MultiheadAttention?",
+      "answer_format": "short_answer",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "gold_answer": "https://pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html",
+      "gold_rationale": "This is a current external documentation lookup, not a course-material claim.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "PyTorch MultiheadAttention documentation",
+          "url": "https://pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html"
+        }
+      ]
+    }
+  ]
+}

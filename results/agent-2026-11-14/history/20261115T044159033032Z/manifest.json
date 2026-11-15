@@ -1,0 +1,258 @@
+{
+  "created_at": "2026-11-15T04:41:33.330192+00:00",
+  "source_head": "771a5992d09beb399e119b2f16cf1d93032dd9cb",
+  "remote_heads": [
+    "origin 83814cb18267f8ad45f2874a2632e176c07273c0",
+    "origin/eval 6aa72ed2ea00c63bc15159cac32249e608743ef6",
+    "origin/main 83814cb18267f8ad45f2874a2632e176c07273c0",
+    "origin/prototype/course-qa-v1 771a5992d09beb399e119b2f16cf1d93032dd9cb",
+    "origin/testing-data 6c3bdcb36d6bce00a9b3397ee6bc6c659f371db0"
+  ],
+  "source_sha256": {
+    "backend/course_workflow/__init__.py": "1d8e4ad6110d4a4240bcd8ac6234834ceaf676db24bf5d5e0ad56c40ee9f8463",
+    "backend/course_workflow/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "backend/course_workflow/agent.py": "a235d6ca9a97bb309cde662cac6f34853d4fce478f862e030f6eb02875b8eec0",
+    "backend/course_workflow/agent_cli.py": "7dd98dcf50dc72d83be166c6e0a7ed9cb97c4befe355adb670decba188e9836a",
+    "backend/course_workflow/agent_tools.py": "cd5ac3e813c499f887b6c62604e621f43faf0409c5618fa4e04770e7d3c41f64",
+    "backend/course_workflow/api.py": "5cdf74c66e148b0f409eafbb20faf7141f8d505ec43e77563c7d26eb87e6f57e",
+    "backend/course_workflow/cli.py": "23e734c009943d6c7d5af30369611ef5766d9660c9843232eb7aae91b81b169d",
+    "backend/course_workflow/evaluation.py": "96bf325b19bbd75cf35841b5d6a8df7d10f83ec2d0f19a8e86b2f3782faadc79",
+    "backend/course_workflow/fixtures.py": "6702a9509e8eeb90a4c99a57a8e497ad626edb197d2a017d5ef7481993d5b741",
+    "backend/course_workflow/interfaces.py": "6558cb2c1459474e5543d8ac5444492ef762d824a8c14d1c54f2431f96b70055",
+    "backend/course_workflow/models.py": "d252cef97d9a2aff9b7a01d60441ba5deb685e6cb5cf5afa3bf32a48dfeb69ac",
+    "backend/course_workflow/prompts.py": "f603ae65e1c212572997a2820fd88d5716bda37be8a378d3a2eb8a16b71994a7",
+    "backend/course_workflow/recording.py": "23bc4b64bbd65b81669103c5d9b61f9cf76e418f17f43182298048b0965662c7",
+    "backend/course_workflow/schemas.py": "027272c6eb590eef7e2f7e5cae8536c82a29d6b19ddb1c1376a6431791b5ed5f",
+    "backend/course_workflow/terminal.py": "c80670d8f0636a6aa7a73b46ab5da7f8485e6e3638080d4cf659b64d52cff331",
+    "backend/course_workflow/workflow.py": "c69d2bca62d7223d0cb02e59dd847861f6fe764ca2714e8b6beca6c7b961b9a4",
+    "eval/adapters.py": "e83e645a3d7339604108fae26b6c313e28e7f1db2bd7fc723fca034566487596",
+    "eval/audit_gold.py": "a296c1bff1be78f43bf9b44d6597bf0cc22947553972442bee4199632751c4aa",
+    "eval/compare_agent.py": "6d20387b6e494f3f01e9f68ad85a752eda547e52e6fdf3d762c5b98f106f80d1",
+    "eval/corpusdb_retriever.py": "b509941fc9de4deff573fe013dc273e2560d5379b1d30576d2d13d85f42a2165",
+    "eval/datasets.py": "02ffe68801e15b31d29e77eb132aa0a1e439e714dc6f19ae0a6f5d8efb2b95e6",
+    "eval/grade.py": "f9448c7d5d2ca43ef1d78ba6a3cd663fb204a86a1ee00636ac0740dfbf9e0199",
+    "eval/grade_agent.py": "f463bce85b5c4b74f13983a8bb51e2b92601b83005d094e9c50aff463ac95505",
+    "eval/grade_open.py": "712ae8b38d3a88885910697042e3ba9e3f5789dc7c96f1ba3d484edf72112eb8",
+    "eval/make_mock.py": "dae34a1a643f6b5807ca99aa29aeaf6139959cfdd7a4c7ea83496a7ef484c03d",
+    "eval/parse_pdfs.py": "5ef5a01c4caeff9a14d035bfd885c02cdffe9401d38e91f2e9a40a54880af32a",
+    "eval/permute_bank.py": "ca7d94ef6f3003f181d03f4152688bb907771180e034f2288739fee66870ce71",
+    "eval/retrieval_drafts.py": "a95a876df749d26bb6ed7f72f04b499abf24f5e1ba252188fea2f9af08329706",
+    "eval/run_closedbook.py": "3327c3205ee62ffae52b5c0c74e98212629ffd0f58435d614e38c7d5e533861f",
+    "eval/run_system.py": "c2d94bb780b093ac60d895e26432c1aa263ccb0ae74115b3616d9239369bce9e",
+    "corpus/__init__.py": "1863840954bf5f417ee1efbf8b83633fb43488c7ed8d8b91efc4d50169e49ef2",
+    "corpus/__main__.py": "eb42fc602b52bf9edb865d830041cd1f0820ee23927fa37b6b3edc71fde866db",
+    "corpus/chunking.py": "ad4d2ea00baf8a27e99abfebc7877456ccb2f04e9aeae79a5b1d82ebbda0f8fc",
+    "corpus/db.py": "ae9ce594d0ca5a0db40c82c4b005819fe8b953bdcdd3a865f3ff222d94f3a258",
+    "corpus/extract.py": "a65c49b1c3ca3fb0d637226d4b3bf8f9904c286d739f86d484aaf9c23f658733",
+    "corpus/ingest.py": "be9601e5a3ef056c29cee9f1edfff7117f3abf3cfa29cf215eb6384278a57546",
+    "corpus/ocr.py": "de3ef77cd7762ca7e55a954f00a65779bee3c5212c074b46275aac12b8d5a0e5"
+  },
+  "tests_sha256": {
+    "backend/tests/test_agent.py": "f155b97023c0be91c6b3e23ad7a0b58d7663be2ec0daae5f5d553649b0910307",
+    "backend/tests/test_agent_eval.py": "0375fbae0dbccb7f2b1db82453049ae5b9cac2e51c5b57f94ea7956c07ff8bb3"
+  },
+  "dependency_sha256": {
+    "backend/pyproject.toml": "e092551c6649c2df337782f498e2a5e4fda499d4c4ab123e61c81add0a34236f",
+    "backend/uv.lock": "c4bca3a43cdaae291c96a094b7ee464dd94fc1d1596ab3f530051b6c1a946163"
+  },
+  "corpus_db_sha256": "b6c788ab57439128b7e83cec8e68ae4527ad6f018c1ecac7610a80e04270e272",
+  "corpus_db": "/Users/jennyhx/Desktop/CSCI 566 Project/ClassMateAI2026-agent-2026-11-14/results/agent-2026-11-14/corpus.db",
+  "corpus_stats": [
+    {
+      "corpus_id": "csci566",
+      "source_type": "note",
+      "passages": 192,
+      "files": 1
+    },
+    {
+      "corpus_id": "csci566",
+      "source_type": "slide",
+      "passages": 2967,
+      "files": 11
+    },
+    {
+      "corpus_id": "csci566",
+      "source_type": "syllabus",
+      "passages": 20,
+      "files": 1
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "notes/CSCI 566 - Zhao Lecture Recording on 10_19_2026_\u5b57\u5e55_English (United States).txt",
+      "title": "notes/CSCI 566 - Zhao Lecture Recording on 10_19_2026_\u5b57\u5e55_English (United States).txt",
+      "last_indexed_page": null,
+      "chunks": 192
+    },
+    {
+      "document_id": "slides/F26-block1-week1-352p.pdf",
+      "title": "slides/F26-block1-week1-352p.pdf",
+      "last_indexed_page": 351,
+      "chunks": 353
+    },
+    {
+      "document_id": "slides/F26-block10-SSL-LLM-OOD-341p.pdf",
+      "title": "slides/F26-block10-SSL-LLM-OOD-341p.pdf",
+      "last_indexed_page": 334,
+      "chunks": 334
+    },
+    {
+      "document_id": "slides/F26-block2-classical-ML-213p.pdf",
+      "title": "slides/F26-block2-classical-ML-213p.pdf",
+      "last_indexed_page": 213,
+      "chunks": 214
+    },
+    {
+      "document_id": "slides/F26-block3-neural-nets-278p.pdf",
+      "title": "slides/F26-block3-neural-nets-278p.pdf",
+      "last_indexed_page": 278,
+      "chunks": 278
+    },
+    {
+      "document_id": "slides/F26-block4-CNN-317p.pdf",
+      "title": "slides/F26-block4-CNN-317p.pdf",
+      "last_indexed_page": 317,
+      "chunks": 327
+    },
+    {
+      "document_id": "slides/F26-block5-RNN-LSTM-Transformer-231p.pdf",
+      "title": "slides/F26-block5-RNN-LSTM-Transformer-231p.pdf",
+      "last_indexed_page": 231,
+      "chunks": 231
+    },
+    {
+      "document_id": "slides/F26-block6-GNN-225p.pdf",
+      "title": "slides/F26-block6-GNN-225p.pdf",
+      "last_indexed_page": 176,
+      "chunks": 176
+    },
+    {
+      "document_id": "slides/F26-block7-training-transfer-352p.pdf",
+      "title": "slides/F26-block7-training-transfer-352p.pdf",
+      "last_indexed_page": 340,
+      "chunks": 340
+    },
+    {
+      "document_id": "slides/F26-block8-GenAI-GAN-VAE-344p.pdf",
+      "title": "slides/F26-block8-GenAI-GAN-VAE-344p.pdf",
+      "last_indexed_page": 253,
+      "chunks": 253
+    },
+    {
+      "document_id": "slides/F26-block9-Attention-Decoding-MoE-231p.pdf",
+      "title": "slides/F26-block9-Attention-Decoding-MoE-231p.pdf",
+      "last_indexed_page": 212,
+      "chunks": 211
+    },
+    {
+      "document_id": "slides/F26-midterm-review-250p.pdf",
+      "title": "slides/F26-midterm-review-250p.pdf",
+      "last_indexed_page": 250,
+      "chunks": 250
+    },
+    {
+      "document_id": "syllabus/syllabus.pdf",
+      "title": "syllabus/syllabus.pdf",
+      "last_indexed_page": 8,
+      "chunks": 20
+    }
+  ],
+  "materials_sha256": {
+    "materials/notes/CSCI 566 - Zhao Lecture Recording on 10_19_2026_\u5b57\u5e55_English (United States).txt": "c000e4ce96c6c845f9f11b789b1410200940c4b59df5d22e81f2f8dad8a3e21c",
+    "materials/slides/F26-block1-week1-352p.pdf": "4c83521b3184f8ca6e674584f04035230302628bfb6b992bb64a50645754b2c4",
+    "materials/slides/F26-block10-SSL-LLM-OOD-341p.pdf": "f8da33cafa4fabe8c49a65899ecc42b89a384bcdb781c80dae954df3fbe979e2",
+    "materials/slides/F26-block2-classical-ML-213p.pdf": "538d76955ccb55a3e1dcf35f4436ba0189af8fe6ae2601c8484f337ca78fa198",
+    "materials/slides/F26-block3-neural-nets-278p.pdf": "697122f5c14ade8c1fd9341f0cfa9258dc42c5be50204e47202881d07cd675f3",
+    "materials/slides/F26-block4-CNN-317p.pdf": "d639836c33a6bc8580af28fdfcf8229531435e2ecf8b06391f141e13728cbcce",
+    "materials/slides/F26-block5-RNN-LSTM-Transformer-231p.pdf": "0a94275989111d63eef3587ba269b663e05d94ac5c1641cbecff3eb623494da9",
+    "materials/slides/F26-block6-GNN-225p.pdf": "178b26a7c05bf0d69bb4be512c2723f1209841211722bf814c1b7ead9cf54df3",
+    "materials/slides/F26-block7-training-transfer-352p.pdf": "91cdf89978b5750589f3570dd0af405af7f5d3db47fc0807f75aba44e5a2b13f",
+    "materials/slides/F26-block8-GenAI-GAN-VAE-344p.pdf": "8a5e63eb0d4b4ae25979bfe11fe4e201e32e413205445fdd7c8920833afd532a",
+    "materials/slides/F26-block9-Attention-Decoding-MoE-231p.pdf": "29dd52979f201ed6fcb207eedf762967251cecb5078eb1f773de79c3ea540ba1",
+    "materials/slides/F26-midterm-review-250p.pdf": "e692b0b2c5edbb11c1f3279bb6aae09bd9926fea4bf0f7dec99476d1147182c6",
+    "materials/syllabus/syllabus.pdf": "6500bc06d8e040128c38bca79ccae67e19b0552c213e61ecc0e5a9a09c9298f5"
+  },
+  "model": "gemini-3.8-flash",
+  "generation": {
+    "temperature": 0,
+    "max_output_tokens": 4096
+  },
+  "model_timeout_ms": 30000,
+  "max_service_attempts": 1,
+  "agent_config": {
+    "max_actions": 12,
+    "max_model_calls": 16,
+    "max_submissions": 3,
+    "total_seconds": 180,
+    "call_seconds": 30,
+    "max_evidence_chars": 64000,
+    "max_source_chars": 16000,
+    "max_context_chars": 110000,
+    "max_output_chars": 16000,
+    "web_enabled": true
+  },
+  "baseline_budget": {
+    "retrieval_limit": 8,
+    "max_model_calls": 4,
+    "max_service_attempts": 1,
+    "model_timeout_ms": 30000
+  },
+  "credentials": {
+    "GEMINI_API_KEY": false,
+    "TAVILY_API_KEY": false
+  },
+  "datasets": {
+    "benchmark40": {
+      "path": "data/evaluation/csci566_pilot_v1/benchmark.json",
+      "sha256": "319d612352fa9df81505876251ce8a997c04e2ae3c024ae7e578bd01a1703b64",
+      "designated_n": 40,
+      "attempted_n_per_system": 0
+    },
+    "course12": {
+      "path": "data/evaluation/csci566_pilot_v1/course_openended_v2.json",
+      "sha256": "01ab036cbbabf02c5b6a9297162e48c1fefd8fcf72c5c6ca278675287e52f267",
+      "designated_n": 12,
+      "attempted_n_per_system": 0
+    },
+    "web8": {
+      "path": "data/evaluation/csci566_pilot_v1/web_search_openended_v1.json",
+      "sha256": "f5d6b8d12d5f44ae8a6f7e50c047d27c863c19a9656364b4340919c0ea8ab05b",
+      "designated_n": 8,
+      "attempted_n_per_system": 0
+    }
+  },
+  "notes": [
+    "Baseline uses the same SQLite retriever, corpus, rendered question, model and generation settings.",
+    "Agent has a larger explicit investigation budget; compare resources alongside quality.",
+    "No model-judged rubric scores; human semantic ratings required."
+  ],
+  "development_smoke": {
+    "baseline": "error",
+    "agent": "error"
+  },
+  "additional_runner_preflight": {
+    "baseline": {
+      "file": "runner-baseline-smoke.jsonl",
+      "attempted_n": 1,
+      "question_ids": [
+        "a001"
+      ],
+      "statuses": [
+        "error"
+      ],
+      "phase": "preflight; excluded from frozen comparison, retained in attempt accounting"
+    },
+    "agent": {
+      "file": "runner-agent-smoke.jsonl",
+      "attempted_n": 1,
+      "question_ids": [
+        "a001"
+      ],
+      "statuses": [
+        "error"
+      ],
+      "phase": "preflight; excluded from frozen comparison, retained in attempt accounting"
+    }
+  },
+  "comparison_status": "blocked_before_freeze"
+}
