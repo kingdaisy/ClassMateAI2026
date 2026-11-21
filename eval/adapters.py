@@ -57,6 +57,8 @@ def from_trace(trace, *, id=None, condition=None):
 
     citations = [_loc(c.get("source_filename"), c.get("page_number"))
                  for c in result.get("citations", []) if c.get("page_number") is not None]
+    if path == "web":
+        citations = []  # web citations are URLs, not slide pages
     retrieved = [_loc(p.get("source_filename"), p.get("page_number"))
                  for p in trace.get("retrieved_passages", []) if p.get("page_number") is not None]
 
@@ -81,7 +83,9 @@ def from_trace(trace, *, id=None, condition=None):
         "run_id": trace.get("run_id"),
         "answer_text": result.get("answer_text"),
         "error": error,
-        "mock": bool(trace.get("mock")),
+        # Offline stand-ins must never produce a report without the mock banner.
+        "mock": bool(trace.get("mock"))
+        or "not-a-model" in (trace.get("model_identifier") or ""),
     }
 
 
