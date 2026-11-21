@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .agent import AgentConfig, run_agent_question
 from .models import GeminiModel
+from .offline_model import ScriptedOfflineModel
 
 
 def main():
@@ -15,6 +16,12 @@ def main():
     parser.add_argument("--db", required=True)
     parser.add_argument("--corpus-id", default="csci566")
     parser.add_argument("--model-id")
+    parser.add_argument(
+        "--model",
+        choices=("live", "fake"),
+        default="live",
+        help="fake drives the loop offline with a scripted stand-in; not a measurement",
+    )
     parser.add_argument("--course-only", action="store_true")
     parser.add_argument("--log-path", default="runs/agent_runs.jsonl")
     args = parser.parse_args()
@@ -25,8 +32,12 @@ def main():
     if not Path(args.db).is_file():
         parser.error("Database is missing; ingest the course materials first")
     retriever = CorpusDBRetriever(args.db)
-    model = GeminiModel(args.model_id, timeout_ms=30000)
-    model.max_service_attempts = 1
+    if args.model == "fake":
+        model = ScriptedOfflineModel()
+        print("model=fake: scripted offline stand-in. Not a measurement.", file=sys.stderr)
+    else:
+        model = GeminiModel(args.model_id, timeout_ms=30000)
+        model.max_service_attempts = 1
     result = run_agent_question(
         args.question,
         args.corpus_id,

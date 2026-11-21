@@ -85,7 +85,7 @@ def grade_condition(bank, recs):
     unparsed = sum(1 for r in answered if r["choice"] is None)
 
     by_path = {p: (sum(right(r) for r in answered if r["path"] == p),
-                   sum(1 for r in answered if r["path"] == p)) for p in ("slide", "web")}
+                   sum(1 for r in answered if r["path"] == p)) for p in ("slide", "web", "mixed", "calculation")}
 
     hit = rec_sum = cite_n = 0
     ret_hit = ret_n = 0
@@ -93,7 +93,7 @@ def grade_condition(bank, recs):
         gold = bank[r["id"]]["_gold"]
         if not gold:
             continue
-        if r["path"] == "slide":
+        if r["path"] in ("slide", "mixed"):   # mixed cites course pages too
             cite_n += 1
             hit += page_hit(r["citations"], gold)
             rec_sum += page_recall(r["citations"], gold)
@@ -106,14 +106,14 @@ def grade_condition(bank, recs):
     in_slides = [r for r in ok if bank[r["id"]].get("inSlides") is True]
     wrong_abst = sum(abst(r) for r in in_slides)
 
-    web = [r for r in answered if r["path"] == "web"]
+    web = [r for r in answered if r["path"] in ("web", "mixed")]
     labeled = sum(1 for r in web if r["labeled_background"] is True)
 
     table = defaultdict(int)
     for r in ok:
         flag = bank[r["id"]].get("inSlides")
         actual = "none" if abst(r) else r["path"]
-        if flag is not None and actual in ("slide", "web", "none"):
+        if flag is not None and actual:   # keep mixed/calculation visible
             table[("in slides" if flag else "not in slides", actual)] += 1
 
     scored = [(float(r["gate_score"]), right(r)) for r in ok if r["gate_score"] is not None]
@@ -158,14 +158,15 @@ def main():
     L = ["# Results", ""]
     if mock:
         L += ["> ⚠️ **MOCK DATA — for testing the scripts only. Do not report these numbers.**", ""]
-    L += ["| condition | model | n | errors | acc (abstain = wrong) | acc (answered) | slide / web / none "
+    L += ["| condition | model | n | errors | acc (abstain = wrong) | acc (answered) | slide / web / mixed / calc / none "
           "| citation hit | retrieval hit | wrong abstain | AURC |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for c, s in res.items():
         p = s["paths"]
         aurc = "—" if s["aurc"] is None else f"{s['aurc']:.3f}"
         L.append(f"| {c} | {', '.join(s['models']) or '—'} | {s['n']} | {s['errors']} | {fmt(s['acc_all'])} "
-                 f"| {fmt(s['acc_answered'])} | {p.get('slide', 0)} / {p.get('web', 0)} / {p.get('none', 0)} "
+                 f"| {fmt(s['acc_answered'])} | {p.get('slide', 0)} / {p.get('web', 0)} / {p.get('mixed', 0)} "
+                 f"/ {p.get('calculation', 0)} / {p.get('none', 0)} "
                  f"| {fmt(s['cite_hit'])} | {fmt(s['retrieval_hit'])} | {fmt(s['wrong_abst'])} | {aurc} |")
     L.append("")
 
@@ -193,10 +194,12 @@ def main():
         if s["latency_ms"] is not None:
             L.append(f"- mean latency: {s['latency_ms']:.0f} ms; mean model calls: {s['llm_calls']:.2f}")
         if any(s["table"].values()):
-            L += ["", "| | went slide | went web | abstained |", "|---|---|---|---|"]
+            cols = [c2 for c2 in ("slide", "web", "mixed", "calculation", "none")
+                    if any(s["table"][(r2, c2)] for r2 in ("in slides", "not in slides"))]
+            L += ["", "| | " + " | ".join(cols) + " |", "|---|" + "---|" * len(cols)]
             for row in ("in slides", "not in slides"):
-                L.append(f"| {row} | {s['table'][(row, 'slide')]} | {s['table'][(row, 'web')]} "
-                         f"| {s['table'][(row, 'none')]} |")
+                L.append("| " + row + " | "
+                         + " | ".join(str(s["table"][(row, c2)]) for c2 in cols) + " |")
         L.append("")
 
     open(os.path.join(out_dir, "report.md"), "w", encoding="utf-8").write("\n".join(L))
