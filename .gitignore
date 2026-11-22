@@ -20,3 +20,6 @@ __pycache__/
 *.db-shm
 .venv/
 corpus/.ocr-pages
+
+# Stray run outputs
+runs/

@@ -57,13 +57,19 @@ class ScriptedOfflineModel:
             )
 
         pid = registry[0]["passage_id"]
-        answer = f"{_CLAIM} [{pid}]"
+        options = payload.get("options") or {}
+        # The controller rejects an MCQ submission whose choice is not one of the
+        # supplied options (agent.py). The stand-in does not read the question, so
+        # it takes the first option. On a permuted bank that is chance, by
+        # construction: its accuracy is a floor, not a capability.
+        choice = sorted(options)[0] if options else None
+        answer = f"Answer: {choice}. {_CLAIM} [{pid}]" if choice else f"{_CLAIM} [{pid}]"
         return self._action(
             "submit_answer",
             {
                 "answer_text": answer,
                 "cited_passage_ids": [pid],
-                "choice": None,
+                "choice": choice,
                 "claims": [{"text": _CLAIM, "evidence_ids": [pid]}],
             },
             "Offline stand-in: submit citing the first collected passage.",
