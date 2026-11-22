@@ -1,0 +1,2 @@
+condition,model,n,errors,acc_all,acc_answered,slide,web,none,cite_hit,cite_recall,retrieval_hit,wrong_abst,label_honesty,aurc,latency_ms,llm_calls,mock
+slide-only,scripted-offline-not-a-model,56,0,0.21428571428571427,0.21428571428571427,56,0,0,0.4375,0.31666666666666665,0.6666666666666666,0.0,,,2.6063571428571426,3.0,True
