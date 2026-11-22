@@ -74,6 +74,12 @@ def load_backend(args):
             "model=fake: scripted offline stand-in, not a measurement.",
             file=sys.stderr,
         )
+    elif args.provider == "openai":
+        from course_workflow.openai_model import OpenAIModel
+
+        model = OpenAIModel(args.model, base_url=args.base_url)
+        model.timeout_ms = 30000
+        model.max_service_attempts = 1
     else:
         model = GeminiModel(args.model) if args.model else GeminiModel()
         model.timeout_ms = 30000
@@ -175,9 +181,21 @@ def main():
     ap.add_argument("--corpus-id", default="csci566", help="corpus_id passed to the workflow")
     ap.add_argument("--repo-root", default=".")
     ap.add_argument(
+        "--provider",
+        choices=("gemini", "openai"),
+        default="gemini",
+        help="which live model service to drive the agent with",
+    )
+    ap.add_argument(
+        "--base-url",
+        default=None,
+        help="OpenAI-compatible endpoint (default: https://api.openai.com/v1)",
+    )
+    ap.add_argument(
         "--model",
         default=None,
-        help='Gemini model id, or "fake" for the offline stand-in (not a measurement)',
+        help='model id for the chosen provider, or "fake" for the offline '
+        "stand-in (not a measurement)",
     )
     ap.add_argument("--retrieval-limit", type=int, default=8)
     ap.add_argument("--limit", type=int)
