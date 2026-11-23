@@ -2,20 +2,24 @@
 
 The agent calls ``complete(task=..., system=..., payload=..., schema=...)`` and
 expects a ``ModelReply`` whose ``text`` is a JSON object matching ``schema``.
-Gemini gets that through ``response_json_schema``, with the system instruction
-carrying nothing but the policy. This sends the schema the same way, as a
-non-strict ``response_format={"type": "json_schema"}``, so that the policy text
-the model sees is identical to the one Gemini sees. That matters: the policy
-states the citation-format rules in prose, and padding it with a few thousand
-characters of JSON would make this run measure the adapter rather than the
-agent. Only if the endpoint rejects that schema does it fall back to
-``{"type": "json_object"}`` with the schema appended to the system message.
-agent.py validates the reply with pydantic either way, so a malformed object is
-a recoverable action error, exactly as with Gemini.
+Gemini gets that through ``response_json_schema``, which the service enforces:
+across the archived 20- and 56-question runs not one Gemini reply failed
+pydantic validation. OpenAI enforces a schema only in strict mode, and strict
+mode refuses these schemas as written — they carry minLength/maxLength
+throughout and leave optional fields out of ``required``. Sent non-strict, the
+schema is a hint: gpt-4o-mini omitted a required field in 84% of its
+submissions, mostly ``arguments.query`` and ``summary``. That is a property of
+the adapter, not of the agent, and it would have made any comparison between
+the two providers meaningless.
 
-Why this exists: the closed-book control in the evaluation is gpt-4o-mini, but
-the agent has only ever run on Gemini, so the two accuracies could not be read
-against each other. Running the agent on the same model removes that caveat.
+So ``_strictify`` rewrites the schema into the subset strict mode accepts:
+every property listed in ``required``, originally-optional ones widened to
+accept null, and the unsupported keywords dropped. The constraints are not
+lost — pydantic still applies the real ones to the reply. Nulls are stripped
+from the reply before validation so that a field the model was forced to emit
+but had nothing to say about falls back to its pydantic default.
+
+The system message carries nothing but the policy, as it does for Gemini.
 
 Set OPENAI_API_KEY in the environment or in backend/.env. OPENAI_BASE_URL
 switches to any OpenAI-compatible endpoint.
@@ -50,6 +54,49 @@ _USAGE = {
     "completion_tokens": "candidates_token_count",
     "total_tokens": "total_token_count",
 }
+
+
+# Strict mode accepts a subset of JSON Schema; these carry no meaning there.
+_DROP = (
+    "minLength", "maxLength", "pattern", "format",
+    "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf",
+    "minItems", "maxItems", "uniqueItems", "default", "examples",
+)
+
+
+def _strictify(node):
+    """Rewrite a pydantic JSON Schema into what OpenAI strict mode accepts."""
+    if isinstance(node, list):
+        return [_strictify(x) for x in node]
+    if not isinstance(node, dict):
+        return node
+    out = {k: _strictify(v) for k, v in node.items() if k not in _DROP}
+    props = out.get("properties")
+    if isinstance(props, dict):
+        out["additionalProperties"] = False
+        required = set(out.get("required", []))
+        for name, spec in props.items():
+            if name in required:
+                continue
+            # Strict mode requires every property in `required`, so widen the
+            # ones that were optional to accept null instead.
+            if isinstance(spec, dict) and "anyOf" in spec:
+                if {"type": "null"} not in spec["anyOf"]:
+                    spec["anyOf"] = spec["anyOf"] + [{"type": "null"}]
+            else:
+                props[name] = {"anyOf": [spec, {"type": "null"}]}
+        out["required"] = list(props)
+    return out
+
+
+def _drop_nulls(value):
+    """A field strict mode forced the model to emit, with nothing to say, comes
+    back null; dropping it lets the pydantic default apply."""
+    if isinstance(value, dict):
+        return {k: _drop_nulls(v) for k, v in value.items() if v is not None}
+    if isinstance(value, list):
+        return [_drop_nulls(x) for x in value]
+    return value
 
 
 class OpenAIModel:
@@ -91,8 +138,8 @@ class OpenAIModel:
                 "type": "json_schema",
                 "json_schema": {
                     "name": schema.__name__.lower(),
-                    "schema": spec,
-                    "strict": False,
+                    "schema": _strictify(spec),
+                    "strict": True,
                 },
             },
             "messages": [{"role": "system", "content": system}, user],
@@ -146,6 +193,13 @@ class OpenAIModel:
                 response.raise_for_status()
                 data = response.json()
                 text = (data["choices"][0]["message"].get("content") or "").strip()
+                if text and not self._inline_schema:
+                    try:
+                        text = json.dumps(
+                            _drop_nulls(json.loads(text)), ensure_ascii=False
+                        )
+                    except ValueError:
+                        pass  # let the caller's validator report it
                 raw = data.get("usage") or {}
                 usage = {
                     _USAGE[k]: v

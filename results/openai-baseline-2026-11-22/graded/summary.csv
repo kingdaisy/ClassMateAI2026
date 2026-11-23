@@ -1,0 +1,2 @@
+condition,model,n,errors,acc_all,acc_answered,slide,web,none,cite_hit,cite_recall,retrieval_hit,wrong_abst,label_honesty,aurc,latency_ms,llm_calls,mock
+slide-only,gpt-4o-mini,167,136,0.0,,0,0,31,,,0.2,1.0,,,7286.7245483870975,4.096774193548387,False

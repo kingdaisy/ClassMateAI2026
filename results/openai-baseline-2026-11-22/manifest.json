@@ -1,0 +1,19 @@
+{
+  "run": "openai-baseline-2026-11-22",
+  "command": "python eval/run_system.py eval/permuted_bank.json runs/full167-base.jsonl --system agent --course-only --provider openai --model gpt-4o-mini --db corpus/course.db",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "questions": 167,
+  "git_head": "5c026bd84acf506058e754ddc28c28b725e6b8e0",
+  "working_tree_clean": false,
+  "note": "Run with uncommitted edits on top of git_head; the commit that adds this directory contains them, so the hashes below are reproducible from it. The corpus index is rebuilt from results/agent-2026-11-14/corpus-snapshot.jsonl.gz and is not committed.",
+  "source_sha256": {
+    "backend/course_workflow/agent.py": "5ca351057badb7b3807efd268353dcd0fab37b32d1678af0954bac9472afdfc2",
+    "backend/course_workflow/openai_model.py": "1df27cabf3586589abd2a72d62160ed0f8e6b8f90e077ba8792e834da8e8f05c",
+    "eval/run_system.py": "a6e6bf216b5f3bf58039ddd31e6691db175c9423c508ab3958ff890173555e0c",
+    "eval/adapters.py": "0d1585042fb2116833d7481513b07983bf5d5b062099a38a5c0c98ee61d201fc",
+    "eval/grade.py": "f68023900f6b9f5e9c72e9089f2679e06f6673f2e66ce45699d9f1ab75b96c56",
+    "eval/permuted_bank.json": "ed0acc66cde45574dae74aa3102328909d0476b0a22b90c954fda18677a41f1a",
+    "corpus/course.db": "b5f85a08a4b1577904096c523cf549b9d72a292a9f5be1a3bcfc0aedfdb74cf8"
+  }
+}

@@ -59,6 +59,8 @@ def load_backend(args):
             config=AgentConfig(
                 web_enabled=not args.course_only,
                 policy_format_example=args.policy_format_example,
+                review_requires_contradiction_flag=not args.lenient_review,
+                calculator_enabled=args.calculator,
                 max_actions=args.max_actions,
                 max_model_calls=args.max_model_calls,
                 total_seconds=args.total_seconds,
@@ -174,8 +176,21 @@ def main():
     ap.add_argument(
         "--policy-format-example",
         action="store_true",
-        help="diagnostic: append one worked submission example to the policy; "
-        "makes this a different condition from the archived runs",
+        help="diagnostic: lead the policy with the submission rules and append a "
+        "worked example; makes this a different condition from the archived runs",
+    )
+    ap.add_argument(
+        "--calculator",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="set the calculator independently of web access; default follows "
+        "--course-only, as the archived runs did",
+    )
+    ap.add_argument(
+        "--lenient-review",
+        action="store_true",
+        help="diagnostic: drop contradictions_and_uncertainties_handled from the "
+        "acceptance conjunction; a different condition from the archived runs",
     )
     ap.add_argument("--max-actions", type=int, default=12)
     ap.add_argument("--max-model-calls", type=int, default=16)

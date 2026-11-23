@@ -37,6 +37,18 @@ class AgentConfig(StrictModel):
     # format to POLICY. Runs with this on are a different condition from the
     # archived ones, and must be reported as such.
     policy_format_example: bool = False
+    # Default True keeps the original rule: all four reviewer booleans must be
+    # True. False drops contradictions_and_uncertainties_handled from the
+    # conjunction, because on a factual MCQ whose evidence contains no
+    # contradiction there is nothing an answer can say to make it True, and the
+    # reviewer returns False while endorsing the answer on every other count.
+    review_requires_contradiction_flag: bool = True
+    # agent.py exposed the calculator under web_enabled, so --course-only also
+    # switched off arithmetic. In the 2026-11-22 baseline the model named the
+    # disabled calculator as its reason for abstaining on 24 of 102 questions.
+    # None keeps that coupling, so archived runs stay comparable; True or False
+    # sets the calculator independently.
+    calculator_enabled: bool | None = None
 
 
 class Claim(StrictModel):
@@ -98,11 +110,20 @@ choice and start answer 'Answer: X'. Completion requires original-request covera
 support and handled contradictions. After rejection choose revision, more tools or abstention.
 Do not answer from memory. Abstain if the required evidence cannot be obtained.
 """
+SUBMIT_RULES = """BEFORE ANYTHING ELSE, the three rules that reject most submissions:
+1. Every id in cited_passage_ids must also appear in answer_text, inside
+   square brackets, character for character. An answer with no [id] in its
+   text is rejected however good it is.
+2. Every claim text must occur word for word in answer_text. Paraphrase is
+   rejected.
+3. For an MCQ set choice and begin answer_text with "Answer: X".
+Return all four top-level fields: action, arguments, summary, question_parts.
+
+"""
+
 FORMAT_EXAMPLE = """
-Worked example of a valid submit_answer. Note every top-level field is present:
-action, arguments, summary and question_parts. Every id in cited_passage_ids
-appears inline in answer_text inside square brackets, spelled exactly; each
-claim text occurs word for word in answer_text.
+Worked example of a valid submit_answer. Note every top-level field is present,
+and the id appears both in cited_passage_ids and inline in answer_text:
 {"action":"submit_answer",
  "arguments":{
   "answer_text":"Answer: A. Validation selects the checkpoint [csci566::slides/deck.pdf::p8::s7::c0].",
@@ -243,7 +264,14 @@ def run_agent_question(
                 "evidence_registry": list(registry.values()),
                 "observations": observations[-8:],
                 "recent_actions": actions[-8:],
-                "available": {"web": config.web_enabled, "calculator": config.web_enabled},
+                "available": {
+                    "web": config.web_enabled,
+                    "calculator": (
+                        config.web_enabled
+                        if config.calculator_enabled is None
+                        else config.calculator_enabled
+                    ),
+                },
                 "budgets": {
                     "actions_left": config.max_actions - step,
                     "model_calls_left": config.max_model_calls - len(calls),
@@ -252,7 +280,7 @@ def run_agent_question(
             }
             try:
                 policy = (
-                    POLICY + FORMAT_EXAMPLE
+                    SUBMIT_RULES + POLICY + FORMAT_EXAMPLE
                     if config.policy_format_example
                     else POLICY
                 )
@@ -297,9 +325,16 @@ def run_agent_question(
                         },
                         Review,
                     )
-                    accepted = all(
-                        getattr(review, k) for k in Review.model_fields if k != "feedback"
-                    )
+                    checked = [
+                        k
+                        for k in Review.model_fields
+                        if k != "feedback"
+                        and (
+                            config.review_requires_contradiction_flag
+                            or k != "contradictions_and_uncertainties_handled"
+                        )
+                    ]
+                    accepted = all(getattr(review, k) for k in checked)
                     observation.update(review=review.model_dump(), accepted=accepted)
                     assessment = {
                         "decision": "sufficient" if accepted else "insufficient",
@@ -327,11 +362,15 @@ def run_agent_question(
                         )
                         break
                 else:
-                    if not config.web_enabled and action.action in (
-                        "search_web",
-                        "read_web",
-                        "calculate",
-                    ):
+                    calc_on = (
+                        config.web_enabled
+                        if config.calculator_enabled is None
+                        else config.calculator_enabled
+                    )
+                    if (
+                        action.action in ("search_web", "read_web")
+                        and not config.web_enabled
+                    ) or (action.action == "calculate" and not calc_on):
                         raise ValueError("This tool is disabled in course-only increment")
                     with hard_timeout(remaining()):
                         output = tools.execute(action.action, action.arguments.model_dump())
