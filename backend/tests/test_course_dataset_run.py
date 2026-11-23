@@ -125,6 +125,27 @@ def test_unstarted_report_does_not_invent_an_attempt(tmp_path):
     assert value["offline_metrics"]["attempted"] == 0
 
 
+def test_compact_report_uses_only_selected_models_and_actual_case_count(tmp_path):
+    (tmp_path / "dataset.json").write_text(
+        json.dumps([{"id": str(i), "q": "Explain.", "options": {}} for i in range(4)])
+    )
+    (tmp_path / "manifest.json").write_text(
+        json.dumps(
+            {
+                "dataset_name": "Compact NVIDIA pilot",
+                "models": {
+                    key: {} for key in ["nvidia-lightning", "nvidia-bolt", "nvidia-minimax-flash"]
+                },
+            }
+        )
+    )
+    runner().report(tmp_path)
+    summary = json.loads((tmp_path / "summary.json").read_text())
+    assert set(summary) == {"nvidia-lightning", "nvidia-bolt", "nvidia-minimax-flash"}
+    assert all(v["designated"] == 4 for v in summary.values())
+    assert "Same 4 open-ended" in (tmp_path / "report.md").read_text()
+
+
 def test_portable_corpus_rebuild_retains_every_passage_field(tmp_path):
     import gzip
 

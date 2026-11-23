@@ -341,3 +341,16 @@ def test_missing_submission_fields_return_specific_safe_feedback():
     feedback = trace["tool_observations"][0]["feedback"]
     assert "claims: missing" in feedback
     assert "Answer: B" not in feedback
+
+
+def test_course_only_calculator_can_execute_and_supply_evidence():
+    result, trace, model = run(
+        [
+            action("calculate", expression="6 * 7"),
+            action("abstain", reason="The remaining question needs course evidence."),
+        ],
+        config=AgentConfig(web_enabled=False, calculator_enabled=True),
+    )
+    assert result["status"] == "abstained"
+    assert model.payloads[0]["payload"]["available"] == {"web": False, "calculator": True}
+    assert any(p["metadata"]["kind"] == "calculation" for p in trace["retrieved_passages"])

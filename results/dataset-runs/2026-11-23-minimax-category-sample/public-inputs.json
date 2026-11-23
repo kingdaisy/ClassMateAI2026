@@ -1,0 +1,62 @@
+[
+  {
+    "id": "coe003",
+    "question": "For the residual connection y = x + F(x), the review slide gives dL/dy = 3 and F'(x) = -0.25. Derive dL/dx, separating the identity-path and branch-path contributions, and explain why the result is smaller than 3.",
+    "options": {}
+  },
+  {
+    "id": "1.1",
+    "question": "You try four learning rates for a model. Which protocol gives a trustworthy final number?",
+    "options": {
+      "A": "Fit on training, choose the learning rate and checkpoint on validation, then evaluate that choice once on test",
+      "B": "Compute normalization statistics on all data including test, then tune on validation",
+      "C": "Add the test set to training, choose on validation, and report validation accuracy",
+      "D": "Keep the learning rate with the best test accuracy and report that test accuracy"
+    }
+  },
+  {
+    "id": "M1",
+    "question": "After training a neural network, you observe a large gap between the training accuracy (100%) and the test accuracy (46%). Which of the following methods is least common to reduce this gap?",
+    "options": {
+      "A": "L2 regularization",
+      "B": "Replace Tanh by Sigmoid activation",
+      "C": "Reduce the size of the neural networks",
+      "D": "Adding batch normalization"
+    }
+  },
+  {
+    "id": "a002",
+    "question": "Gradient descent uses w <- w - eta * dL/dw. If dL/dw is negative, what happens to w?",
+    "options": {
+      "A": "w decreases because a negative slope means raising w raises loss.",
+      "B": "w stays unchanged because a negative slope signals a minimum.",
+      "C": "w increases because raising w lowers loss locally.",
+      "D": "The learning rate flips sign so the step follows the gradient."
+    }
+  },
+  {
+    "id": "we002",
+    "question": "My classification code sometimes passes integer labels and sometimes passes soft target distributions to CrossEntropyLoss. What target representations does the PyTorch API support, and how should each target shape relate to the logits?",
+    "options": {}
+  },
+  {
+    "id": "Q05",
+    "question": "Apply the CNN deck's convolution formulas to a 7x7x3 input with eight 3x3 filters, stride 1, and padding 1. What is the output shape, and how many trainable parameters are there including biases?",
+    "options": {}
+  },
+  {
+    "id": "Q16",
+    "question": "What is the exact current Zoom meeting URL for instructor office hours? Answer using only the supplied slides.",
+    "options": {}
+  },
+  {
+    "id": "x2",
+    "question": "A GAN generator keeps producing only a few nearly identical outputs regardless of the input noise. This failure is called:",
+    "options": {
+      "A": "Vanishing gradients",
+      "B": "Overfitting",
+      "C": "Mode collapse",
+      "D": "Posterior collapse"
+    }
+  }
+]

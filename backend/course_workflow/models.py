@@ -316,6 +316,12 @@ class OpenAICompatibleModel(GeminiModel):
                 headers={"Authorization": f"Bearer {key}"},
                 json=body,
             )
+            self._response_metadata["rate_limit_headers"] = {
+                name.lower(): value
+                for name, value in response.headers.items()
+                if name.lower().startswith(("x-ratelimit-", "ratelimit-"))
+                or name.lower() in ("retry-after", "ratelimit")
+            }
             response.raise_for_status()
             data = response.json()
         self._response_metadata.update(finish_reason=data["choices"][0].get("finish_reason"))
@@ -408,9 +414,9 @@ class NvidiaModel(OpenAICompatibleModel):
     provider = "nvidia"
     mode = "live-nvidia"
     key_env = "NVIDIA_API_KEY"
-    default_model = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    default_model = "minimaxai/minimax-m3.1-flash"
     endpoint = "https://integrate.api.nvidia.com/v1/chat/completions"
-    # Bolt supports constrained JSON schemas. This prevents invalid JSON escapes
+    # Use constrained JSON schemas. This prevents invalid JSON escapes
     # without repairing model text or adding a second uncounted API request.
     json_schema_mode = True
 
@@ -464,6 +470,10 @@ PROVIDERS = {"gemini": GeminiModel, "groq": GroqModel, "nvidia": NvidiaModel}
 
 
 def create_model(provider, model_id=None, **kwargs):
+    if provider == "openai":
+        from .openai_model import OpenAIModel
+
+        return OpenAIModel(model_id, **kwargs)
     return PROVIDERS[provider](model_id, **kwargs)
 
 

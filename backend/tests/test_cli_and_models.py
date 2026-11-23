@@ -147,3 +147,12 @@ def test_google_key_cannot_replace_missing_gemini_key(monkeypatch):
         GeminiModel().complete(
             task="assess", system="policy", payload={}, schema=EvidenceAssessment
         )
+
+
+def test_factory_exposes_gias_openai_transport():
+    from course_workflow.models import create_model
+    from course_workflow.openai_model import OpenAIModel
+
+    model = create_model("openai", "gpt-4o-mini", inline_schema=True)
+    assert isinstance(model, OpenAIModel)
+    assert model.model_id == "gpt-4o-mini"

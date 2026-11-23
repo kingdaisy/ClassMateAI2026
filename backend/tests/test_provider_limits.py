@@ -17,6 +17,40 @@ from course_workflow.rate_limits import LocalQuotaError, RequestLimiter, retry_a
 from course_workflow.schemas import EvidenceAssessment
 
 
+def test_provider_quota_headers_are_recorded_without_sensitive_headers(monkeypatch):
+    monkeypatch.setattr("course_workflow.models.load_local_env", lambda: None)
+    monkeypatch.setenv("NVIDIA_API_KEY", "SYNTHETIC_SECRET")
+    client_class = httpx.Client
+
+    def handle(request):
+        return httpx.Response(
+            200,
+            headers={
+                "x-ratelimit-limit-requests": "40",
+                "ratelimit-remaining": "39",
+                "retry-after": "2",
+                "set-cookie": "PRIVATE_COOKIE",
+            },
+            json={
+                "choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}],
+                "usage": {"total_tokens": 2},
+            },
+        )
+
+    monkeypatch.setattr(
+        httpx, "Client", lambda **kw: client_class(transport=httpx.MockTransport(handle), **kw)
+    )
+    reply = NvidiaModel().complete(
+        task="assess", system="policy", payload={}, schema=EvidenceAssessment
+    )
+    assert reply.transport_attempts[0]["rate_limit_headers"] == {
+        "x-ratelimit-limit-requests": "40",
+        "ratelimit-remaining": "39",
+        "retry-after": "2",
+    }
+    assert "PRIVATE_COOKIE" not in json.dumps(reply.transport_attempts)
+
+
 def test_deadline_preserves_previous_attempt_and_marks_wait_as_unsent(monkeypatch):
     monkeypatch.setattr("course_workflow.models.load_local_env", lambda: None)
     monkeypatch.setenv("NVIDIA_API_KEY", "SYNTHETIC_SECRET")

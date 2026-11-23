@@ -27,8 +27,9 @@ from datasets import load_dataset
 
 MODELS = {
     "gemini35": ("gemini", "gemini-3.5-flash-lite"),
-    "nvidia-super": ("nvidia", "nvidia/nemotron-3.5-super-vl-120b-a12b"),
+    "nvidia-minimax-flash": ("nvidia", "minimaxai/minimax-m3.1-flash"),
 }
+DEFAULT_MODEL_KEYS = ("gemini35", "nvidia-minimax-flash")
 DEFAULT_CONFIG = {
     "max_actions": 12,
     "max_model_calls": 16,
@@ -36,6 +37,7 @@ DEFAULT_CONFIG = {
     "total_seconds": 3600,
     "call_seconds": 300,
     "web_enabled": False,
+    "calculator_enabled": True,
 }
 COLUMNS = (
     "passage_id",
@@ -206,11 +208,20 @@ def source_files():
     )
 
 
-def prepare(out, dataset, db):
+def prepare(out, dataset, db, model_keys=None):
+    model_keys = list(
+        dict.fromkeys(DEFAULT_MODEL_KEYS if model_keys is None else model_keys)
+    )
+    if not model_keys or set(model_keys) - set(MODELS):
+        raise ValueError("Select known model keys before preparing an experiment")
     if out.exists() and any(out.iterdir()):
         raise ValueError("Output directory is not empty; preserve previous experiments")
     out.mkdir(parents=True, exist_ok=True)
     bank = load_dataset(dataset)
+    raw = json.loads(dataset.read_text()) if dataset.suffix == ".json" else None
+    dataset_name = (
+        raw.get("dataset_name", dataset.stem) if isinstance(raw, dict) else dataset.stem
+    )
     public = [
         {"id": q["id"], "question": q["q"], "options": q["options"]} for q in bank
     ]
@@ -223,6 +234,7 @@ def prepare(out, dataset, db):
     manifest = {
         "created_at_utc": now(),
         "dataset_path": str(dataset.relative_to(ROOT)),
+        "dataset_name": dataset_name,
         "dataset_sha256": digest(dataset),
         "public_inputs_sha256": digest(out / "public-inputs.json"),
         "designated_ids": [q["id"] for q in bank],
@@ -239,12 +251,13 @@ def prepare(out, dataset, db):
         "course_only": True,
         "semantic_scoring": "unrated; requires independent blinded/manual assessment",
     }
-    for key, (provider, model_id) in MODELS.items():
-        model = create_model(provider, model_id, timeout_ms=30000)
+    for key in model_keys:
+        provider, model_id = MODELS[key]
+        model = create_model(provider, model_id, timeout_ms=60000)
         manifest["models"][key] = {
             "provider": provider,
             "model": model_id,
-            "transport_timeout_ms": 30000,
+            "transport_timeout_ms": 60000,
             "max_output_tokens": 4096,
             "max_output_token_ceiling": 8192,
             "max_service_attempts": 3,
@@ -425,16 +438,23 @@ def report(out):
     from grade_agent import summarize
 
     bank = load_dataset(out / "dataset.json")
+    manifest = (
+        json.loads((out / "manifest.json").read_text())
+        if (out / "manifest.json").exists()
+        else {}
+    )
+    model_keys = manifest.get("models", DEFAULT_MODEL_KEYS)
+    dataset_name = manifest.get("dataset_name", "course12")
     lines = [
-        "# course12: revised course agent, Gemini versus NVIDIA Super",
+        f"# {dataset_name}: revised course agent comparison",
         "",
-        "Same 12 open-ended course questions, public inputs, 3,179-passage corpus and frozen revised agent. Gold/reference answers and rubrics are used only offline.",
+        f"Same {len(bank)} open-ended course questions, public inputs, 3,179-passage corpus and frozen revised agent. Gold/reference answers and rubrics are used only offline.",
         "",
         "| Model | Completed | Answered | Abstained | Errors | Missing | Model calls | HTTP 429 | Local quota blocks |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     summary = {}
-    for key in MODELS:
+    for key in model_keys:
         rows = read_results(out / key / "runs.jsonl")
         # Include missing outcomes in the dataset denominator even if no row exists yet.
         stats = (
@@ -519,7 +539,8 @@ def report(out):
         "",
         "These are answer-delivery counts, not independently graded correctness. Required-answer-unit coverage, unsupported claims and prohibited claims remain unrated. Each model folder contains raw traces and a blinded rating sheet/key for independent assessment. Reviewer acceptance is not an independent accuracy score.",
         "",
-        "Course-only disables web and the calculator under the existing tool-availability setting. Each provider retained one worker, its shared rolling admission state and at most three transport attempts per logical call. Wall times include client pacing and are not isolated inference-speed measurements.",
+        "Course-only disables web. "
+        f"Calculator enabled: {manifest.get('agent_config', {}).get('calculator_enabled', False)}. Each provider retained one worker, its shared rolling admission state and at most three transport attempts per logical call. Wall times include client pacing and are not isolated inference-speed measurements.",
         "",
         "Reproduce with eval/course_dataset_run.py; see docs/agent/COURSE12.md. Runtime source hashes/archive, dataset copy and portable corpus-snapshot reference are in manifest.json. All errors, abstentions and missing cases stay in designated denominators.",
         "",
@@ -540,6 +561,13 @@ def main():
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--model-key", choices=list(MODELS))
+    parser.add_argument(
+        "--models",
+        nargs="+",
+        choices=list(MODELS),
+        default=list(DEFAULT_MODEL_KEYS),
+        help="Models to freeze during --prepare; no inference is sent by preparation",
+    )
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--report", action="store_true")
     parser.add_argument("--rebuild-corpus", action="store_true")
@@ -552,7 +580,7 @@ def main():
     if args.prepare:
         if not args.db or not args.db.is_file():
             parser.error("--prepare requires an existing --db")
-        prepare(args.out, args.dataset.resolve(), args.db.resolve())
+        prepare(args.out, args.dataset.resolve(), args.db.resolve(), args.models)
     elif args.rebuild_corpus:
         manifest = json.loads((args.out / "manifest.json").read_text())
         snapshot = ROOT / manifest["corpus_snapshot_path"]

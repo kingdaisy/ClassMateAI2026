@@ -1,0 +1,16 @@
+{
+  "kind": "historical reference; not a new run",
+  "source_commit": "9c1d1c28cd06ff6fb2ef91d52256f024948d106a",
+  "source_run": "results/dataset-runs/2026-11-22-course12",
+  "question_ids": [
+    "coe001",
+    "coe003",
+    "coe006",
+    "coe012"
+  ],
+  "source_raw_sha256": "8827ecedc5973bce579b211b25f23499f4f161a7d774ee52bd384eaf6b075e68",
+  "agent_source_identical": true,
+  "corpus_content_identical": true,
+  "new_provider_adapter_change": "Allowlisted quota-header telemetry only; identical generation settings",
+  "caveat": "Different time/provider load; historical operational timing, not a controlled same-batch model speed comparison"
+}

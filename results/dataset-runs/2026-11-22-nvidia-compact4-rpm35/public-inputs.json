@@ -1,0 +1,22 @@
+[
+  {
+    "id": "coe001",
+    "question": "During training, the gradient norm suddenly spikes and the loss jumps. Using the course material, explain what gradient clipping changes, what it preserves, and what follow-up checks should still be made.",
+    "options": {}
+  },
+  {
+    "id": "coe003",
+    "question": "For the residual connection y = x + F(x), the review slide gives dL/dy = 3 and F'(x) = -0.25. Derive dL/dx, separating the identity-path and branch-path contributions, and explain why the result is smaller than 3.",
+    "options": {}
+  },
+  {
+    "id": "coe006",
+    "question": "One result claims TabPFN-3 beats tuned and ensembled baselines with one forward pass, while another says boosted trees remain strong and deep learning catches up with larger budgets and ensembling. Explain how both observations can be true and give the course policy for a fair comparison.",
+    "options": {}
+  },
+  {
+    "id": "coe012",
+    "question": "A student points to a large attention weight and concludes that the corresponding token is the causal reason for a model's final prediction. Explain why the course says this conclusion is too strong and what attention weights do show.",
+    "options": {}
+  }
+]

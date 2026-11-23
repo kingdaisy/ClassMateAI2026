@@ -1,0 +1,9 @@
+{
+  "source_dataset_corpus_verified": true,
+  "fresh_admissions": 45,
+  "recorded_peak_rolling60_requests": 4,
+  "recorded_peak_rolling60_tokens": 14012,
+  "configured_rpm": 35,
+  "configured_tpm": 16000,
+  "shared_counters_preserved": true
+}

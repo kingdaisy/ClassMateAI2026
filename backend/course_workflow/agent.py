@@ -33,6 +33,7 @@ class AgentConfig(StrictModel):
     max_context_chars: int = Field(default=110000, ge=3000, le=300000)
     max_output_chars: int = Field(default=16000, ge=1000, le=32000)
     web_enabled: bool = True
+    calculator_enabled: bool = True
     # Retain Gia's diagnostic CLI option; examples now use the structured protocol.
     policy_format_example: bool = False
 
@@ -324,7 +325,10 @@ def run_agent_question(
                 "evidence_registry": list(registry.values()),
                 "observations": observations[-8:],
                 "recent_actions": actions[-8:],
-                "available": {"web": config.web_enabled, "calculator": config.web_enabled},
+                "available": {
+                    "web": config.web_enabled,
+                    "calculator": config.calculator_enabled,
+                },
                 "budgets": {
                     "actions_left": config.max_actions - step,
                     "model_calls_left": config.max_model_calls - len(calls),
@@ -411,12 +415,10 @@ def run_agent_question(
                         )
                         break
                 else:
-                    if not config.web_enabled and action.action in (
-                        "search_web",
-                        "read_web",
-                        "calculate",
-                    ):
-                        raise ValueError("This tool is disabled in course-only increment")
+                    if not config.web_enabled and action.action in ("search_web", "read_web"):
+                        raise ValueError("Web access is disabled")
+                    if not config.calculator_enabled and action.action == "calculate":
+                        raise ValueError("Calculator access is disabled")
                     with hard_timeout(remaining()):
                         output = tools.execute(
                             action.action, action.arguments.model_dump(exclude_none=True)

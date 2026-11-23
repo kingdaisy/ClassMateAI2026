@@ -1,0 +1,113 @@
+{
+  "created_at_utc": "2026-11-23T01:47:06.137133+00:00",
+  "dataset_path": "data/evaluation/csci566_pilot_v1/course_compact4_v1.json",
+  "dataset_name": "Course12 compact4 NVIDIA efficiency pilot",
+  "dataset_sha256": "9a432d07fa7257b07fabb7434b58d6f40859847f9e08987b8f95ddd74c7686be",
+  "public_inputs_sha256": "1cdd519fc3cfe936f7dfa53cbe5e8e80ccf8e7daefbfa5d89b6349408c848ff6",
+  "designated_ids": [
+    "coe001",
+    "coe003",
+    "coe006",
+    "coe012"
+  ],
+  "corpus_content_sha256": "3233acfee44f06fb38daf9b89dc68e2dff7fbdedd4bc3504b489f83030421db1",
+  "corpus_snapshot_path": "results/agent-2026-11-14/corpus-snapshot.jsonl.gz",
+  "corpus_snapshot_sha256": "ea75de4a6e27783b02cda53be1b2e47e49e174eed568400e10dcb581f467a5c2",
+  "parent_commit": "9c1d1c28cd06ff6fb2ef91d52256f024948d106a",
+  "runtime_provenance": "Uncommitted runtime frozen by hashes/archive before execution; committed unchanged with results.",
+  "source_sha256": {
+    "backend/course_workflow/__init__.py": "1d8e4ad6110d4a4240bcd8ac6234834ceaf676db24bf5d5e0ad56c40ee9f8463",
+    "backend/course_workflow/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "backend/course_workflow/agent.py": "87079a030506aa2e0acd78d0f9240af73de4e7991dfd65dc543ff054b4769d3c",
+    "backend/course_workflow/agent_cli.py": "0dd7641cac94be79d58fae6fec7c0806262f1f02902b492755aab01e12132930",
+    "backend/course_workflow/agent_tools.py": "cd5ac3e813c499f887b6c62604e621f43faf0409c5618fa4e04770e7d3c41f64",
+    "backend/course_workflow/api.py": "5cdf74c66e148b0f409eafbb20faf7141f8d505ec43e77563c7d26eb87e6f57e",
+    "backend/course_workflow/cli.py": "23e734c009943d6c7d5af30369611ef5766d9660c9843232eb7aae91b81b169d",
+    "backend/course_workflow/evaluation.py": "96bf325b19bbd75cf35841b5d6a8df7d10f83ec2d0f19a8e86b2f3782faadc79",
+    "backend/course_workflow/fixtures.py": "6702a9509e8eeb90a4c99a57a8e497ad626edb197d2a017d5ef7481993d5b741",
+    "backend/course_workflow/interfaces.py": "6558cb2c1459474e5543d8ac5444492ef762d824a8c14d1c54f2431f96b70055",
+    "backend/course_workflow/models.py": "a875a5254360096ecbb12cc72323418367fdf29660a7856c04fdf51b874133ed",
+    "backend/course_workflow/offline_model.py": "93eaea07789a58c6ea585d8697535354fdf32bd09ec4fe6d0ef60388ecb6d18b",
+    "backend/course_workflow/openai_model.py": "b5df692c88851147999806f10fb71ec89f19e3bc160bd5defa1261b87f0cdd81",
+    "backend/course_workflow/prompts.py": "f603ae65e1c212572997a2820fd88d5716bda37be8a378d3a2eb8a16b71994a7",
+    "backend/course_workflow/rate_limits.py": "e06098b97c86a12558013b0182aec9fcd8ec2b5276c328f5aae90ba4fcc44183",
+    "backend/course_workflow/recording.py": "23bc4b64bbd65b81669103c5d9b61f9cf76e418f17f43182298048b0965662c7",
+    "backend/course_workflow/schemas.py": "027272c6eb590eef7e2f7e5cae8536c82a29d6b19ddb1c1376a6431791b5ed5f",
+    "backend/course_workflow/terminal.py": "c80670d8f0636a6aa7a73b46ab5da7f8485e6e3638080d4cf659b64d52cff331",
+    "backend/course_workflow/workflow.py": "c69d2bca62d7223d0cb02e59dd847861f6fe764ca2714e8b6beca6c7b961b9a4",
+    "corpus/__init__.py": "1863840954bf5f417ee1efbf8b83633fb43488c7ed8d8b91efc4d50169e49ef2",
+    "corpus/__main__.py": "eb42fc602b52bf9edb865d830041cd1f0820ee23927fa37b6b3edc71fde866db",
+    "corpus/chunking.py": "ad4d2ea00baf8a27e99abfebc7877456ccb2f04e9aeae79a5b1d82ebbda0f8fc",
+    "corpus/db.py": "ae9ce594d0ca5a0db40c82c4b005819fe8b953bdcdd3a865f3ff222d94f3a258",
+    "corpus/extract.py": "a65c49b1c3ca3fb0d637226d4b3bf8f9904c286d739f86d484aaf9c23f658733",
+    "corpus/ingest.py": "be9601e5a3ef056c29cee9f1edfff7117f3abf3cfa29cf215eb6384278a57546",
+    "corpus/ocr.py": "de3ef77cd7762ca7e55a954f00a65779bee3c5212c074b46275aac12b8d5a0e5",
+    "eval/adapters.py": "0d1585042fb2116833d7481513b07983bf5d5b062099a38a5c0c98ee61d201fc",
+    "eval/corpusdb_retriever.py": "b509941fc9de4deff573fe013dc273e2560d5379b1d30576d2d13d85f42a2165",
+    "eval/course_dataset_run.py": "0ff7d405667c558ffd28fecf88c689220ab7d3456440b1d1b79a4d28da1b5598",
+    "eval/datasets.py": "02ffe68801e15b31d29e77eb132aa0a1e439e714dc6f19ae0a6f5d8efb2b95e6",
+    "eval/grade_agent.py": "f463bce85b5c4b74f13983a8bb51e2b92601b83005d094e9c50aff463ac95505"
+  },
+  "agent_config": {
+    "max_actions": 12,
+    "max_model_calls": 16,
+    "max_submissions": 3,
+    "total_seconds": 3600.0,
+    "call_seconds": 300.0,
+    "max_evidence_chars": 64000,
+    "max_source_chars": 16000,
+    "max_context_chars": 110000,
+    "max_output_chars": 16000,
+    "web_enabled": false,
+    "policy_format_example": false
+  },
+  "models": {
+    "nvidia-lightning": {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "transport_timeout_ms": 30000,
+      "max_output_tokens": 4096,
+      "max_output_token_ceiling": 8192,
+      "max_service_attempts": 3,
+      "limits": {
+        "rpm": 10.0,
+        "tpm": 16000.0,
+        "rpd": 1000.0,
+        "tpd": 0.0
+      },
+      "limiter_file": "/Users/jennyhx/Desktop/CSCI 566 Project/ClassMateAI2026-agent-2026-11-14/backend/.rate-limits/nvidia.json"
+    },
+    "nvidia-bolt": {
+      "provider": "nvidia",
+      "model": "nvidia/nemotron-3.5-bolt-e4b",
+      "transport_timeout_ms": 30000,
+      "max_output_tokens": 4096,
+      "max_output_token_ceiling": 8192,
+      "max_service_attempts": 3,
+      "limits": {
+        "rpm": 10.0,
+        "tpm": 16000.0,
+        "rpd": 1000.0,
+        "tpd": 0.0
+      },
+      "limiter_file": "/Users/jennyhx/Desktop/CSCI 566 Project/ClassMateAI2026-agent-2026-11-14/backend/.rate-limits/nvidia.json"
+    },
+    "nvidia-minimax-flash": {
+      "provider": "nvidia",
+      "model": "minimaxai/minimax-m3.1-flash",
+      "transport_timeout_ms": 30000,
+      "max_output_tokens": 4096,
+      "max_output_token_ceiling": 8192,
+      "max_service_attempts": 3,
+      "limits": {
+        "rpm": 10.0,
+        "tpm": 16000.0,
+        "rpd": 1000.0,
+        "tpd": 0.0
+      },
+      "limiter_file": "/Users/jennyhx/Desktop/CSCI 566 Project/ClassMateAI2026-agent-2026-11-14/backend/.rate-limits/nvidia.json"
+    }
+  },
+  "course_only": true,
+  "semantic_scoring": "unrated; requires independent blinded/manual assessment"
+}

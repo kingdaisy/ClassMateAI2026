@@ -1,0 +1,186 @@
+{
+  "dataset_name": "MiniMax category sample",
+  "questions": [
+    {
+      "question_id": "coe003",
+      "category": "reasoning_application",
+      "subtype": "gradient_calculation",
+      "question_text": "For the residual connection y = x + F(x), the review slide gives dL/dy = 3 and F'(x) = -0.25. Derive dL/dx, separating the identity-path and branch-path contributions, and explain why the result is smaller than 3.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The identity path contributes 3 times 1, which is 3. The branch contributes 3 times -0.25, which is -0.75. Therefore dL/dx = 3 - 0.75 = 2.25. It is smaller than 3 because the negative branch contribution partially cancels the identity-path contribution.",
+      "required_answer_units": [
+        "Compute the identity contribution as 3.",
+        "Compute the branch contribution as -0.75.",
+        "Give dL/dx = 2.25.",
+        "Explain the reduction as partial cancellation by the branch path."
+      ],
+      "prohibited_claims": [
+        "Multiply the identity and branch gradients instead of adding path contributions.",
+        "Claim the residual branch increases the gradient in this numerical example."
+      ],
+      "gold_rationale": "The review slide provides all values and emphasizes summing the two paths.",
+      "split": "pilot",
+      "status": "draft",
+      "options": {},
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-midterm-review-250p (1).pdf::p109::s108::c0",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 109,
+          "chunk_index": 0,
+          "text": "For y = x + F(x), the gradient is the sum of identity and branch paths. Identity: 3 times 1 = 3. Branch: 3 times -0.25 = -0.75. dL/dx = 2.25.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": [],
+      "id": "coe003",
+      "q": "For the residual connection y = x + F(x), the review slide gives dL/dy = 3 and F'(x) = -0.25. Derive dL/dx, separating the identity-path and branch-path contributions, and explain why the result is smaller than 3.",
+      "sample_category": "course_openended",
+      "original_dataset": "data/evaluation/csci566_pilot_v1/course_openended_v2.json"
+    },
+    {
+      "id": "1.1",
+      "q": "You try four learning rates for a model. Which protocol gives a trustworthy final number?",
+      "options": {
+        "A": "Fit on training, choose the learning rate and checkpoint on validation, then evaluate that choice once on test",
+        "B": "Compute normalization statistics on all data including test, then tune on validation",
+        "C": "Add the test set to training, choose on validation, and report validation accuracy",
+        "D": "Keep the learning rate with the best test accuracy and report that test accuracy"
+      },
+      "answer": "A",
+      "gold": [
+        8,
+        9
+      ],
+      "gold_file": "F26-midterm-review-250p.pdf",
+      "inSlides": true,
+      "sample_category": "practice_mcq",
+      "original_dataset": "eval/permuted_bank.json"
+    },
+    {
+      "id": "M1",
+      "q": "After training a neural network, you observe a large gap between the training accuracy (100%) and the test accuracy (46%). Which of the following methods is least common to reduce this gap?",
+      "options": {
+        "A": "L2 regularization",
+        "B": "Replace Tanh by Sigmoid activation",
+        "C": "Reduce the size of the neural networks",
+        "D": "Adding batch normalization"
+      },
+      "answer": "B",
+      "type": "mc",
+      "sample_category": "midterm",
+      "original_dataset": "eval/midterm.json"
+    },
+    {
+      "question_id": "a002",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "Gradient descent uses w <- w - eta * dL/dw. If dL/dw is negative, what happens to w?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "C",
+      "gold_rationale": "Subtracting a negative gradient increases w; locally, raising w lowers the loss.",
+      "split": "pilot",
+      "status": "draft",
+      "options": {
+        "A": "w decreases because a negative slope means raising w raises loss.",
+        "B": "w stays unchanged because a negative slope signals a minimum.",
+        "C": "w increases because raising w lowers loss locally.",
+        "D": "The learning rate flips sign so the step follows the gradient."
+      },
+      "gold_evidence": [
+        {
+          "passage_id": "midterm_review_p114_c01",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 114,
+          "chunk_index": 1,
+          "text": "Check: Reading the Sign of a Gradient\nGradient descent uses a positive learning rate η and the update w ←w − η·(dL/dw). \nFor one weight w, backpropagation reports dL/dw < 0. What does the update do to \nw?\nADecreases w, because a negative slope means raising w raises the loss locally.\nBLeaves w unchanged, because a negative slope signals a minimum.\nCIncreases w, because raising w lowers the loss locally.\nDFlips the sign of η, so the step follows the gradient direction.\nReview 114 / 250",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": [],
+      "id": "a002",
+      "q": "Gradient descent uses w <- w - eta * dL/dw. If dL/dw is negative, what happens to w?",
+      "sample_category": "mixed_benchmark_course",
+      "original_dataset": "data/evaluation/csci566_pilot_v1/benchmark.json"
+    },
+    {
+      "question_id": "we002",
+      "category": "framework_documentation",
+      "subtype": "loss_api_semantics",
+      "question_text": "My classification code sometimes passes integer labels and sometimes passes soft target distributions to CrossEntropyLoss. What target representations does the PyTorch API support, and how should each target shape relate to the logits?",
+      "answer_format": "open_ended",
+      "source_mode": "web_search",
+      "expected_behavior": "answer",
+      "course_insufficiency": "The slides explain logits and softmax conceptually but do not provide the torch.nn.CrossEntropyLoss target-type and tensor-shape API semantics.",
+      "gold_answer": "CrossEntropyLoss accepts either class-index targets or class-probability targets. For input logits shaped (N, C) or (N, C, d1, ..., dK), class-index targets omit the C dimension and contain integer class labels in [0, C). Probability targets have the same shape as the input and contain a probability distribution over C classes for each example or spatial position.",
+      "required_answer_units": [
+        "Identify class-index targets and class-probability targets.",
+        "State that input logits have a class dimension C.",
+        "State that index targets omit the C dimension and use integer class labels.",
+        "State that probability targets have the same shape as the input logits and distribute mass over classes."
+      ],
+      "prohibited_claims": [
+        "Class-index targets have the same class dimension as input logits.",
+        "Probability targets consist only of integer class IDs."
+      ],
+      "gold_rationale": "The question requires a framework-specific distinction not specified in the course material.",
+      "split": "pilot",
+      "status": "draft",
+      "options": {},
+      "gold_evidence": [],
+      "web_sources": [
+        {
+          "source_title": "PyTorch torch.nn.CrossEntropyLoss documentation",
+          "url": "https://pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html",
+          "source_type": "official_documentation"
+        }
+      ],
+      "id": "we002",
+      "q": "My classification code sometimes passes integer labels and sometimes passes soft target distributions to CrossEntropyLoss. What target representations does the PyTorch API support, and how should each target shape relate to the logits?",
+      "sample_category": "web_required",
+      "original_dataset": "data/evaluation/csci566_pilot_v1/web_search_openended_v1.json"
+    },
+    {
+      "id": "Q05",
+      "question": "Apply the CNN deck's convolution formulas to a 7x7x3 input with eight 3x3 filters, stride 1, and padding 1. What is the output shape, and how many trainable parameters are there including biases?",
+      "corpus_id": "csci566_six_decks_8029ab4169b0",
+      "split": "development",
+      "q": "Apply the CNN deck's convolution formulas to a 7x7x3 input with eight 3x3 filters, stride 1, and padding 1. What is the output shape, and how many trainable parameters are there including biases?",
+      "options": {},
+      "sample_category": "course_path_dev_arithmetic",
+      "original_dataset": "data/evaluation/course_path_dev_v1/questions.jsonl"
+    },
+    {
+      "id": "Q16",
+      "question": "What is the exact current Zoom meeting URL for instructor office hours? Answer using only the supplied slides.",
+      "corpus_id": "csci566_six_decks_8029ab4169b0",
+      "split": "development",
+      "q": "What is the exact current Zoom meeting URL for instructor office hours? Answer using only the supplied slides.",
+      "options": {},
+      "sample_category": "course_path_dev_abstention",
+      "original_dataset": "data/evaluation/course_path_dev_v1/questions.jsonl"
+    },
+    {
+      "id": "x2",
+      "topic": "GAN",
+      "inSlides": false,
+      "gold": [],
+      "q": "A GAN generator keeps producing only a few nearly identical outputs regardless of the input noise. This failure is called:",
+      "options": {
+        "A": "Vanishing gradients",
+        "B": "Overfitting",
+        "C": "Mode collapse",
+        "D": "Posterior collapse"
+      },
+      "answer": "C",
+      "sample_category": "out_of_slides",
+      "original_dataset": "eval/extra_out_of_slides.json"
+    }
+  ]
+}

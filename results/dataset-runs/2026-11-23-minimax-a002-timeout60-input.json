@@ -1,0 +1,40 @@
+{
+  "dataset_name": "MiniMax a002 60-second timeout rerun",
+  "questions": [
+    {
+      "question_id": "a002",
+      "category": "assessment_question",
+      "subtype": "multiple_choice",
+      "question_text": "Gradient descent uses w <- w - eta * dL/dw. If dL/dw is negative, what happens to w?",
+      "answer_format": "multiple_choice",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "C",
+      "gold_rationale": "Subtracting a negative gradient increases w; locally, raising w lowers the loss.",
+      "split": "pilot",
+      "status": "draft",
+      "options": {
+        "A": "w decreases because a negative slope means raising w raises loss.",
+        "B": "w stays unchanged because a negative slope signals a minimum.",
+        "C": "w increases because raising w lowers loss locally.",
+        "D": "The learning rate flips sign so the step follows the gradient."
+      },
+      "gold_evidence": [
+        {
+          "passage_id": "midterm_review_p114_c01",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 114,
+          "chunk_index": 1,
+          "text": "Check: Reading the Sign of a Gradient\nGradient descent uses a positive learning rate \u03b7 and the update w \u2190w \u2212 \u03b7\u00b7(dL/dw). \nFor one weight w, backpropagation reports dL/dw < 0. What does the update do to \nw?\nADecreases w, because a negative slope means raising w raises the loss locally.\nBLeaves w unchanged, because a negative slope signals a minimum.\nCIncreases w, because raising w lowers the loss locally.\nDFlips the sign of \u03b7, so the step follows the gradient direction.\nReview 114 / 250",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": [],
+      "id": "a002",
+      "q": "Gradient descent uses w <- w - eta * dL/dw. If dL/dw is negative, what happens to w?",
+      "sample_category": "mixed_benchmark_course",
+      "original_dataset": "data/evaluation/csci566_pilot_v1/benchmark.json"
+    }
+  ]
+}

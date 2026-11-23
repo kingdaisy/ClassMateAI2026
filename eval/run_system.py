@@ -46,7 +46,7 @@ def load_backend(args):
     for p in (root, root / "backend"):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
-    from course_workflow.models import GeminiModel, load_local_env
+    from course_workflow.models import create_model, load_local_env
     from course_workflow.workflow import run_course_question
 
     if args.system == "agent":
@@ -58,6 +58,7 @@ def load_backend(args):
             run_agent_question,
             config=AgentConfig(
                 web_enabled=not args.course_only,
+                calculator_enabled=args.calculator,
                 policy_format_example=args.policy_format_example,
                 max_actions=args.max_actions,
                 max_model_calls=args.max_model_calls,
@@ -75,16 +76,15 @@ def load_backend(args):
             "model=fake: scripted offline stand-in, not a measurement.",
             file=sys.stderr,
         )
-    elif args.provider == "openai":
-        from course_workflow.openai_model import OpenAIModel
-
-        model = OpenAIModel(args.model, base_url=args.base_url)
-        model.timeout_ms = 30000
-        model.max_service_attempts = 1
     else:
-        model = GeminiModel(args.model) if args.model else GeminiModel()
-        model.timeout_ms = 30000
-        model.max_service_attempts = 1
+        provider_options = (
+            {"base_url": args.base_url, "inline_schema": args.schema_transport == "inline"}
+            if args.provider == "openai"
+            else {}
+        )
+        model = create_model(args.provider, args.model, timeout_ms=60000, **provider_options)
+        if args.provider != "nvidia":
+            model.max_service_attempts = 1
     if args.retriever == "corpusdb":
         sys.path.insert(0, str(HERE))
         from corpusdb_retriever import CorpusDBRetriever
@@ -170,7 +170,8 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--condition", default="slide-only")
     ap.add_argument("--system", choices=["baseline", "agent"], default="baseline")
-    ap.add_argument("--course-only", action="store_true")
+    ap.add_argument("--course-only", action="store_true", help="disable agent web access")
+    ap.add_argument("--calculator", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument(
         "--policy-format-example",
         action="store_true",
@@ -189,7 +190,7 @@ def main():
     ap.add_argument("--repo-root", default=".")
     ap.add_argument(
         "--provider",
-        choices=("gemini", "openai"),
+        choices=("gemini", "nvidia", "openai"),
         default="gemini",
         help="which live model service to drive the agent with",
     )
@@ -203,6 +204,12 @@ def main():
         default=None,
         help='model id for the chosen provider, or "fake" for the offline '
         "stand-in (not a measurement)",
+    )
+    ap.add_argument(
+        "--schema-transport",
+        choices=("strict", "inline"),
+        default="strict",
+        help="OpenAI schema transport: prefer strict, or force the inline schema",
     )
     ap.add_argument("--retrieval-limit", type=int, default=8)
     ap.add_argument("--limit", type=int)

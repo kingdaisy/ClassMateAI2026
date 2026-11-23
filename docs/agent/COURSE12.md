@@ -1,5 +1,9 @@
 # Revised course agent: course12 comparison
 
+For the current Gemini/MiniMax evaluation pair, limits and dataset queue, see
+[the final-project testing plan](FINAL_PROJECT_TESTING_PLAN.md). The results below
+remain the historical Gemini/Super comparison.
+
 This branch extends Gia's `gia/eval-mixed-path-and-routing` at `5c026bd`, preserving her
 routing/mixed-path scoring, OpenAI-compatible adapter, offline floor and diagnostic files.
 It adds deterministic submission rendering, explicit reviewer states, rate-limited provider
@@ -32,7 +36,8 @@ The model IDs are `gemini-3.5-flash-lite` and
 `nvidia/nemotron-3.5-super-vl-120b-a12b`. Questions are the 12 open-ended course cases
 `coe001`–`coe012` from `data/evaluation/csci566_pilot_v1/course_openended_v2.json`.
 Both use the same 3,179-passage course corpus and revised full agent. Web is disabled;
-the existing course-only configuration also disables the calculator.
+this archived run also disabled the calculator. New course-only runs enable the
+local calculator independently of web access.
 
 Answer delivery, abstention, errors, reviewer/format failures, requests and resource use are
 measured automatically. Answer-unit coverage and unsupported/prohibited claims remain
@@ -86,7 +91,7 @@ For an intentional **new** experiment, select a new output directory:
 python eval/course_dataset_run.py --out results/dataset-runs/course12-repeat \
   --prepare --db results/dataset-runs/2026-11-22-course12/corpus.db
 python eval/course_dataset_run.py --out results/dataset-runs/course12-repeat --model-key gemini35
-python eval/course_dataset_run.py --out results/dataset-runs/course12-repeat --model-key nvidia-super
+python eval/course_dataset_run.py --out results/dataset-runs/course12-repeat --model-key nvidia-minimax-flash
 python eval/course_dataset_run.py --out results/dataset-runs/course12-repeat --report
 ```
 

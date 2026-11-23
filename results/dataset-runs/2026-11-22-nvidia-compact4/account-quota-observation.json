@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-11-23T01:51:40.468731+00:00",
+  "source": "Logged-in NVIDIA Build profile menu and rate-limit details popover",
+  "displayed_badge": "Your API Rate Limit Up to 40 rpm",
+  "displayed_rpm_upper_bound": 40,
+  "scope": "Account/profile display observed on each model page; not a guaranteed per-model throughput allocation",
+  "detail_text": "Maximum API requests accepted in a given timeframe. Rate limits may vary by model and traffic from other users may cause throttling.",
+  "tpm_limit_displayed": null,
+  "observed_on_models": {
+    "nvidia-lightning": "https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b/playground",
+    "nvidia-bolt": "https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b",
+    "nvidia-minimax-flash": "https://build.nvidia.com/minimaxai/minimax-m3.1-flash"
+  },
+  "pilot_local_limits": {
+    "rpm": 10,
+    "tpm": 16000,
+    "rpd": 1000
+  },
+  "settings_changed": false
+}

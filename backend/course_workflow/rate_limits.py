@@ -69,7 +69,7 @@ class RequestLimiter:
         defaults = {
             "gemini": (10, 250000, 1000, 0),
             "groq": (20, 6000, 500, 100000),
-            "nvidia": (10, 16000, 1000, 0),
+            "nvidia": (35, 64000, 1000, 0),
         }[provider]
         values = []
         for name, default in zip(("RPM", "TPM", "RPD", "TPD"), defaults, strict=True):

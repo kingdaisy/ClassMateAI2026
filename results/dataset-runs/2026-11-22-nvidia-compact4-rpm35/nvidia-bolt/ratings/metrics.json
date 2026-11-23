@@ -1,0 +1,32 @@
+{
+  "nvidia-bolt": {
+    "designated": 4,
+    "expected_status_labeled_n": 4,
+    "expected_status_match_all": 2,
+    "attempted": 4,
+    "missing": 0,
+    "answered": 2,
+    "abstained": 0,
+    "errors": 2,
+    "mcq_n": 0,
+    "mcq_correct": 0,
+    "gold_evidence_n": 4,
+    "citation_alias_hit": 2,
+    "accumulated_evidence_alias_hit": 4,
+    "initial_search_alias_hit": 3,
+    "recovery_opportunities": 1,
+    "recovered": 1,
+    "accumulated_gold_page_recall_alias_sum": 4.0,
+    "cited_gold_page_recall_alias_sum": 2.0,
+    "llm_calls": 30,
+    "tool_calls": 22,
+    "latency_ms_total": 804048.0040000001,
+    "answer_coverage_all": 0.5,
+    "mcq_accuracy_all": null,
+    "accumulated_gold_page_recall_alias_mean": 1.0,
+    "cited_gold_page_recall_alias_mean": 0.5,
+    "semantic_required_unit_coverage": null,
+    "unsupported_or_prohibited_claims": null,
+    "semantic_validation": "unrated; requires blinded human review"
+  }
+}

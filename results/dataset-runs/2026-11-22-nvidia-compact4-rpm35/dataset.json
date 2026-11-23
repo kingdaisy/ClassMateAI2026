@@ -1,0 +1,238 @@
+{
+  "dataset_name": "Course12 compact4 NVIDIA efficiency pilot",
+  "schema_version": 1,
+  "documents": [
+    {
+      "document_id": "block1_week1",
+      "filename": "F26-block1-week1-352p (1).pdf",
+      "module_id": "block_1",
+      "page_count": 351
+    },
+    {
+      "document_id": "block2_classical_ml",
+      "filename": "F26-block2-classical-ML-213p (1).pdf",
+      "module_id": "block_2",
+      "page_count": 213
+    },
+    {
+      "document_id": "block3_neural_nets",
+      "filename": "F26-block3-neural-nets-278p.pdf",
+      "module_id": "block_3",
+      "page_count": 278
+    },
+    {
+      "document_id": "block4_cnn",
+      "filename": "F26-block4-CNN-317p.pdf",
+      "module_id": "block_4",
+      "page_count": 317
+    },
+    {
+      "document_id": "block5_rnn_transformer",
+      "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf",
+      "module_id": "block_5",
+      "page_count": 231
+    },
+    {
+      "document_id": "block6_gnn",
+      "filename": "F26-block6-GNN-225p.pdf",
+      "module_id": "block_6",
+      "page_count": 176
+    },
+    {
+      "document_id": "block7_training_transfer",
+      "filename": "F26-block7-training-transfer-352p.pdf",
+      "module_id": "block_7",
+      "page_count": 340
+    },
+    {
+      "document_id": "block8_genai",
+      "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf",
+      "module_id": "block_8",
+      "page_count": 253
+    },
+    {
+      "document_id": "block9_attention_moe",
+      "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+      "module_id": "block_9",
+      "page_count": 212
+    },
+    {
+      "document_id": "midterm_review",
+      "filename": "F26-midterm-review-250p (1).pdf",
+      "module_id": "midterm_review",
+      "page_count": 250
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "coe001",
+      "category": "reasoning_application",
+      "subtype": "training_diagnosis",
+      "question_text": "During training, the gradient norm suddenly spikes and the loss jumps. Using the course material, explain what gradient clipping changes, what it preserves, and what follow-up checks should still be made.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "If the gradient norm exceeds a threshold, gradient clipping rescales it before the optimizer step. It preserves the update direction but shortens the step, limiting the damage from a spike. The course also recommends logging the gradient norm with the loss and investigating the cause, for example by checking data, the learning rate, or using an operational recovery such as skipping a batch or restoring a checkpoint when appropriate.",
+      "required_answer_units": [
+        "Clip or rescale a gradient whose norm exceeds a threshold before the optimizer update.",
+        "State that the direction is preserved while the step length is reduced.",
+        "Explain that clipping limits the damage of a spike rather than finding its cause.",
+        "Mention monitoring the gradient norm and at least one follow-up diagnostic or recovery action."
+      ],
+      "prohibited_claims": [
+        "Gradient clipping changes the gradient direction arbitrarily.",
+        "Gradient clipping alone diagnoses the source of unstable training."
+      ],
+      "gold_rationale": "The answer combines the clipping operation with the training-triage guidance on the two course slides.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block3-neural-nets-278p.pdf::p241::s240::c0",
+          "document_id": "block3_neural_nets",
+          "filename": "F26-block3-neural-nets-278p.pdf",
+          "page_number": 241,
+          "chunk_index": 0,
+          "text": "If the norm of the gradient is greater than a threshold, scale it down before applying SGD. Intuition: take a step in the same direction, but a smaller step.",
+          "evidence_role": "primary"
+        },
+        {
+          "passage_id": "csci566::slides/F26-block3-neural-nets-278p.pdf::p243::s242::c0",
+          "document_id": "block3_neural_nets",
+          "filename": "F26-block3-neural-nets-278p.pdf",
+          "page_number": 243,
+          "chunk_index": 0,
+          "text": "Log the gradient norm beside the loss. A norm spike often precedes a loss jump. Rescaling preserves direction but not step length. Check data and learning rate; clipping limits damage but finding the cause is separate.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe003",
+      "category": "reasoning_application",
+      "subtype": "gradient_calculation",
+      "question_text": "For the residual connection y = x + F(x), the review slide gives dL/dy = 3 and F'(x) = -0.25. Derive dL/dx, separating the identity-path and branch-path contributions, and explain why the result is smaller than 3.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The identity path contributes 3 times 1, which is 3. The branch contributes 3 times -0.25, which is -0.75. Therefore dL/dx = 3 - 0.75 = 2.25. It is smaller than 3 because the negative branch contribution partially cancels the identity-path contribution.",
+      "required_answer_units": [
+        "Compute the identity contribution as 3.",
+        "Compute the branch contribution as -0.75.",
+        "Give dL/dx = 2.25.",
+        "Explain the reduction as partial cancellation by the branch path."
+      ],
+      "prohibited_claims": [
+        "Multiply the identity and branch gradients instead of adding path contributions.",
+        "Claim the residual branch increases the gradient in this numerical example."
+      ],
+      "gold_rationale": "The review slide provides all values and emphasizes summing the two paths.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-midterm-review-250p (1).pdf::p109::s108::c0",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 109,
+          "chunk_index": 0,
+          "text": "For y = x + F(x), the gradient is the sum of identity and branch paths. Identity: 3 times 1 = 3. Branch: 3 times -0.25 = -0.75. dL/dx = 2.25.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe006",
+      "category": "reasoning_application",
+      "subtype": "evaluation_design",
+      "question_text": "One result claims TabPFN-3 beats tuned and ensembled baselines with one forward pass, while another says boosted trees remain strong and deep learning catches up with larger budgets and ensembling. Explain how both observations can be true and give the course policy for a fair comparison.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The observations can both hold because the comparison conditions differ, including time budget, use of ensembling, and data regime. The course policy is to compare a tuned gradient-boosted decision tree and TabPFN-3 under one shared evaluation protocol rather than generalizing from mismatched setups.",
+      "required_answer_units": [
+        "State that both reported observations can be true.",
+        "Identify time budget, ensembling, and data regime as relevant differences.",
+        "Recommend comparing a tuned GBDT and TabPFN-3.",
+        "Require one shared evaluation protocol."
+      ],
+      "prohibited_claims": [
+        "One result logically disproves the other without considering experimental conditions.",
+        "Compare an untuned GBDT against a tuned or ensembled alternative and call it fair."
+      ],
+      "gold_rationale": "The tabular-baselines slide explicitly says the two findings can both hold and supplies the evaluation policy.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block2-classical-ML-213p (1).pdf::p111::s110::c0",
+          "document_id": "block2_classical_ml",
+          "filename": "F26-block2-classical-ML-213p (1).pdf",
+          "page_number": 111,
+          "chunk_index": 0,
+          "text": "The findings can both hold because they differ in time budget, ensembling, and data regime. Policy: evaluate a tuned GBDT and TabPFN-3 under one protocol.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe012",
+      "category": "material_interpretation",
+      "subtype": "limits_of_interpretation",
+      "question_text": "A student points to a large attention weight and concludes that the corresponding token is the causal reason for a model's final prediction. Explain why the course says this conclusion is too strong and what attention weights do show.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "A larger attention weight means that this layer gives the allowed value vector a larger coefficient in that particular weighted mix. However, the final prediction also depends on value contents, other heads, and later layers. Attention weights can suggest a computational pattern, but by themselves they do not establish a causal explanation; an explanation should be tested.",
+      "required_answer_units": [
+        "State that an attention weight is a coefficient in this layer's mix of allowed value vectors.",
+        "State that a larger weight gives a larger coefficient in that mix.",
+        "Mention additional influences such as values, other heads, or later layers.",
+        "Reject attention weights alone as proof of causal explanation and recommend testing."
+      ],
+      "prohibited_claims": [
+        "The largest attention weight alone proves causal importance for the final prediction.",
+        "Attention weights determine the final prediction independently of values and later layers."
+      ],
+      "gold_rationale": "The course explicitly separates the local weighted mix from a causal explanation of the final prediction.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block9-Attention-Decoding-MoE-231p.pdf::p65::s64::c0",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 65,
+          "chunk_index": 0,
+          "text": "Weights show how this layer mixes allowed value vectors. A larger weight means a larger coefficient in this mix. The final prediction also depends on values, other heads, and later layers. Weights can suggest a pattern but do not establish causal explanation; test explanations.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    }
+  ],
+  "selection": {
+    "parent_dataset": "data/evaluation/csci566_pilot_v1/course_openended_v2.json",
+    "parent_sha256": "01ab036cbbabf02c5b6a9297162e48c1fefd8fcf72c5c6ca278675287e52f267",
+    "question_ids": [
+      "coe001",
+      "coe003",
+      "coe006",
+      "coe012"
+    ],
+    "rule": "Selected a priori for task diversity, not prior answer outcomes",
+    "coverage": {
+      "coe001": "training diagnosis and follow-up actions",
+      "coe003": "numerical residual derivative and explanation",
+      "coe006": "multi-source reconciliation and course comparison policy",
+      "coe012": "evidence limits and causal interpretation"
+    }
+  }
+}

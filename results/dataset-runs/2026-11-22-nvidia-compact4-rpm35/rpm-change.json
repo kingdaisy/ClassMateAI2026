@@ -1,0 +1,15 @@
+{
+  "user_requested_rpm": 35,
+  "previous_rpm": 10,
+  "provider": "nvidia",
+  "tpm_unchanged": 16000,
+  "rolling_rpd_unchanged": 1000,
+  "shared_admission_state_preserved": true,
+  "default_model_unchanged": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "prior_run": "results/dataset-runs/2026-11-22-nvidia-compact4",
+  "prior_bolt_interruption": "coe003 partial trace and invocation history preserved; coe006/coe012 remained unattempted",
+  "new_condition": "Fresh same-four-case runs for MiniMax Flash then Bolt; no prior errors or interrupted outcomes overwritten",
+  "account_ui_observation_reference": "../2026-11-22-nvidia-compact4/account-quota-observation.json",
+  "account_ui_upper_bound_rpm": 40,
+  "account_tpm_ceiling": "not exposed in observed UI"
+}

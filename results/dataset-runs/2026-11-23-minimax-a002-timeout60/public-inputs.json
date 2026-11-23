@@ -1,0 +1,12 @@
+[
+  {
+    "id": "a002",
+    "question": "Gradient descent uses w <- w - eta * dL/dw. If dL/dw is negative, what happens to w?",
+    "options": {
+      "A": "w decreases because a negative slope means raising w raises loss.",
+      "B": "w stays unchanged because a negative slope signals a minimum.",
+      "C": "w increases because raising w lowers loss locally.",
+      "D": "The learning rate flips sign so the step follows the gradient."
+    }
+  }
+]

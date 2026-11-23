@@ -22,7 +22,8 @@ def main():
         default="live",
         help="fake drives the loop offline with a scripted stand-in; not a measurement",
     )
-    parser.add_argument("--course-only", action="store_true")
+    parser.add_argument("--course-only", action="store_true", help="disable web access")
+    parser.add_argument("--calculator", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--log-path", default="runs/agent_runs.jsonl")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
@@ -36,14 +37,14 @@ def main():
         model = ScriptedOfflineModel()
         print("model=fake: scripted offline stand-in. Not a measurement.", file=sys.stderr)
     else:
-        model = GeminiModel(args.model_id, timeout_ms=30000)
+        model = GeminiModel(args.model_id, timeout_ms=60000)
         model.max_service_attempts = 1
     result = run_agent_question(
         args.question,
         args.corpus_id,
         retriever=retriever,
         model=model,
-        config=AgentConfig(web_enabled=not args.course_only),
+        config=AgentConfig(web_enabled=not args.course_only, calculator_enabled=args.calculator),
         log_path=args.log_path,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))

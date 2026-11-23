@@ -1,0 +1,32 @@
+{
+  "nvidia-minimax-flash": {
+    "designated": 8,
+    "expected_status_labeled_n": 3,
+    "expected_status_match_all": 1,
+    "attempted": 8,
+    "missing": 0,
+    "answered": 5,
+    "abstained": 2,
+    "errors": 1,
+    "mcq_n": 4,
+    "mcq_correct": 3,
+    "gold_evidence_n": 3,
+    "citation_alias_hit": 2,
+    "accumulated_evidence_alias_hit": 3,
+    "initial_search_alias_hit": 3,
+    "recovery_opportunities": 0,
+    "recovered": 0,
+    "accumulated_gold_page_recall_alias_sum": 3.0,
+    "cited_gold_page_recall_alias_sum": 2.0,
+    "llm_calls": 37,
+    "tool_calls": 31,
+    "latency_ms_total": 788585.04,
+    "answer_coverage_all": 0.625,
+    "mcq_accuracy_all": 0.75,
+    "accumulated_gold_page_recall_alias_mean": 1.0,
+    "cited_gold_page_recall_alias_mean": 0.6666666666666666,
+    "semantic_required_unit_coverage": null,
+    "unsupported_or_prohibited_claims": null,
+    "semantic_validation": "unrated; requires blinded human review"
+  }
+}

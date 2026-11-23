@@ -1,0 +1,10 @@
+{
+  "designated": 4,
+  "completed": 2,
+  "unattempted_ids": [
+    "coe006",
+    "coe012"
+  ],
+  "stop_reason": "interrupted_by_user",
+  "finished_at_utc": "2026-11-23T02:08:04.533428+00:00"
+}
