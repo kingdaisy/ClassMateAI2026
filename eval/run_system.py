@@ -58,6 +58,7 @@ def load_backend(args):
             run_agent_question,
             config=AgentConfig(
                 web_enabled=not args.course_only,
+                policy_format_example=args.policy_format_example,
                 max_actions=args.max_actions,
                 max_model_calls=args.max_model_calls,
                 total_seconds=args.total_seconds,
@@ -170,6 +171,12 @@ def main():
     ap.add_argument("--condition", default="slide-only")
     ap.add_argument("--system", choices=["baseline", "agent"], default="baseline")
     ap.add_argument("--course-only", action="store_true")
+    ap.add_argument(
+        "--policy-format-example",
+        action="store_true",
+        help="diagnostic: append one worked submission example to the policy; "
+        "makes this a different condition from the archived runs",
+    )
     ap.add_argument("--max-actions", type=int, default=12)
     ap.add_argument("--max-model-calls", type=int, default=16)
     ap.add_argument("--total-seconds", type=float, default=180)

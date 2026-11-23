@@ -2,12 +2,16 @@
 
 The agent calls ``complete(task=..., system=..., payload=..., schema=...)`` and
 expects a ``ModelReply`` whose ``text`` is a JSON object matching ``schema``.
-Gemini gets that through ``response_json_schema``; the OpenAI chat API's strict
-structured-output mode does not accept these schemas (they carry minLength /
-maxLength, and optional fields are absent from ``required``), so this asks for
-``response_format={"type": "json_object"}`` and states the schema in the system
-message instead. agent.py validates the reply with pydantic either way, so a
-malformed object is a recoverable action error, exactly as with Gemini.
+Gemini gets that through ``response_json_schema``, with the system instruction
+carrying nothing but the policy. This sends the schema the same way, as a
+non-strict ``response_format={"type": "json_schema"}``, so that the policy text
+the model sees is identical to the one Gemini sees. That matters: the policy
+states the citation-format rules in prose, and padding it with a few thousand
+characters of JSON would make this run measure the adapter rather than the
+agent. Only if the endpoint rejects that schema does it fall back to
+``{"type": "json_object"}`` with the schema appended to the system message.
+agent.py validates the reply with pydantic either way, so a malformed object is
+a recoverable action error, exactly as with Gemini.
 
 Why this exists: the closed-book control in the evaluation is gpt-4o-mini, but
 the agent has only ever run on Gemini, so the two accuracies could not be read
@@ -67,13 +71,34 @@ class OpenAIModel:
         self.max_service_attempts = 3
         self.service_retry_delays = (1.0, 2.0)
         self.on_retry = on_retry
+        # Flips once if the endpoint refuses the schema; see complete().
+        self._inline_schema = False
 
     def complete(self, *, task, system, payload, schema):
         key = os.getenv("OPENAI_API_KEY")
         if not key or not key.strip():
             raise ConfigurationError(SETUP_MESSAGE)
 
-        body = {
+        spec = schema.model_json_schema()
+        user = {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}
+        # Preferred: the schema travels out of band, so `system` is exactly the
+        # policy, as it is for Gemini.
+        native = {
+            "model": self.model_id,
+            "temperature": 0,
+            "max_tokens": 4096,
+            "response_format": {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": schema.__name__.lower(),
+                    "schema": spec,
+                    "strict": False,
+                },
+            },
+            "messages": [{"role": "system", "content": system}, user],
+        }
+        # Fallback for endpoints that reject the schema outright.
+        inline = {
             "model": self.model_id,
             "temperature": 0,
             "max_tokens": 4096,
@@ -83,14 +108,15 @@ class OpenAIModel:
                     "role": "system",
                     "content": system
                     + _FORMAT_RULE
-                    + json.dumps(schema.model_json_schema(), ensure_ascii=False),
+                    + json.dumps(spec, ensure_ascii=False),
                 },
-                {"role": "user", "content": json.dumps(payload, ensure_ascii=False)},
+                user,
             ],
         }
+        body = inline if self._inline_schema else native
 
         attempts = []
-        for attempt in range(1, self.max_service_attempts + 1):
+        for attempt in range(1, self.max_service_attempts + 2):
             start = time.perf_counter()
             code = None
             try:
@@ -103,6 +129,20 @@ class OpenAIModel:
                         json=body,
                     )
                 code = response.status_code
+                if code == 400 and not self._inline_schema:
+                    # The endpoint will not take this schema; state it in the
+                    # prompt instead and keep going. Recorded, not silent.
+                    self._inline_schema = True
+                    attempts.append(
+                        {
+                            "attempt": attempt,
+                            "status": "schema_rejected_using_inline",
+                            "http_status": 400,
+                            "latency_ms": round((time.perf_counter() - start) * 1000, 3),
+                        }
+                    )
+                    body = inline
+                    continue
                 response.raise_for_status()
                 data = response.json()
                 text = (data["choices"][0]["message"].get("content") or "").strip()
