@@ -80,7 +80,11 @@ def load_backend(args):
     elif args.provider == "openai":
         from course_workflow.openai_model import OpenAIModel
 
-        model = OpenAIModel(args.model, base_url=args.base_url)
+        model = OpenAIModel(
+            args.model,
+            base_url=args.base_url,
+            inline_schema=args.schema_transport == "inline",
+        )
         model.timeout_ms = 30000
         model.max_service_attempts = 1
     else:
@@ -218,6 +222,17 @@ def main():
         default=None,
         help='model id for the chosen provider, or "fake" for the offline '
         "stand-in (not a measurement)",
+    )
+    ap.add_argument(
+        "--schema-transport",
+        choices=["strict", "inline"],
+        default="strict",
+        help=(
+            "openai only. strict: schema sent out of band, rewritten by _strictify "
+            "(min/max and item counts dropped). inline: schema stated in the prompt "
+            "with response_format=json_object, nothing rewritten. Use inline to test "
+            "whether strict mode itself, rather than the model, explains a result."
+        ),
     )
     ap.add_argument("--retrieval-limit", type=int, default=8)
     ap.add_argument("--limit", type=int)

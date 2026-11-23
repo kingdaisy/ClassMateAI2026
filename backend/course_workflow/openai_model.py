@@ -108,6 +108,7 @@ class OpenAIModel:
         timeout_ms: int = 45000,
         base_url: str | None = None,
         on_retry: Callable[[dict], None] | None = None,
+        inline_schema: bool = False,
     ):
         load_local_env()
         self.model_id = model_id or os.getenv("OPENAI_MODEL") or "gpt-4o-mini"
@@ -118,8 +119,11 @@ class OpenAIModel:
         self.max_service_attempts = 3
         self.service_retry_delays = (1.0, 2.0)
         self.on_retry = on_retry
-        # Flips once if the endpoint refuses the schema; see complete().
-        self._inline_schema = False
+        # Normally False and flips once if the endpoint refuses the schema; see
+        # complete(). Setting it up front forces the json_object path for the
+        # whole run, which is what isolates the transport from the model: strict
+        # mode rewrites the schema (_strictify), the inline path does not.
+        self._inline_schema = inline_schema
 
     def complete(self, *, task, system, payload, schema):
         key = os.getenv("OPENAI_API_KEY")
