@@ -4,6 +4,16 @@ A local course-question interface connected to the Part 2 Python/LangGraph
 workflow. Enter a question, inspect the answer or abstention, open source pages,
 and see the evidence decision and saved run ID.
 
+## Revised agent and course12 API comparison
+
+This branch builds on Gia's `gia/eval-mixed-path-and-routing`, retaining her evaluation
+tools and adding the fixed submission/reviewer protocol plus shared provider rate limits.
+See [the course12 comparison report](results/dataset-runs/2026-11-22-course12/report.md)
+for Gemini 3.5 Flash Lite and NVIDIA Super, and
+[the implementation/reproduction guide](docs/agent/COURSE12.md) for code, raw answers,
+request accounting and independent rating materials. Open-ended correctness remains
+unrated until independent assessment; answer delivery is reported separately.
+
 ## Run
 
 Prerequisites: Node.js/npm, Python 3.11+, and uv.

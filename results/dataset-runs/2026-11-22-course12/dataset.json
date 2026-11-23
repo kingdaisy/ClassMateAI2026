@@ -1,0 +1,499 @@
+{
+  "dataset_name": "CSCI 566 Course Open-Ended Benchmark v2",
+  "schema_version": 1,
+  "documents": [
+    {"document_id": "block1_week1", "filename": "F26-block1-week1-352p (1).pdf", "module_id": "block_1", "page_count": 351},
+    {"document_id": "block2_classical_ml", "filename": "F26-block2-classical-ML-213p (1).pdf", "module_id": "block_2", "page_count": 213},
+    {"document_id": "block3_neural_nets", "filename": "F26-block3-neural-nets-278p.pdf", "module_id": "block_3", "page_count": 278},
+    {"document_id": "block4_cnn", "filename": "F26-block4-CNN-317p.pdf", "module_id": "block_4", "page_count": 317},
+    {"document_id": "block5_rnn_transformer", "filename": "F26-block5-RNN-LSTM-Transformer-231p.pdf", "module_id": "block_5", "page_count": 231},
+    {"document_id": "block6_gnn", "filename": "F26-block6-GNN-225p.pdf", "module_id": "block_6", "page_count": 176},
+    {"document_id": "block7_training_transfer", "filename": "F26-block7-training-transfer-352p.pdf", "module_id": "block_7", "page_count": 340},
+    {"document_id": "block8_genai", "filename": "F26-block8-GenAI-GAN-VAE-344p.pdf", "module_id": "block_8", "page_count": 253},
+    {"document_id": "block9_attention_moe", "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf", "module_id": "block_9", "page_count": 212},
+    {"document_id": "midterm_review", "filename": "F26-midterm-review-250p (1).pdf", "module_id": "midterm_review", "page_count": 250}
+  ],
+  "questions": [
+    {
+      "question_id": "coe001",
+      "category": "reasoning_application",
+      "subtype": "training_diagnosis",
+      "question_text": "During training, the gradient norm suddenly spikes and the loss jumps. Using the course material, explain what gradient clipping changes, what it preserves, and what follow-up checks should still be made.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "If the gradient norm exceeds a threshold, gradient clipping rescales it before the optimizer step. It preserves the update direction but shortens the step, limiting the damage from a spike. The course also recommends logging the gradient norm with the loss and investigating the cause, for example by checking data, the learning rate, or using an operational recovery such as skipping a batch or restoring a checkpoint when appropriate.",
+      "required_answer_units": [
+        "Clip or rescale a gradient whose norm exceeds a threshold before the optimizer update.",
+        "State that the direction is preserved while the step length is reduced.",
+        "Explain that clipping limits the damage of a spike rather than finding its cause.",
+        "Mention monitoring the gradient norm and at least one follow-up diagnostic or recovery action."
+      ],
+      "prohibited_claims": [
+        "Gradient clipping changes the gradient direction arbitrarily.",
+        "Gradient clipping alone diagnoses the source of unstable training."
+      ],
+      "gold_rationale": "The answer combines the clipping operation with the training-triage guidance on the two course slides.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block3-neural-nets-278p.pdf::p241::s240::c0",
+          "document_id": "block3_neural_nets",
+          "filename": "F26-block3-neural-nets-278p.pdf",
+          "page_number": 241,
+          "chunk_index": 0,
+          "text": "If the norm of the gradient is greater than a threshold, scale it down before applying SGD. Intuition: take a step in the same direction, but a smaller step.",
+          "evidence_role": "primary"
+        },
+        {
+          "passage_id": "csci566::slides/F26-block3-neural-nets-278p.pdf::p243::s242::c0",
+          "document_id": "block3_neural_nets",
+          "filename": "F26-block3-neural-nets-278p.pdf",
+          "page_number": 243,
+          "chunk_index": 0,
+          "text": "Log the gradient norm beside the loss. A norm spike often precedes a loss jump. Rescaling preserves direction but not step length. Check data and learning rate; clipping limits damage but finding the cause is separate.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe002",
+      "category": "concept_understanding",
+      "subtype": "parameter_efficient_adaptation",
+      "question_text": "A pretrained matrix W is frozen and the layer Wx is replaced by (W + BA)x, where A and B are small trainable matrices. Explain which parameters receive updates, why backpropagation can still run through the frozen base, and which memory cost the course says may remain large.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "W remains frozen and receives no update; only A and B are trained. Backpropagation still follows paths from the loss to A and B through intervening frozen layers, even though W itself is not updated. Fewer trainable weights reduce optimizer-state memory, but activation memory can remain large.",
+      "required_answer_units": [
+        "State that W is frozen and A and B are trainable.",
+        "Explain that gradients can flow through frozen layers to reach A and B.",
+        "Distinguish no parameter update to W from no backpropagation at all.",
+        "State that optimizer-state memory decreases while activation memory can remain large."
+      ],
+      "prohibited_claims": [
+        "W is updated together with A and B.",
+        "Freezing W prevents gradients from reaching A and B.",
+        "Freezing the base necessarily makes activation memory small."
+      ],
+      "gold_rationale": "This is the frozen-base adapter mechanism presented in the neural-network slides.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block3-neural-nets-278p.pdf::p223::s222::c0",
+          "document_id": "block3_neural_nets",
+          "filename": "F26-block3-neural-nets-278p.pdf",
+          "page_number": 223,
+          "chunk_index": 0,
+          "text": "Freeze W; replace Wx with (W + BA)x, where only A and B are trained. Backprop follows paths from loss to A and B through frozen layers. Fewer trainable weights shrink optimizer state, but activation memory can stay large.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe003",
+      "category": "reasoning_application",
+      "subtype": "gradient_calculation",
+      "question_text": "For the residual connection y = x + F(x), the review slide gives dL/dy = 3 and F'(x) = -0.25. Derive dL/dx, separating the identity-path and branch-path contributions, and explain why the result is smaller than 3.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The identity path contributes 3 times 1, which is 3. The branch contributes 3 times -0.25, which is -0.75. Therefore dL/dx = 3 - 0.75 = 2.25. It is smaller than 3 because the negative branch contribution partially cancels the identity-path contribution.",
+      "required_answer_units": [
+        "Compute the identity contribution as 3.",
+        "Compute the branch contribution as -0.75.",
+        "Give dL/dx = 2.25.",
+        "Explain the reduction as partial cancellation by the branch path."
+      ],
+      "prohibited_claims": [
+        "Multiply the identity and branch gradients instead of adding path contributions.",
+        "Claim the residual branch increases the gradient in this numerical example."
+      ],
+      "gold_rationale": "The review slide provides all values and emphasizes summing the two paths.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-midterm-review-250p (1).pdf::p109::s108::c0",
+          "document_id": "midterm_review",
+          "filename": "F26-midterm-review-250p (1).pdf",
+          "page_number": 109,
+          "chunk_index": 0,
+          "text": "For y = x + F(x), the gradient is the sum of identity and branch paths. Identity: 3 times 1 = 3. Branch: 3 times -0.25 = -0.75. dL/dx = 2.25.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe004",
+      "category": "material_synthesis",
+      "subtype": "contrastive_learning",
+      "question_text": "Explain how the CLIP contrastive-learning illustration trains an image-text representation. Describe what happens to correct and incorrect image-text pairs and what geometry this creates in the embedding space.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "CLIP processes a batch of image-text pairs and learns to associate each correct image with its matching text while pushing incorrect pairings apart. This reduces distance for correct pairs and increases distance for incorrect pairs, producing a joint embedding space in which matching images and text are closer.",
+      "required_answer_units": [
+        "Use a batch of image-text pairs.",
+        "Bring correct pairs closer or associate them.",
+        "Push incorrect pairs apart or increase their distance.",
+        "Describe the resulting joint image-text embedding space."
+      ],
+      "prohibited_claims": [
+        "All image-text pairs are trained to have the same embedding.",
+        "Incorrect pairs are brought closer than correct pairs."
+      ],
+      "gold_rationale": "The two slides separately state the correct-versus-incorrect pairing objective and the joint-embedding consequence.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block4-CNN-317p.pdf::p241::s240::c0",
+          "document_id": "block4_cnn",
+          "filename": "F26-block4-CNN-317p.pdf",
+          "page_number": 241,
+          "chunk_index": 0,
+          "text": "CLIP sees a batch of image-text pairs and learns to associate a correct image with corresponding text while pushing apart incorrect matches.",
+          "evidence_role": "primary"
+        },
+        {
+          "passage_id": "csci566::slides/F26-block4-CNN-317p.pdf::p243::s242::c0",
+          "document_id": "block4_cnn",
+          "filename": "F26-block4-CNN-317p.pdf",
+          "page_number": 243,
+          "chunk_index": 0,
+          "text": "Contrastive learning creates a joint embedding space where images and text that describe them are closer; correct-pair distance decreases while incorrect-pair distance increases.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe005",
+      "category": "material_interpretation",
+      "subtype": "method_comparison",
+      "question_text": "A tabular-data project compares XGBoost, LightGBM, and CatBoost. According to the course slide, explain one distinguishing engineering or modeling choice for each system and why treating an untuned run as a baseline is inadequate.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "All three belong to the gradient-boosting family but differ in engineering and defaults. XGBoost uses a regularized objective with a second-order loss approximation. LightGBM uses histogram-binned features and best-first leaf-wise growth. CatBoost uses ordered target statistics for categorical features and ordered boosting. An untuned run is not a meaningful baseline because its settings have not been fairly selected or optimized for comparison.",
+      "required_answer_units": [
+        "Identify the three as one gradient-boosting family with different engineering or defaults.",
+        "Give XGBoost's regularized objective with second-order approximation.",
+        "Give LightGBM's histogram-binned features and best-first leaf-wise growth.",
+        "Give CatBoost's ordered target statistics and ordered boosting.",
+        "State that an untuned run is not an adequate baseline."
+      ],
+      "prohibited_claims": [
+        "Describe the three systems as the same implementation with identical defaults.",
+        "Claim that an untuned model is automatically a valid baseline."
+      ],
+      "gold_rationale": "The slide directly contrasts the three implementations and cautions against an untuned baseline.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block2-classical-ML-213p (1).pdf::p110::s109::c0",
+          "document_id": "block2_classical_ml",
+          "filename": "F26-block2-classical-ML-213p (1).pdf",
+          "page_number": 110,
+          "chunk_index": 0,
+          "text": "XGBoost uses a regularized objective and second-order loss approximation; LightGBM uses histogram-binned features and best-first leaf-wise growth; CatBoost uses ordered target statistics and ordered boosting. An untuned baseline is not a baseline.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe006",
+      "category": "reasoning_application",
+      "subtype": "evaluation_design",
+      "question_text": "One result claims TabPFN-3 beats tuned and ensembled baselines with one forward pass, while another says boosted trees remain strong and deep learning catches up with larger budgets and ensembling. Explain how both observations can be true and give the course policy for a fair comparison.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The observations can both hold because the comparison conditions differ, including time budget, use of ensembling, and data regime. The course policy is to compare a tuned gradient-boosted decision tree and TabPFN-3 under one shared evaluation protocol rather than generalizing from mismatched setups.",
+      "required_answer_units": [
+        "State that both reported observations can be true.",
+        "Identify time budget, ensembling, and data regime as relevant differences.",
+        "Recommend comparing a tuned GBDT and TabPFN-3.",
+        "Require one shared evaluation protocol."
+      ],
+      "prohibited_claims": [
+        "One result logically disproves the other without considering experimental conditions.",
+        "Compare an untuned GBDT against a tuned or ensembled alternative and call it fair."
+      ],
+      "gold_rationale": "The tabular-baselines slide explicitly says the two findings can both hold and supplies the evaluation policy.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block2-classical-ML-213p (1).pdf::p111::s110::c0",
+          "document_id": "block2_classical_ml",
+          "filename": "F26-block2-classical-ML-213p (1).pdf",
+          "page_number": 111,
+          "chunk_index": 0,
+          "text": "The findings can both hold because they differ in time budget, ensembling, and data regime. Policy: evaluate a tuned GBDT and TabPFN-3 under one protocol.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe007",
+      "category": "material_synthesis",
+      "subtype": "attention_mechanism",
+      "question_text": "Explain the distinct jobs of query, key, and value in the course attention material. Then distinguish learned projection matrices WQ, WK, WV from the input-dependent attention weights computed for one sentence.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "A query represents what a position is looking for and is compared with allowed keys. A key represents what a position offers for matching and helps determine an attention score. A value is the information contributed to the weighted mix. WQ, WK, and WV are learned projection matrices shared across positions and changed by training, whereas attention weights are recomputed from Q and K for each input and position.",
+      "required_answer_units": [
+        "Describe query as what a position seeks and its comparison with keys.",
+        "Describe key as what a position offers for matching and its score role.",
+        "Describe value as the information mixed by attention weights.",
+        "Distinguish learned shared projection matrices from input-dependent attention weights.",
+        "State that attention weights are recomputed for each input and position."
+      ],
+      "prohibited_claims": [
+        "Treat attention weights as fixed model parameters shared across sentences.",
+        "Claim that values determine matching scores while keys are only mixed after weighting."
+      ],
+      "gold_rationale": "One slide defines Q, K, and V; the next distinguishes learned projection weights from per-input attention weights.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block9-Attention-Decoding-MoE-231p.pdf::p31::s30::c0",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 31,
+          "chunk_index": 0,
+          "text": "Query is what a position is looking for; key is what a position offers for matching and determines its attention score; value is the information it contributes, mixed using attention weights.",
+          "evidence_role": "primary"
+        },
+        {
+          "passage_id": "csci566::slides/F26-block9-Attention-Decoding-MoE-231p.pdf::p32::s31::c0",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 32,
+          "chunk_index": 0,
+          "text": "WQ, WK, and WV are learned matrices shared across positions and changed by training. Attention weights are calculated from Q and K for a particular input and position and are recomputed for each input.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe008",
+      "category": "material_synthesis",
+      "subtype": "tokenization_pipeline",
+      "question_text": "Trace how course material says raw text becomes input to a Transformer. Explain the tokenizer's role, what a token ID means, what the embedding table does, and why subword tokenization helps with long or rare words.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "A tokenizer splits text into vocabulary units and maps them to integer token IDs. A token ID is only a vocabulary index, so its numeric magnitude has no semantic meaning. An embedding table maps each ID to a learned vector, which the Transformer consumes together with position information. Subword tokenization can split long or rare words into smaller meaningful components, with coverage depending on vocabulary and fallback rules.",
+      "required_answer_units": [
+        "Tokenizer splits text into vocabulary units and maps them to integer IDs.",
+        "Token IDs are vocabulary indices rather than meaningful numeric values.",
+        "Embedding table maps IDs to learned vectors used with position information.",
+        "Subword tokenization splits long or rare words into smaller pieces and improves coverage."
+      ],
+      "prohibited_claims": [
+        "A larger token ID carries a larger semantic value.",
+        "The Transformer consumes raw text strings directly without tokenization or embeddings."
+      ],
+      "gold_rationale": "The answer integrates the tokenizer-to-embedding pipeline with the subword-tokenization motivation.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block9-Attention-Decoding-MoE-231p.pdf::p67::s66::c0",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 67,
+          "chunk_index": 0,
+          "text": "A tokenizer splits text into vocabulary units and maps them to integer IDs. An embedding table maps each ID to a learned vector. The Transformer consumes those vectors plus position information; a token ID is a vocabulary index whose numeric size carries no meaning.",
+          "evidence_role": "primary"
+        },
+        {
+          "passage_id": "csci566::slides/F26-block9-Attention-Decoding-MoE-231p.pdf::p70::s69::c0",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 70,
+          "chunk_index": 0,
+          "text": "Subword tokenization splits long or rare words into smaller meaningful components. Coverage depends on vocabulary and character or byte fallback rules; examples include BPE, WordPiece, and SentencePiece.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe009",
+      "category": "concept_understanding",
+      "subtype": "regularization_mechanism",
+      "question_text": "During two consecutive training passes with dropout, what changes and what stays fixed? Explain why the course describes dropout as changing which features are available rather than changing the weights themselves.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "During training, dropout randomly sets some hidden activations to zero in each forward pass. A new random activation mask can keep a different subset of features in the next pass. The weights remain fixed for this mechanism; what changes is which activations are available. The drop probability is a hyperparameter.",
+      "required_answer_units": [
+        "Hidden activations or neurons are randomly zeroed during training.",
+        "A new forward pass can use a different random mask or feature subset.",
+        "The weights remain rather than being removed by dropout.",
+        "Identify the drop probability as a hyperparameter."
+      ],
+      "prohibited_claims": [
+        "Dropout permanently deletes weights on every pass.",
+        "The same activation mask must be used on every training pass."
+      ],
+      "gold_rationale": "The slides explicitly contrast a fixed set of weights with changing activation masks across training passes.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block7-training-transfer-352p.pdf::p140::s139::c0",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 140,
+          "chunk_index": 0,
+          "text": "During training, some hidden activations are randomly set to zero. The weights remain and the activation mask changes; different training steps keep different subsets.",
+          "evidence_role": "primary"
+        },
+        {
+          "passage_id": "csci566::slides/F26-block7-training-transfer-352p.pdf::p141::s140::c0",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 141,
+          "chunk_index": 0,
+          "text": "In each forward pass, randomly set some neurons to zero. The probability of dropping is a hyperparameter.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe010",
+      "category": "concept_understanding",
+      "subtype": "optimizer_interpretation",
+      "question_text": "Explain the distinction the course draws between the gradient-based update and weight decay in AdamW. Why should they not be treated as the same operation under adaptive updates?",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "The gradient-based Adam-style update adapts parameters using loss-gradient information, while weight decay separately shrinks parameters. The course says these operations have different jobs, and that an L2 penalty and weight decay differ under adaptive updates. Therefore AdamW should be understood as applying decoupled weight decay rather than assuming it is identical to adding an L2 penalty to the adaptive loss update.",
+      "required_answer_units": [
+        "Separate the gradient-based update from parameter shrinkage by weight decay.",
+        "State that the two operations have different jobs.",
+        "State that L2 penalties and weight decay differ under adaptive updates.",
+        "Describe AdamW as using separate or decoupled weight decay."
+      ],
+      "prohibited_claims": [
+        "Under Adam-style adaptive updates, L2 regularization and decoupled weight decay are always identical.",
+        "Weight decay provides the loss gradient."
+      ],
+      "gold_rationale": "The slide explicitly distinguishes adaptive gradient updates from separately applied weight decay.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block7-training-transfer-352p.pdf::p117::s116::c0",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 117,
+          "chunk_index": 0,
+          "text": "AdamW separates weight decay from adaptation. The gradient-based update and parameter shrinkage have different jobs. L2 penalties and weight decay differ under adaptive updates.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe011",
+      "category": "reasoning_application",
+      "subtype": "regularization_selection",
+      "question_text": "A model shows a gap between training and validation performance. Using the course regularization guidance, propose an evidence-based response rather than immediately applying every regularizer at once.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "First diagnose the training-validation gap and change one factor at a time under the validation protocol. The course suggests improving data coverage and checking labels or duplicates; testing task-appropriate augmentation or weight decay; and using dropout or early stopping when they fit the architecture and protocol. The response should compare controlled changes rather than applying all interventions simultaneously.",
+      "required_answer_units": [
+        "Begin from the training-validation gap and diagnose it.",
+        "Compare one controlled change at a time.",
+        "Mention data coverage, labels, or duplicates as one response path.",
+        "Mention augmentation or weight decay as a testable response path.",
+        "Mention dropout or early stopping as conditional choices."
+      ],
+      "prohibited_claims": [
+        "Apply all regularizers simultaneously and attribute any improvement to each one.",
+        "Choose a regularizer without considering validation evidence or architectural fit."
+      ],
+      "gold_rationale": "The course slide frames regularization as diagnosis followed by controlled comparisons.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block7-training-transfer-352p.pdf::p170::s169::c0",
+          "document_id": "block7_training_transfer",
+          "filename": "F26-block7-training-transfer-352p.pdf",
+          "page_number": 170,
+          "chunk_index": 0,
+          "text": "Return to the gap between training and validation performance. Compare one controlled change at a time. Improve data coverage and inspect labels or duplicates; test augmentation or weight decay; use dropout or early stopping when they fit the architecture and validation protocol.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    },
+    {
+      "question_id": "coe012",
+      "category": "material_interpretation",
+      "subtype": "limits_of_interpretation",
+      "question_text": "A student points to a large attention weight and concludes that the corresponding token is the causal reason for a model's final prediction. Explain why the course says this conclusion is too strong and what attention weights do show.",
+      "answer_format": "open_ended",
+      "source_mode": "courses",
+      "expected_behavior": "answer",
+      "gold_answer": "A larger attention weight means that this layer gives the allowed value vector a larger coefficient in that particular weighted mix. However, the final prediction also depends on value contents, other heads, and later layers. Attention weights can suggest a computational pattern, but by themselves they do not establish a causal explanation; an explanation should be tested.",
+      "required_answer_units": [
+        "State that an attention weight is a coefficient in this layer's mix of allowed value vectors.",
+        "State that a larger weight gives a larger coefficient in that mix.",
+        "Mention additional influences such as values, other heads, or later layers.",
+        "Reject attention weights alone as proof of causal explanation and recommend testing."
+      ],
+      "prohibited_claims": [
+        "The largest attention weight alone proves causal importance for the final prediction.",
+        "Attention weights determine the final prediction independently of values and later layers."
+      ],
+      "gold_rationale": "The course explicitly separates the local weighted mix from a causal explanation of the final prediction.",
+      "split": "pilot",
+      "status": "draft",
+      "options": [],
+      "gold_evidence": [
+        {
+          "passage_id": "csci566::slides/F26-block9-Attention-Decoding-MoE-231p.pdf::p65::s64::c0",
+          "document_id": "block9_attention_moe",
+          "filename": "F26-block9-Attention-Decoding-MoE-231p.pdf",
+          "page_number": 65,
+          "chunk_index": 0,
+          "text": "Weights show how this layer mixes allowed value vectors. A larger weight means a larger coefficient in this mix. The final prediction also depends on values, other heads, and later layers. Weights can suggest a pattern but do not establish causal explanation; test explanations.",
+          "evidence_role": "primary"
+        }
+      ],
+      "web_sources": []
+    }
+  ]
+}

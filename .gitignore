@@ -25,3 +25,4 @@ corpus/.ocr-pages
 runs/
 .idea/
 *.pre-example
+.rate-limits/

@@ -1,0 +1,52 @@
+{
+  "source_and_corpus_verified": true,
+  "designated_outcomes": 24,
+  "models": {
+    "gemini35": {
+      "completed": 12,
+      "answered": 12,
+      "http_statuses_on_failed_attempts": {
+        "503": 1
+      },
+      "logical_calls": 40,
+      "requests_sent": 41,
+      "rolling_24h_events_before": 108,
+      "rolling_24h_events_after": 149,
+      "max_requests_in_rolling_60s_during_run": 10,
+      "max_recorded_tokens_in_rolling_60s_during_run": 37608,
+      "configured_limits": {
+        "rpm": 10.0,
+        "tpm": 250000.0,
+        "rpd": 1000.0,
+        "tpd": 0.0
+      },
+      "route_distribution": {
+        "slide": 12
+      },
+      "limiter_path_preserved": true
+    },
+    "nvidia-super": {
+      "completed": 12,
+      "answered": 12,
+      "http_statuses_on_failed_attempts": {},
+      "logical_calls": 37,
+      "requests_sent": 37,
+      "rolling_24h_events_before": 212,
+      "rolling_24h_events_after": 249,
+      "max_requests_in_rolling_60s_during_run": 3,
+      "max_recorded_tokens_in_rolling_60s_during_run": 12698,
+      "configured_limits": {
+        "rpm": 10.0,
+        "tpm": 16000.0,
+        "rpd": 1000.0,
+        "tpd": 0.0
+      },
+      "route_distribution": {
+        "slide": 12
+      },
+      "limiter_path_preserved": true
+    }
+  },
+  "combined_blinded_answers": 24,
+  "semantic_correctness": "unrated; independent assessment required"
+}

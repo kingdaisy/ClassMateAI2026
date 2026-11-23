@@ -63,8 +63,6 @@ def action(name, **args):
 def submit(ids=("chunk",), text="Clipping preserves direction."):
     return action(
         "submit_answer",
-        answer_text=text + " " + " ".join(f"[{p}]" for p in ids),
-        cited_passage_ids=list(ids),
         choice=None,
         claims=[dict(text=text, evidence_ids=list(ids))],
     )
@@ -74,7 +72,7 @@ def review(accepted=True):
     return dict(
         addresses_original_question=accepted,
         claims_supported=accepted,
-        contradictions_and_uncertainties_handled=True,
+        contradiction_status="none_found",
         course_authority_respected=True,
         feedback="Supported."
         if accepted
@@ -331,3 +329,15 @@ def test_web_missing_key(monkeypatch):
     monkeypatch.delenv("TAVILY_API_KEY", raising=False)
     with pytest.raises(Exception, match="TAVILY_API_KEY"):
         TavilyWeb().search("test")
+
+
+def test_missing_submission_fields_return_specific_safe_feedback():
+    bad = action(
+        "submit_answer",
+        choice="B",
+    )
+    result, trace, model = run([bad, action("abstain", reason="Need citations")])
+    assert result["status"] == "abstained"
+    feedback = trace["tool_observations"][0]["feedback"]
+    assert "claims: missing" in feedback
+    assert "Answer: B" not in feedback

@@ -1,8 +1,9 @@
 # ClassMateAI tool agent: implementation and measured evaluation
 
-Implemented locally on November 14, 2026, in the separate implementation checkout.
-Both increments are implemented. Live comparative answer quality remains unmeasured because
-neither the model key nor the web-search key is configured. No improvement claim is justified.
+Updated November 22, 2026. The revised agent and provider controls are described below.
+The current course12 live comparison, raw answers, settings and reproduction instructions
+are in [COURSE12.md](COURSE12.md). Independent semantic answer quality remains unrated.
+Historical November 14 configuration checks and experiments are retained in the later sections.
 
 ## What runs
 
@@ -31,23 +32,39 @@ Only validated actual tool outputs enter the per-question evidence registry. The
 question is always retained. Tools and controller do not import answer keys or grading rubrics.
 The runtime input adapter allowlists question text and option text, stripping correctness labels.
 
-`submit_answer` requires an answer, unique citation IDs, matching inline markers, claim-to-evidence
-mappings, and a consistent structured MCQ choice when options are supplied. A separate bounded
+`submit_answer` takes structured claims (`text`, `evidence_ids`) and an MCQ `choice` when options
+are supplied. Code validates collected IDs, deduplicates references, and renders all claim text,
+the answer prefix and inline citations. The model no longer maintains duplicate answer text and
+citation lists. A separate bounded
 semantic reviewer checks the complete original request, claim support, uncertainty, contradictions,
 and course authority. It receives cited and other collected evidence, never gold answers. Rejection
 becomes feedback; the model may revise, investigate or abstain. This is a fallible model check,
 not a guarantee of factuality or a substitute for independent evaluation.
 
+The reviewer records `contradiction_status` as `none_found`, `resolved`, or `unresolved`, including
+material uncertainties. The first two can pass; unresolved issues, missing support/coverage,
+authority violations, and explicit blocking issues cannot. Optional suggestions do not block an
+otherwise complete answer. Malformed reviewer output is recorded separately from submission
+validation. API failures remain errors with their transport history.
+
+The current November 22 course12 comparison and controls are saved in
+`results/dataset-runs/2026-11-22-course12/`. Its runner preserves three transport attempts per
+logical call, the original shared admission directory and provider-wide pacing. Source hashes,
+dataset inputs and corpus identity are frozen before the run. Interruption/deadline paths retain
+partial model-call history instead of dropping previously consumed requests from the totals.
+
 Defaults: 12 decision turns, 16 logical model calls including review, 3 submissions, 180 seconds
 per question, 30 seconds per operation, 16,000 characters per source, 64,000 total evidence
 characters, 110,000 serialized context characters and 16,000 model-output characters. The runner
-uses one service attempt, temperature 0 and 4,096 output tokens for both systems. Each agent
+historically used one service attempt, temperature 0 and 4,096 output tokens for both systems.
+The current course12 runner uses the explicit settings in its manifest and at most three attempts.
+Each agent
 search returns at most 8 passages. A larger total agent investigation budget is explicit, not a
 matched-cost experiment. Deadline control requires a POSIX main thread; use the provided CLI or
 runner. The current FastAPI/frontend path remains the baseline; an agent HTTP integration is not
 part of this change. Budget exhaustion and persistence failure return errors, never success.
 
-## Tests and configuration checks
+## Historical November 14 tests and configuration checks
 
 The final saved test result is in `results/agent-2026-11-14/tests.txt`. The full backend and corpus
 suite passes. Covered paths include distinct tool orders, direct abstention, empty-search recovery,
@@ -58,11 +75,11 @@ mixed citations, structured choices, and keeping missing/errors/abstentions in m
 Scripted models establish controller behavior only. The first run had one missing `python-pptx`
 test dependency; that dependency is now pinned and the complete suite was rerun successfully.
 
-Safe environment and `.env` checks found no `GEMINI_API_KEY` or `TAVILY_API_KEY`. The original
+Historical setup checks on November 14 found no `GEMINI_API_KEY` or `TAVILY_API_KEY`. The original
 checkout's backend `.env` has a `gemini-3.5-flash-lite` setting but no model key; it was read only
 for configuration checks and not copied. The implementation's inherited default model ID is
-`gemini-3.8-flash`, recorded in the manifest. Model availability/access has not been verified;
-select an actually accessible model explicitly before a live run.
+`gemini-3.8-flash`, recorded in that historical manifest. The current provider defaults and
+explicit course12 models are Gemini 3.5 Flash Lite and NVIDIA Super; see COURSE12.md.
 
 There were eight live-intended smoke invocations across implementation reruns: six invocations
 of the development question (three baseline/agent pairs), plus pilot question `a001` under each

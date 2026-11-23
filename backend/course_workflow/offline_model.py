@@ -37,7 +37,9 @@ class ScriptedOfflineModel:
                     {
                         "addresses_original_question": True,
                         "claims_supported": True,
-                        "contradictions_and_uncertainties_handled": True,
+                        "contradiction_status": "none_found",
+                        "blocking_issues": [],
+                        "suggestions": [],
                         "course_authority_respected": True,
                         "feedback": "Offline stand-in accepted without judging support.",
                     }
@@ -63,12 +65,9 @@ class ScriptedOfflineModel:
         # it takes the first option. On a permuted bank that is chance, by
         # construction: its accuracy is a floor, not a capability.
         choice = sorted(options)[0] if options else None
-        answer = f"Answer: {choice}. {_CLAIM} [{pid}]" if choice else f"{_CLAIM} [{pid}]"
         return self._action(
             "submit_answer",
             {
-                "answer_text": answer,
-                "cited_passage_ids": [pid],
                 "choice": choice,
                 "claims": [{"text": _CLAIM, "evidence_ids": [pid]}],
             },

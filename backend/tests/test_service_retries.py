@@ -1,5 +1,6 @@
 """Controlled transport faults; these tests never call the real Gemini service."""
 
+from contextlib import contextmanager
 from types import SimpleNamespace
 
 import pytest
@@ -21,6 +22,13 @@ def transport(monkeypatch):
     from google import genai
 
     state = {"outcomes": [], "calls": 0, "delays": []}
+
+    @contextmanager
+    def admitted(self, tokens):
+        yield 0
+
+    # Transport retry behavior only; real admission/cooldown tested separately.
+    monkeypatch.setattr("course_workflow.rate_limits.RequestLimiter.attempt", admitted)
 
     class Client:
         def __init__(self, **kwargs):
@@ -74,13 +82,20 @@ def test_repeated_503_is_bounded_and_preserves_safe_diagnostics(transport):
     assert "SYNTHETIC_PRIVATE" not in str(caught.value)
 
 
-@pytest.mark.parametrize("code", [400, 401, 403, 404, 429])
+@pytest.mark.parametrize("code", [400, 401, 403, 404])
 def test_auth_bad_request_model_access_and_quota_are_not_blindly_retried(transport, code):
     transport["outcomes"] = [HttpFailure(code)]
     with pytest.raises(ModelServiceError):
         complete(GeminiModel("test-model"))
     assert transport["calls"] == 1
     assert transport["delays"] == []
+
+
+def test_429_retries_are_bounded_and_can_recover(transport):
+    transport["outcomes"] = [HttpFailure(429), "{}"]
+    reply = complete(GeminiModel("test-model"))
+    assert transport["calls"] == 2
+    assert reply.transport_attempts[0]["http_status"] == 429
 
 
 def test_retry_notifications_contain_safe_status_attempt_and_delay(transport):

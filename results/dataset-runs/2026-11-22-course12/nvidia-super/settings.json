@@ -1,0 +1,28 @@
+{
+  "provider": "nvidia",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "transport_timeout_ms": 30000,
+  "max_output_tokens": 4096,
+  "max_output_token_ceiling": 8192,
+  "max_service_attempts": 3,
+  "limits": {
+    "rpm": 10.0,
+    "tpm": 16000.0,
+    "rpd": 1000.0,
+    "tpd": 0.0
+  },
+  "limiter_file": "/Users/jennyhx/Desktop/CSCI 566 Project/ClassMateAI2026-agent-2026-11-14/backend/.rate-limits/nvidia.json",
+  "agent_config": {
+    "max_actions": 12,
+    "max_model_calls": 16,
+    "max_submissions": 3,
+    "total_seconds": 3600.0,
+    "call_seconds": 300.0,
+    "max_evidence_chars": 64000,
+    "max_source_chars": 16000,
+    "max_context_chars": 110000,
+    "max_output_chars": 16000,
+    "web_enabled": false,
+    "policy_format_example": false
+  }
+}

@@ -18,7 +18,7 @@ flowchart TD
     DISC --> O
     X --> R[read_web: previously discovered URL<br/>Public HTTPS, redirect and transfer checks<br/>Fetch HTML/text body and provenance]
     X --> K[calculate: restricted AST arithmetic<br/>No eval, Python calls or shell]
-    X --> U[submit_answer: candidate, claim mappings<br/>Cited IDs and structured MCQ choice]
+    X --> U[submit_answer: ordered claim text and evidence IDs<br/>Structured MCQ choice]
     X --> ABS[Explicit abstention with reason]
     C --> T{Tool succeeded within deadline?}
     P --> T
@@ -32,14 +32,15 @@ flowchart TD
     O --> B
     U --> SUB{Submission budget remains?}
     SUB -- no --> ERR
-    SUB -- yes --> DET{Deterministic checks<br/>Collected IDs and locations<br/>Inline markers match citations<br/>Claim mappings and MCQ consistency}
+    SUB -- yes --> DET{Validate collected evidence IDs<br/>Render all claims and inline citations<br/>Deduplicate references and render MCQ prefix}
     DET -- rejected --> O
     DET -- passed --> REV[Bounded semantic reviewer call<br/>Original request, candidate, cited evidence<br/>Other collected evidence for contradictions<br/>NO gold answers or offline rubrics]
-    REV --> J{Original question covered?<br/>Claims supported?<br/>Contradictions and uncertainty handled?<br/>Course authority respected?}
+    REV --> J{Original question covered?<br/>Claims supported and authority respected?<br/>No unresolved contradiction or uncertainty?<br/>No blocking issues? Suggestions are optional}
     J -- rejected --> O
     J -- approved --> OK[Answered with course, web, mixed<br/>or calculation provenance]
     M -- fatal model/configuration failure --> FAIL[Explicit error]
-    REV -- failure --> O
+    REV -- invalid response schema --> O
+    REV -- terminal API failure --> FAIL
     V -- invalid input --> FAIL
     D -- configuration or retrieval failure --> FAIL
     ERR --> LOG[Persist compatible JSONL trace<br/>Model calls including review<br/>Actions, observations, evidence, timing]

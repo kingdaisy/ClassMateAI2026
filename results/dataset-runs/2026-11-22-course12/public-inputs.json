@@ -1,0 +1,62 @@
+[
+  {
+    "id": "coe001",
+    "question": "During training, the gradient norm suddenly spikes and the loss jumps. Using the course material, explain what gradient clipping changes, what it preserves, and what follow-up checks should still be made.",
+    "options": {}
+  },
+  {
+    "id": "coe002",
+    "question": "A pretrained matrix W is frozen and the layer Wx is replaced by (W + BA)x, where A and B are small trainable matrices. Explain which parameters receive updates, why backpropagation can still run through the frozen base, and which memory cost the course says may remain large.",
+    "options": {}
+  },
+  {
+    "id": "coe003",
+    "question": "For the residual connection y = x + F(x), the review slide gives dL/dy = 3 and F'(x) = -0.25. Derive dL/dx, separating the identity-path and branch-path contributions, and explain why the result is smaller than 3.",
+    "options": {}
+  },
+  {
+    "id": "coe004",
+    "question": "Explain how the CLIP contrastive-learning illustration trains an image-text representation. Describe what happens to correct and incorrect image-text pairs and what geometry this creates in the embedding space.",
+    "options": {}
+  },
+  {
+    "id": "coe005",
+    "question": "A tabular-data project compares XGBoost, LightGBM, and CatBoost. According to the course slide, explain one distinguishing engineering or modeling choice for each system and why treating an untuned run as a baseline is inadequate.",
+    "options": {}
+  },
+  {
+    "id": "coe006",
+    "question": "One result claims TabPFN-3 beats tuned and ensembled baselines with one forward pass, while another says boosted trees remain strong and deep learning catches up with larger budgets and ensembling. Explain how both observations can be true and give the course policy for a fair comparison.",
+    "options": {}
+  },
+  {
+    "id": "coe007",
+    "question": "Explain the distinct jobs of query, key, and value in the course attention material. Then distinguish learned projection matrices WQ, WK, WV from the input-dependent attention weights computed for one sentence.",
+    "options": {}
+  },
+  {
+    "id": "coe008",
+    "question": "Trace how course material says raw text becomes input to a Transformer. Explain the tokenizer's role, what a token ID means, what the embedding table does, and why subword tokenization helps with long or rare words.",
+    "options": {}
+  },
+  {
+    "id": "coe009",
+    "question": "During two consecutive training passes with dropout, what changes and what stays fixed? Explain why the course describes dropout as changing which features are available rather than changing the weights themselves.",
+    "options": {}
+  },
+  {
+    "id": "coe010",
+    "question": "Explain the distinction the course draws between the gradient-based update and weight decay in AdamW. Why should they not be treated as the same operation under adaptive updates?",
+    "options": {}
+  },
+  {
+    "id": "coe011",
+    "question": "A model shows a gap between training and validation performance. Using the course regularization guidance, propose an evidence-based response rather than immediately applying every regularizer at once.",
+    "options": {}
+  },
+  {
+    "id": "coe012",
+    "question": "A student points to a large attention weight and concludes that the corresponding token is the causal reason for a model's final prediction. Explain why the course says this conclusion is too strong and what attention weights do show.",
+    "options": {}
+  }
+]
