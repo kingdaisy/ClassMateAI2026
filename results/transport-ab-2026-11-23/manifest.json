@@ -1,0 +1,19 @@
+{
+  "run": "transport-ab-2026-11-23",
+  "question": "Does OpenAI strict mode, rather than gpt-4o-mini itself, explain the zero inline markers in the 167-question baseline?",
+  "design": "Same 8 questions (1.1-1.8), same model, same policy, same budgets. Only --schema-transport differs.",
+  "commands": {
+    "strict": "backend/.venv/bin/python eval/run_system.py eval/permuted_bank.json runs/t20-strict.jsonl --system agent --course-only --provider openai --model gpt-4o-mini --db corpus/course.db --limit 20 --schema-transport strict",
+    "inline": "backend/.venv/bin/python eval/run_system.py eval/permuted_bank.json runs/t20-inline.jsonl --system agent --course-only --provider openai --model gpt-4o-mini --db corpus/course.db --limit 20 --schema-transport inline"
+  },
+  "note": "Both runs were stopped after 8 questions; only the first 8 of each are kept here, and both arms cover the same ids.",
+  "git_head": "b9f73a3ef5da9fb81edbbf6eafe5faf6177f18d8",
+  "source_sha256": {
+    "backend/course_workflow/agent.py": "5ca351057badb7b3807efd268353dcd0fab37b32d1678af0954bac9472afdfc2",
+    "backend/course_workflow/openai_model.py": "824bfdcc0b8d834cc21511e8f63697ddc6dbce5588597e3b3c5ab44d94472f5e",
+    "eval/run_system.py": "92d4b29c2a674d78eac248fb306a96c9d43a2e04e39afd609e47396f1f7ddf6d",
+    "eval/permuted_bank.json": "ed0acc66cde45574dae74aa3102328909d0476b0a22b90c954fda18677a41f1a",
+    "corpus/course.db": "e703649ea00e498d43455fb0c9e56cde5aba05e198ac8965d7996a2d0b5c32ad"
+  },
+  "agent_py_not_in_this_branch": "The machine that produced these records ran backend/course_workflow/agent.py with three extra AgentConfig fields (policy_format_example, review_requires_contradiction_flag, calculator_enabled) and the two policy constants they gate. That variant is sha256 5ca351057badb7b3807efd268353dcd0fab37b32d1678af0954bac9472afdfc2 and is NOT in this branch, which leaves agent.py untouched at sha256 a235d6ca9a97bb309cde662cac6f34853d4fce478f862e030f6eb02875b8eec0. Every one of those hunks is guarded so that the field's default value reproduces the original line, and all three were at their defaults for this run, so it is expected to reproduce against this branch. That was established by reading the diff, not by re-running it. source_sha256 below records the files as they actually ran."
+}
