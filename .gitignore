@@ -23,3 +23,5 @@ corpus/.ocr-pages
 
 # Stray run outputs
 runs/
+.idea/
+*.pre-example
