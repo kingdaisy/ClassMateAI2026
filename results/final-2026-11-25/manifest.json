@@ -8,7 +8,9 @@
     "agent-56comp-calc-off": "backend/.venv/bin/python eval/run_system.py eval/bank-computational-56.json runs/v2-calc-off.jsonl --system agent --course-only --no-calculator --provider openai --model gpt-4o-mini --db corpus/course.db --schema-transport inline",
     "agent-56comp-calc-on": "backend/.venv/bin/python eval/run_system.py eval/bank-computational-56.json runs/v2-calc-on.jsonl --system agent --course-only --calculator --provider openai --model gpt-4o-mini --db corpus/course.db --schema-transport inline",
     "agent-167-calc-on": "backend/.venv/bin/python eval/run_system.py eval/permuted_bank.json runs/v2-full167-calc-on.jsonl --system agent --course-only --calculator --provider openai --model gpt-4o-mini --db corpus/course.db --schema-transport inline",
-    "closedbook-167": "backend/.venv/bin/python eval/run_closedbook.py eval/permuted_bank.json runs/closedbook-167.jsonl --provider openai --model gpt-4o-mini"
+    "closedbook-167": "backend/.venv/bin/python eval/run_closedbook.py eval/permuted_bank.json runs/closedbook-167.jsonl --provider openai --model gpt-4o-mini",
+    "agent-15heldout": "backend/.venv/bin/python eval/run_system.py eval/extra_out_of_slides.json runs/oos-agent.jsonl --system agent --course-only --calculator --provider openai --model gpt-4o-mini --db corpus/course.db --schema-transport inline",
+    "closedbook-15heldout": "backend/.venv/bin/python eval/run_closedbook.py eval/extra_out_of_slides.json runs/oos-closedbook.jsonl --provider openai --model gpt-4o-mini"
   },
   "source_sha256": {
     "backend/course_workflow/agent.py": "11046ed5c143cb45b371168b81fadae7c2e47046e535c340e149f430dc09e67d",
@@ -18,5 +20,6 @@
     "eval/run_closedbook.py": "3327c3205ee62ffae52b5c0c74e98212629ffd0f58435d614e38c7d5e533861f",
     "eval/permuted_bank.json": "ed0acc66cde45574dae74aa3102328909d0476b0a22b90c954fda18677a41f1a",
     "corpus/course.db": "dd751e00079563c855357004a4da5566cf1bb28cfa4709f7360063ef7aa349b5"
-  }
+  },
+  "note_inSlides": "inSlides marks whether a gold supporting passage was annotated, not whether the slides cover the topic. In permuted_bank it is True for exactly the 151 questions that carry gold and False for the 16 that do not; in the 15 held-out questions it is False for all, and all 15 carry no gold. The course corpus does cover those topics -- GAN 92 passages, variational autoencoder 119, LoRA 22 -- several almost verbatim. So the 15 are a held-out retrieval set, not an abstention set."
 }

@@ -138,3 +138,41 @@ the sets overlap in two elements.
 - Anything about Gemini. Every number here is gpt-4o-mini. The
   `extra_forbidden` failures are OpenAI-specific and would not occur on Gemini,
   so the same agent may score differently there.
+
+## 5. A held-out set — 15 questions, no overlap with the bank
+
+`eval/extra_out_of_slides.json`. Fifteen questions on GAN, VAE, KV cache, MoE,
+decoding, SimCLR, OOD, diffusion and LoRA, with ids `x1`–`x15` and no overlap
+with the 167.
+
+A note on the name. `inSlides` is False for all fifteen, but that field marks
+whether a **gold supporting passage was annotated**, not whether the slides
+cover the topic. It is True for exactly the 151 bank questions that carry gold
+and False for the 16 that do not. The corpus does cover these topics — 92
+passages match GAN, 119 match "variational autoencoder", 22 match LoRA — and
+several state the answer almost verbatim, e.g. "LoRA Learns a Change to a Frozen
+Weight Matrix … keep the pretrained matrix W fixed." So this is a held-out
+**retrieval** set, not an abstention set.
+
+| | answered | correct | wrong | declined | accuracy (of 15) | precision |
+|---|---:|---:|---:|---:|---:|---:|
+| closed-book | 15 | 15 | 0 | 0 | 100% | 100% |
+| agent | 12 | 12 | **0** | 0 | 80.0% | **100%** |
+
+The agent lost 3 to exhausted budget and answered nothing wrong. 14 submissions,
+14 passed the format gate, the reviewer accepted 12 and rejected 2 (`x9`, `x15`,
+both on `claims_supported`). 6.1 model calls per question.
+
+Closed-book scores 15/15 here, so this set has no headroom either: the agent can
+only lose, and it lost 3.
+
+**What it adds: the precision result replicates out of sample.**
+
+| | answered | correct | precision |
+|---|---:|---:|---:|
+| the 167 bank | 90 | 87 | 96.7% |
+| 15 held-out | 12 | 12 | 100% |
+| **pooled** | **102** | **99** | **97.1%** |
+
+The fifteen took no part in any earlier analysis or in selecting the
+computational subset.
