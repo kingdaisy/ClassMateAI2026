@@ -1,0 +1,925 @@
+[
+ {
+  "id": "1.12",
+  "q": "A defect detector gives TP = 18, FP = 6, FN = 12. What are precision and recall?",
+  "options": {
+   "A": "Precision 0.75, recall 0.60",
+   "B": "Precision 0.60, recall 0.75",
+   "C": "Precision 0.75, recall 0.40",
+   "D": "Precision 0.60, recall 0.40"
+  },
+  "answer": "A",
+  "gold": [
+   23,
+   24
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "1.13",
+  "q": "Precision is 0.5 and recall is 1.0. What is the F1 score?",
+  "options": {
+   "A": "0.5",
+   "B": "0.75",
+   "C": "1.0",
+   "D": "0.67"
+  },
+  "answer": "D",
+  "gold": [
+   23
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "1.18",
+  "q": "Unweighted kNN regression with k = 4. The four nearest targets are 3, 5, 8, 12. Prediction?",
+  "options": {
+   "A": "6.5",
+   "B": "12",
+   "C": "7",
+   "D": "28"
+  },
+  "answer": "C",
+  "gold": [
+   29,
+   30
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "1.19",
+  "q": "You have 1,000 training examples with 20 features each. How many parameters does a 5-nearest-neighbor classifier LEARN?",
+  "options": {
+   "A": "0",
+   "B": "20",
+   "C": "20,000",
+   "D": "5"
+  },
+  "answer": "A",
+  "gold": [
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "1.21",
+  "q": "A k-means cluster contains points 0, 4, 8. With the center at the cluster mean, what is the cluster's objective J?",
+  "options": {
+   "A": "48",
+   "B": "8",
+   "C": "32",
+   "D": "16"
+  },
+  "answer": "C",
+  "gold": [
+   39
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.1",
+  "q": "Each example is a 28×28 image flattened into features, and the first hidden layer has 128 neurons. What is the shape of W1 (row-vector convention), and the layer output for one example?",
+  "options": {
+   "A": "128×784; 1×784",
+   "B": "784×784; 1×128",
+   "C": "28×128; 1×128",
+   "D": "784×128; 1×128"
+  },
+  "answer": "D",
+  "gold": [
+   42,
+   43,
+   44
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.2",
+  "q": "A dense network has widths 3 → 5 → 2 (input, hidden, output), with biases. How many trainable parameters?",
+  "options": {
+   "A": "32",
+   "B": "25",
+   "C": "40",
+   "D": "30"
+  },
+  "answer": "A",
+  "gold": [
+   45
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.3",
+  "q": "A dense network with NO biases has widths 4, 6, 6, 3. If both hidden widths double to 12, how many weights does it have?",
+  "options": {
+   "A": "156",
+   "B": "228",
+   "C": "312",
+   "D": "456"
+  },
+  "answer": "B",
+  "gold": [
+   46,
+   47
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.4",
+  "q": "An MLP 784 → 128 → 128 → 10 with biases. How many parameters?",
+  "options": {
+   "A": "118,016",
+   "B": "118,282",
+   "C": "16,512",
+   "D": "100,480"
+  },
+  "answer": "B",
+  "gold": [
+   43,
+   44,
+   45
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.5",
+  "q": "Two layers with no activation between them: h = 4x − 1 and y = −2h + 3. Which single layer is equivalent?",
+  "options": {
+   "A": "They cannot be combined",
+   "B": "y = −8x + 5",
+   "C": "y = −8x + 2",
+   "D": "y = 2x + 2"
+  },
+  "answer": "B",
+  "gold": [
+   48
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.8",
+  "q": "Inputs x₁ = 2, x₂ = −1. Hidden h₁ = ReLU(x₁ + 2x₂ + 1), h₂ = ReLU(−x₁). Output y = 3h₁ − 2h₂ + 0.5. What is y?",
+  "options": {
+   "A": "3.5",
+   "B": "7.5",
+   "C": "1",
+   "D": "0.5"
+  },
+  "answer": "A",
+  "gold": [
+   51,
+   52,
+   53
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.9",
+  "q": "One neuron receives inputs 1, 2, 3 with weights 4, 5, 6, sums them, and applies a linear activation that multiplies by 3. Output?",
+  "options": {
+   "A": "32",
+   "B": "96",
+   "C": "18",
+   "D": "9"
+  },
+  "answer": "B",
+  "gold": [],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": null
+ },
+ {
+  "id": "2.13",
+  "q": "Input width 32, kernel 3, padding 1, stride 1. Output width?",
+  "options": {
+   "A": "32",
+   "B": "30",
+   "C": "34",
+   "D": "31"
+  },
+  "answer": "A",
+  "gold": [
+   73,
+   74
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.14",
+  "q": "Input width 28, kernel 5, padding 0, stride 1. Output width?",
+  "options": {
+   "A": "28",
+   "B": "24",
+   "C": "25",
+   "D": "23"
+  },
+  "answer": "B",
+  "gold": [
+   74
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.15",
+  "q": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+  "options": {
+   "A": "5",
+   "B": "11",
+   "C": "6",
+   "D": "10"
+  },
+  "answer": "C",
+  "gold": [
+   73,
+   74
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.16",
+  "q": "Input width n = 9, padding 1, kernel 3, stride 2. How many outputs?",
+  "options": {
+   "A": "4",
+   "B": "5",
+   "C": "7",
+   "D": "9"
+  },
+  "answer": "B",
+  "gold": [
+   74
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.17",
+  "q": "A 30×30×3 input passes through one convolution with a square K×K kernel, stride 1, padding 0, giving 26×26×8. What is K?",
+  "options": {
+   "A": "3",
+   "B": "4",
+   "C": "5",
+   "D": "8"
+  },
+  "answer": "C",
+  "gold": [
+   84,
+   85
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.18",
+  "q": "A first conv layer maps (32, 32, 3) to (28, 28, 4), no padding, stride 1. Its kernel shape as (input channels, height, width, output channels)?",
+  "options": {
+   "A": "(4, 5, 5, 3)",
+   "B": "(3, 5, 5, 4)",
+   "C": "(3, 4, 4, 4)",
+   "D": "(3, 28, 28, 4)"
+  },
+  "answer": "B",
+  "gold": [],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": null
+ },
+ {
+  "id": "2.19",
+  "q": "Two 3×3 filters over a 3-channel input, one bias per filter. How many parameters?",
+  "options": {
+   "A": "20",
+   "B": "18",
+   "C": "56",
+   "D": "54"
+  },
+  "answer": "C",
+  "gold": [
+   75
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.20",
+  "q": "Ten 5×5 filters over a 3-channel input, with biases. How many parameters?",
+  "options": {
+   "A": "250",
+   "B": "750",
+   "C": "760",
+   "D": "2,560"
+  },
+  "answer": "C",
+  "gold": [
+   75,
+   76
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.22",
+  "q": "An image is 64×64×3. How many parameters does ONE 1×1 conv filter have, without bias?",
+  "options": {
+   "A": "4,096",
+   "B": "1",
+   "C": "12,288",
+   "D": "3"
+  },
+  "answer": "D",
+  "gold": [],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": null
+ },
+ {
+  "id": "2.23",
+  "q": "A 1×1 conv layer maps 64 input channels to 16 output channels, with biases. Parameters?",
+  "options": {
+   "A": "1,040",
+   "B": "65",
+   "C": "1,024",
+   "D": "80"
+  },
+  "answer": "A",
+  "gold": [
+   78
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.24",
+  "q": "A direct 3×3 conv maps 64 channels to 32 channels, with biases. Parameters?",
+  "options": {
+   "A": "5,680",
+   "B": "18,464",
+   "C": "4,640",
+   "D": "18,432"
+  },
+  "answer": "B",
+  "gold": [
+   78
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.25",
+  "q": "A 1×1 conv has weights (3, −1) over 2 channels and bias 2. At one position the channels are (1, 4). Output?",
+  "options": {
+   "A": "−1",
+   "B": "9",
+   "C": "1",
+   "D": "3"
+  },
+  "answer": "C",
+  "gold": [
+   77
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.28",
+  "q": "A batch of 2 RGB images of size 32×32 goes through 6 filters of size 5×5, stride 1, no padding. Output tensor shape (N × C × H × W)?",
+  "options": {
+   "A": "2×6×32×32",
+   "B": "2×6×28×28",
+   "C": "2×3×28×28",
+   "D": "6×2×32×32"
+  },
+  "answer": "B",
+  "gold": [
+   71,
+   72
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "2.29",
+  "q": "2×2 max pooling with stride 2 is applied to rows [1,1,2,4], [5,6,7,8], [3,2,1,0], [1,2,3,4]. Output?",
+  "options": {
+   "A": "[[6, 8], [3, 4]]",
+   "B": "[[3.25, 5.25], [2, 2]]",
+   "C": "[[5, 8], [3, 4]]",
+   "D": "[[6, 7], [2, 3]]"
+  },
+  "answer": "A",
+  "gold": [
+   81
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.4",
+  "q": "Loss L = ½(ŷ − t)² with t = 5 and ŷ = 2. What is dL/dŷ?",
+  "options": {
+   "A": "9",
+   "B": "−3",
+   "C": "−6",
+   "D": "3"
+  },
+  "answer": "B",
+  "gold": [
+   104
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.6",
+  "q": "Current weight 2.0, gradient −0.5, learning rate 0.1. New weight?",
+  "options": {
+   "A": "2.05",
+   "B": "1.95",
+   "C": "1.5",
+   "D": "2.5"
+  },
+  "answer": "A",
+  "gold": [
+   113
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.7",
+  "q": "f(x, y, z) = (x + y)·z with x = −2, y = 5, z = −4. What is ∂f/∂x?",
+  "options": {
+   "A": "−4",
+   "B": "3",
+   "C": "1",
+   "D": "−12"
+  },
+  "answer": "A",
+  "gold": [
+   90,
+   91,
+   92,
+   93,
+   94
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.8",
+  "q": "One path: x = 2, z = wx + b with w = 2, b = −1, h = ReLU(z), ŷ = v·h with v = 1, target t = 1, L = ½(ŷ − t)². What is dL/dw?",
+  "options": {
+   "A": "6",
+   "B": "8",
+   "C": "2",
+   "D": "4"
+  },
+  "answer": "D",
+  "gold": [
+   104
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.9",
+  "q": "A 2-2-1 network has ŷ = v₁h₁ + v₂h₂ + c with h₁ = 1.5, h₂ = 1, prediction ŷ = 1, target t = 2, and L = (ŷ − t)². What is ∂L/∂v₁?",
+  "options": {
+   "A": "−2",
+   "B": "3",
+   "C": "−3",
+   "D": "−1.5"
+  },
+  "answer": "C",
+  "gold": [
+   97,
+   98
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.10",
+  "q": "Same network: hidden signals δ = ∂L/∂z = (−2, +1), inputs x = (1, 2). What is ∂L/∂w₁₂ (input 2 → hidden 1)?",
+  "options": {
+   "A": "1",
+   "B": "2",
+   "C": "−2",
+   "D": "−4"
+  },
+  "answer": "D",
+  "gold": [
+   100
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.11",
+  "q": "With learning rate 0.05, a parameter v₁ = 1 has gradient −3. After one step, v₁ = ?",
+  "options": {
+   "A": "1.15",
+   "B": "−2",
+   "C": "0.85",
+   "D": "4"
+  },
+  "answer": "A",
+  "gold": [
+   102
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.13",
+  "q": "A ReLU unit has w = −0.7, b = −0.5, and input x = 1. What is dL/dw?",
+  "options": {
+   "A": "1",
+   "B": "−0.7",
+   "C": "−1.2",
+   "D": "0"
+  },
+  "answer": "D",
+  "gold": [
+   105
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.17",
+  "q": "A residual block computes y = x + F(x). Given ∂L/∂y = 2 and F′(x) = 0.5, what is ∂L/∂x?",
+  "options": {
+   "A": "3",
+   "B": "1",
+   "C": "4",
+   "D": "2"
+  },
+  "answer": "A",
+  "gold": [
+   109
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.19",
+  "q": "Global norm clipping with threshold c = 5 is applied to g = (6, 8). Result?",
+  "options": {
+   "A": "(5, 5)",
+   "B": "(3, 4)",
+   "C": "(0.6, 0.8)",
+   "D": "(6, 8)"
+  },
+  "answer": "B",
+  "gold": [
+   112
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.20",
+  "q": "Global norm clipping with threshold 2 is applied to g = (3, 4). Result?",
+  "options": {
+   "A": "(2, 2)",
+   "B": "(3, 4)",
+   "C": "(1.2, 1.6)",
+   "D": "(0.6, 0.8)"
+  },
+  "answer": "C",
+  "gold": [
+   112
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.25",
+  "q": "With momentum m_new = 0.5·m_old + g and w_new = w − 0.1·m_new: g = 2 and m_old = 4. How much does w change?",
+  "options": {
+   "A": "−0.2",
+   "B": "−0.6",
+   "C": "−0.8",
+   "D": "−0.4"
+  },
+  "answer": "D",
+  "gold": [
+   119
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "3.27",
+  "q": "A model predicts wx with loss (wx − y)² (no ½). x = 2, y = 4, w = 1, learning rate 0.1. w after one SGD step?",
+  "options": {
+   "A": "0.2",
+   "B": "1.8",
+   "C": "1.4",
+   "D": "0.8"
+  },
+  "answer": "B",
+  "gold": [],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": null
+ },
+ {
+  "id": "3.28",
+  "q": "Same setup but x = 3, y = 5, w = 1, learning rate 0.05. New w?",
+  "options": {
+   "A": "−0.6",
+   "B": "0.4",
+   "C": "1.6",
+   "D": "1.3"
+  },
+  "answer": "C",
+  "gold": [
+   120,
+   121
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "4.2",
+  "q": "Two hidden units both start with weight 0.4. Each receives gradient 2 and learning rate is 0.1. After one step?",
+  "options": {
+   "A": "0.2 and 0.2",
+   "B": "0.6 and 0.2",
+   "C": "0.4 and 0.4",
+   "D": "0.2 and 0.6"
+  },
+  "answer": "A",
+  "gold": [
+   125
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "4.5",
+  "q": "BatchNorm (before γ, β) normalizes a feature over the batch [2, 4, 6, 8]. What does 8 become? (Use the population variance.)",
+  "options": {
+   "A": "0.6",
+   "B": "1.34",
+   "C": "1",
+   "D": "3"
+  },
+  "answer": "B",
+  "gold": [
+   132
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "4.6",
+  "q": "BatchNorm: x = 7, batch mean 3, batch variance 4, γ = 0.5, β = −1. Output?",
+  "options": {
+   "A": "−0.5",
+   "B": "2",
+   "C": "1",
+   "D": "0"
+  },
+  "answer": "D",
+  "gold": [
+   132,
+   133
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "4.7",
+  "q": "At evaluation time, a BatchNorm layer has running mean 4, running variance 9, γ = 2, β = −1. Input x = 10. Output?",
+  "options": {
+   "A": "3",
+   "B": "2",
+   "C": "5",
+   "D": "11"
+  },
+  "answer": "A",
+  "gold": [
+   133
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "4.9",
+  "q": "A feature has value 7 in a batch [7, 3]. In train mode, BatchNorm gives x̂ = 1 (mean 5, std 2). In eval mode with running mean 1 and running variance 9, what is x̂ ?",
+  "options": {
+   "A": "1",
+   "B": "2",
+   "C": "0",
+   "D": "6"
+  },
+  "answer": "B",
+  "gold": [
+   133,
+   134
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "4.12",
+  "q": "Training loss = data loss + λ‖w‖². Data loss = 1, λ = 0.5, w = (1, 2). Total loss?",
+  "options": {
+   "A": "2.5",
+   "B": "6",
+   "C": "3.5",
+   "D": "1.5"
+  },
+  "answer": "C",
+  "gold": [
+   137
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "4.15",
+  "q": "Inverted dropout with keep probability q = 0.75. A kept activation h = 3. Its value during training?",
+  "options": {
+   "A": "4",
+   "B": "3",
+   "C": "2.25",
+   "D": "0.75"
+  },
+  "answer": "A",
+  "gold": [
+   140,
+   141
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "5.1",
+  "q": "A scalar RNN uses h_t = 0.5·h_{t−1} + x_t with h_0 = 0. Inputs x = (4, 2, −2). What is h_3?",
+  "options": {
+   "A": "−2",
+   "B": "4",
+   "C": "0",
+   "D": "2"
+  },
+  "answer": "C",
+  "gold": [
+   161,
+   162
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "5.4",
+  "q": "For h_t = a·h_{t−1} + x_t with a = 0.5, what is ∂h_3/∂h_1?",
+  "options": {
+   "A": "0.5",
+   "B": "0.125",
+   "C": "0.25",
+   "D": "1"
+  },
+  "answer": "C",
+  "gold": [
+   167,
+   168
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "5.12",
+  "q": "LSTM cell update c_new = f·c_old + i·g. With c_old = 2, f = 0.5, i = 1, g = 3, what is c_new?",
+  "options": {
+   "A": "4",
+   "B": "5",
+   "C": "6",
+   "D": "3"
+  },
+  "answer": "A",
+  "gold": [
+   175,
+   176
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "5.13",
+  "q": "LSTM: c_old = 3, f = 0.9, i = 0.5, g = 0.7. c_new?",
+  "options": {
+   "A": "3.05",
+   "B": "0.35",
+   "C": "3.7",
+   "D": "2.7"
+  },
+  "answer": "A",
+  "gold": [
+   175,
+   176
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "6.1",
+  "q": "Attention weights are 0.2, 0.3, 0.5 on scalar values 1, 5, 9. What is the output?",
+  "options": {
+   "A": "5",
+   "B": "6.2",
+   "C": "15",
+   "D": "4.5"
+  },
+  "answer": "B",
+  "gold": [
+   183,
+   187
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "6.2",
+  "q": "Same weights (0.2, 0.3, 0.5) on value vectors (1, 0), (5, 2), (9, 4). What is the second feature of the output?",
+  "options": {
+   "A": "6",
+   "B": "2.6",
+   "C": "6.2",
+   "D": "2"
+  },
+  "answer": "B",
+  "gold": [
+   187,
+   188
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "6.5",
+  "q": "In scaled dot-product attention, q·k = 8 and key dimension d = 16. What is the scaled score?",
+  "options": {
+   "A": "2",
+   "B": "128",
+   "C": "0.5",
+   "D": "8"
+  },
+  "answer": "A",
+  "gold": [
+   190
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "7.4",
+  "q": "What is A after a second layer? (After layer 1: A = 2, B = 3, C = 4.)",
+  "options": {
+   "A": "2",
+   "B": "3",
+   "C": "2.5",
+   "D": "3.5"
+  },
+  "answer": "C",
+  "gold": [
+   221,
+   222
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ },
+ {
+  "id": "7.10",
+  "q": "A GNN layer maps 16-dim node features to 32-dim using W_self (16×32), W_neighbor (16×32), and a 32-dim bias. How many parameters?",
+  "options": {
+   "A": "Depends on the number of nodes",
+   "B": "1056",
+   "C": "544",
+   "D": "1024"
+  },
+  "answer": "B",
+  "gold": [
+   226,
+   227
+  ],
+  "gold_file": "F26-midterm-review-250p.pdf",
+  "inSlides": true
+ }
+]

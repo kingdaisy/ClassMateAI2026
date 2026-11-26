@@ -1,0 +1,524 @@
+{
+  "generated": "2026-11-24",
+  "purpose": "Which of the 167 bank questions require arithmetic on numbers given in the stem, i.e. cannot be answered by reading a slide. Needed because --course-only disables the calculator along with the web, which makes these unanswerable in that condition.",
+  "rule": "stem contains a digit AND the question has >=3 options AND >=75% of options are numeric-dominated (digit count >= letter count). Plus a manual list, each with a reason.",
+  "counts": {
+    "total_bank": 167,
+    "computational": 56,
+    "share": 0.335,
+    "by_rule": 55,
+    "manual": 1
+  },
+  "source": {
+    "runs": "results/openai-baseline-2026-11-22/runs.jsonl",
+    "runs_sha256": "6364a7b69d0baa860020af014b81849d082e7368b6dd28f4c6dd6498a59bf79e"
+  },
+  "ids": [
+    "1.12",
+    "1.13",
+    "1.18",
+    "1.19",
+    "1.21",
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.8",
+    "2.9",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17",
+    "2.18",
+    "2.19",
+    "2.20",
+    "2.22",
+    "2.23",
+    "2.24",
+    "2.25",
+    "2.28",
+    "2.29",
+    "3.4",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.13",
+    "3.17",
+    "3.19",
+    "3.20",
+    "3.25",
+    "3.27",
+    "3.28",
+    "4.2",
+    "4.5",
+    "4.6",
+    "4.7",
+    "4.9",
+    "4.12",
+    "4.15",
+    "5.1",
+    "5.4",
+    "5.12",
+    "5.13",
+    "6.1",
+    "6.2",
+    "6.5",
+    "7.4",
+    "7.10"
+  ],
+  "items": [
+    {
+      "id": "1.12",
+      "stem": "A defect detector gives TP = 18, FP = 6, FN = 12. What are precision and recall?",
+      "numeric_option_fraction": 0.0,
+      "selected_by": "manual",
+      "manual_reason": "选项写成 'Precision 0.75, recall 0.60'，字母多于数字，规则漏判；题目本身是纯计算",
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "1.13",
+      "stem": "Precision is 0.5 and recall is 1.0. What is the F1 score?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "1.18",
+      "stem": "Unweighted kNN regression with k = 4. The four nearest targets are 3, 5, 8, 12. Prediction?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "1.19",
+      "stem": "You have 1,000 training examples with 20 features each. How many parameters does a 5-nearest-neighbor classifier LEARN?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "1.21",
+      "stem": "A k-means cluster contains points 0, 4, 8. With the center at the cluster mean, what is the cluster's objective J?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.1",
+      "stem": "Each example is a 28*28 image flattened into features, and the first hidden layer has 128 neurons. What is the shape of W1 (row-vector convention), and the layer output for one example?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.2",
+      "stem": "A dense network has widths 3 → 5 → 2 (input, hidden, output), with biases. How many trainable parameters?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.3",
+      "stem": "A dense network with NO biases has widths 4, 6, 6, 3. If both hidden widths double to 12, how many weights does it have?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.4",
+      "stem": "An MLP 784 → 128 → 128 → 10 with biases. How many parameters?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.5",
+      "stem": "Two layers with no activation between them: h = 4x - 1 and y = -2h + 3. Which single layer is equivalent?",
+      "numeric_option_fraction": 0.75,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.8",
+      "stem": "Inputs x1 = 2, x2 = -1. Hidden h1 = ReLU(x1 + 2x2 + 1), h2 = ReLU(-x1). Output y = 3h1 - 2h2 + 0.5. What is y?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.9",
+      "stem": "One neuron receives inputs 1, 2, 3 with weights 4, 5, 6, sums them, and applies a linear activation that multiplies by 3. Output?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.13",
+      "stem": "Input width 32, kernel 3, padding 1, stride 1. Output width?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.14",
+      "stem": "Input width 28, kernel 5, padding 0, stride 1. Output width?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.15",
+      "stem": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.16",
+      "stem": "Input width n = 9, padding 1, kernel 3, stride 2. How many outputs?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.17",
+      "stem": "A 30*30*3 input passes through one convolution with a square K*K kernel, stride 1, padding 0, giving 26*26*8. What is K?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.18",
+      "stem": "A first conv layer maps (32, 32, 3) to (28, 28, 4), no padding, stride 1. Its kernel shape as (input channels, height, width, output channels)?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.19",
+      "stem": "Two 3*3 filters over a 3-channel input, one bias per filter. How many parameters?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.20",
+      "stem": "Ten 5*5 filters over a 3-channel input, with biases. How many parameters?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.22",
+      "stem": "An image is 64*64*3. How many parameters does ONE 1*1 conv filter have, without bias?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.23",
+      "stem": "A 1*1 conv layer maps 64 input channels to 16 output channels, with biases. Parameters?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.24",
+      "stem": "A direct 3*3 conv maps 64 channels to 32 channels, with biases. Parameters?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "2.25",
+      "stem": "A 1*1 conv has weights (3, -1) over 2 channels and bias 2. At one position the channels are (1, 4). Output?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.28",
+      "stem": "A batch of 2 RGB images of size 32*32 goes through 6 filters of size 5*5, stride 1, no padding. Output tensor shape (N * C * H * W)?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "2.29",
+      "stem": "2*2 max pooling with stride 2 is applied to rows [1,1,2,4], [5,6,7,8], [3,2,1,0], [1,2,3,4]. Output?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "3.4",
+      "stem": "Loss L = ½(y - t)² with t = 5 and y = 2. What is dL/dy?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "3.6",
+      "stem": "Current weight 2.0, gradient -0.5, learning rate 0.1. New weight?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "3.7",
+      "stem": "f(x, y, z) = (x + y)·z with x = -2, y = 5, z = -4. What is ∂f/∂x?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "3.8",
+      "stem": "One path: x = 2, z = wx + b with w = 2, b = -1, h = ReLU(z), y = v·h with v = 1, target t = 1, L = ½(y - t)². What is dL/dw?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "3.9",
+      "stem": "A 2-2-1 network has y = v1h1 + v2h2 + c with h1 = 1.5, h2 = 1, prediction y = 1, target t = 2, and L = (y - t)². What is ∂L/∂v1?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "3.10",
+      "stem": "Same network: hidden signals δ = ∂L/∂z = (-2, +1), inputs x = (1, 2). What is ∂L/∂w12 (input 2 → hidden 1)?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "3.11",
+      "stem": "With learning rate 0.05, a parameter v1 = 1 has gradient -3. After one step, v1 = ?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "3.13",
+      "stem": "A ReLU unit has w = -0.7, b = -0.5, and input x = 1. What is dL/dw?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "3.17",
+      "stem": "A residual block computes y = x + F(x). Given ∂L/∂y = 2 and F′(x) = 0.5, what is ∂L/∂x?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "3.19",
+      "stem": "Global norm clipping with threshold c = 5 is applied to g = (6, 8). Result?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "3.20",
+      "stem": "Global norm clipping with threshold 2 is applied to g = (3, 4). Result?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "3.25",
+      "stem": "With momentum m_new = 0.5·m_old + g and w_new = w - 0.1·m_new: g = 2 and m_old = 4. How much does w change?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "3.27",
+      "stem": "A model predicts wx with loss (wx - y)² (no ½). x = 2, y = 4, w = 1, learning rate 0.1. w after one SGD step?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "3.28",
+      "stem": "Same setup but x = 3, y = 5, w = 1, learning rate 0.05. New w?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "4.2",
+      "stem": "Two hidden units both start with weight 0.4. Each receives gradient 2 and learning rate is 0.1. After one step?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "4.5",
+      "stem": "BatchNorm (before γ, β) normalizes a feature over the batch [2, 4, 6, 8]. What does 8 become? (Use the population variance.)",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "4.6",
+      "stem": "BatchNorm: x = 7, batch mean 3, batch variance 4, γ = 0.5, β = -1. Output?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "4.7",
+      "stem": "At evaluation time, a BatchNorm layer has running mean 4, running variance 9, γ = 2, β = -1. Input x = 10. Output?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "4.9",
+      "stem": "A feature has value 7 in a batch [7, 3]. In train mode, BatchNorm gives x̂ = 1 (mean 5, std 2). In eval mode with running mean 1 and running variance 9, what is x̂ ?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "4.12",
+      "stem": "Training loss = data loss + λ‖w‖². Data loss = 1, λ = 0.5, w = (1, 2). Total loss?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "4.15",
+      "stem": "Inverted dropout with keep probability q = 0.75. A kept activation h = 3. Its value during training?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "5.1",
+      "stem": "A scalar RNN uses h_t = 0.5·h_{t-1} + x_t with h_0 = 0. Inputs x = (4, 2, -2). What is h_3?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "5.4",
+      "stem": "For h_t = a·h_{t-1} + x_t with a = 0.5, what is ∂h_3/∂h_1?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "5.12",
+      "stem": "LSTM cell update c_new = f·c_old + i·g. With c_old = 2, f = 0.5, i = 1, g = 3, what is c_new?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "5.13",
+      "stem": "LSTM: c_old = 3, f = 0.9, i = 0.5, g = 0.7. c_new?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "6.1",
+      "stem": "Attention weights are 0.2, 0.3, 0.5 on scalar values 1, 5, 9. What is the output?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "6.2",
+      "stem": "Same weights (0.2, 0.3, 0.5) on value vectors (1, 0), (5, 2), (9, 4). What is the second feature of the output?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "6.5",
+      "stem": "In scaled dot-product attention, q·k = 8 and key dimension d = 16. What is the scaled score?",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    },
+    {
+      "id": "7.4",
+      "stem": "What is A after a second layer? (After layer 1: A = 2, B = 3, C = 4.)",
+      "numeric_option_fraction": 1.0,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "error"
+    },
+    {
+      "id": "7.10",
+      "stem": "A GNN layer maps 16-dim node features to 32-dim using W_self (16*32), W_neighbor (16*32), and a 32-dim bias. How many parameters?",
+      "numeric_option_fraction": 0.75,
+      "selected_by": "rule",
+      "manual_reason": null,
+      "status_2026_11_22": "abstained"
+    }
+  ]
+}
