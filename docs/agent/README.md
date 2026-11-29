@@ -1,5 +1,13 @@
 # ClassMateAI tool agent: implementation and measured evaluation
 
+Update (2026-11-26): Groq is available for the tool-agent CLI and verifier
+comparison runner. See [Groq setup, pipeline and experiment](groq.md).
+
+Update (2026-11-22): new agent runs default to DeepEval faithfulness verification
+plus the existing reviewer. See [answer-verifier.md](answer-verifier.md) for the
+current pipeline. The November 14 measurements below are historical and do not
+evaluate this new verifier.
+
 Implemented locally on November 14, 2026, in the separate implementation checkout.
 Both increments are implemented. Live comparative answer quality remains unmeasured because
 neither the model key nor the web-search key is configured. No improvement claim is justified.

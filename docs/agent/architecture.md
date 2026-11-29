@@ -34,7 +34,17 @@ flowchart TD
     SUB -- no --> ERR
     SUB -- yes --> DET{Deterministic checks<br/>Collected IDs and locations<br/>Inline markers match citations<br/>Claim mappings and MCQ consistency}
     DET -- rejected --> O
-    DET -- passed --> REV[Bounded semantic reviewer call<br/>Original request, candidate, cited evidence<br/>Other collected evidence for contradictions<br/>NO gold answers or offline rubrics]
+    DET -- passed, default --> VF[DeepEval FaithfulnessMetric<br/>Cited evidence truths, full answer claims, verdicts<br/>Three budgeted model calls]
+    VF --> VG{Nonempty facts and claims?<br/>Score meets threshold?}
+    VG -- rejected --> O
+    VG -- passed --> REV[Bounded semantic reviewer call<br/>Original request, candidate, cited evidence<br/>Other collected evidence for contradictions<br/>NO gold answers or offline rubrics]
+    DET -- minicheck --> MC[Score each claim against its citations<br/>Check arithmetic and the selected option]
+    MC -- all checks pass --> REV
+    MC -- rejected with attempts remaining --> O
+    MC -- final support rejection --> ABS
+    MC -- inference failure --> FAIL
+    DET -- legacy ablation --> REV
+    VF -- verification failure --> FAIL
     REV --> J{Original question covered?<br/>Claims supported?<br/>Contradictions and uncertainty handled?<br/>Course authority respected?}
     J -- rejected --> O
     J -- approved --> OK[Answered with course, web, mixed<br/>or calculation provenance]

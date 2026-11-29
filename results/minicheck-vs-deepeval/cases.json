@@ -1,0 +1,330 @@
+[
+  {
+    "id": "tree-candidate",
+    "expected": true,
+    "question": "Two decision trees are fit on the same data. Depth 2: train error 10%, validation error 15%. Depth 10: train error 0%, validation error 25%. Which do you select?",
+    "options": {
+      "A": "Whichever has lower test error",
+      "B": "Depth 10, because training error is lowest",
+      "C": "Depth 2, because validation error is lowest",
+      "D": "Average the two trees' training errors and pick the closer one"
+    },
+    "choice": "C",
+    "answer": "Answer: C. Depth 2, because validation error is lowest. [csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0] The tree with depth 2 has a validation error of 15%, which is lower than the 25% validation error of the depth‑10 tree, so it should be selected based on validation performance. [csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0]",
+    "claims": [
+      {
+        "text": "Depth 2, because validation error is lowest.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0"
+        ]
+      },
+      {
+        "text": "The tree with depth 2 has a validation error of 15%, which is lower than the 25% validation error of the depth‑10 tree, so it should be selected based on validation performance.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0",
+        "text": "Choosing a Model with Validation, Then Testing OnceTwo decision trees fit on the same 80 training photos (illustrative results)\n051015202530Candidate B: depth 10\nCandidate A: depth 2\nValidation error (%)Training error (%)\nTraining: 8/80 errors (10%)Validation: 3/20 errors (15%)Training: 0/80 errors (0%)Validation: 5/20 errors (25%)\nSelect A: lower validation errorChoice frozenA on test: 4/20 errors (20%)Test is not used to switch candidate\nReview 6 / 250"
+      }
+    ]
+  },
+  {
+    "id": "tree-test-reversed",
+    "expected": false,
+    "question": "Two decision trees are fit on the same data. Depth 2: train error 10%, validation error 15%. Depth 10: train error 0%, validation error 25%. Which do you select?",
+    "options": null,
+    "choice": null,
+    "answer": "The test set is used to switch the selected candidate after model selection. [csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0]",
+    "claims": [
+      {
+        "text": "The test set is used to switch the selected candidate after model selection.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0",
+        "text": "Choosing a Model with Validation, Then Testing OnceTwo decision trees fit on the same 80 training photos (illustrative results)\n051015202530Candidate B: depth 10\nCandidate A: depth 2\nValidation error (%)Training error (%)\nTraining: 8/80 errors (10%)Validation: 3/20 errors (15%)Training: 0/80 errors (0%)Validation: 5/20 errors (25%)\nSelect A: lower validation errorChoice frozenA on test: 4/20 errors (20%)Test is not used to switch candidate\nReview 6 / 250"
+      }
+    ]
+  },
+  {
+    "id": "clip-candidate",
+    "expected": true,
+    "question": "Can gradient clipping fix vanishing gradients?",
+    "options": {
+      "A": "Partly",
+      "B": "Yes, it normalizes gradients into a fixed range",
+      "C": "Yes, it enlarges small gradients",
+      "D": "No, clipping is a tool for exploding gradients"
+    },
+    "choice": "D",
+    "answer": "Answer: D. Gradient clipping is a tool for exploding gradients, not for fixing vanishing gradients. [csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0] It rescales only gradients whose norm exceeds a threshold and never enlarges small gradients, so it cannot address the vanishing gradient problem. [csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0]",
+    "claims": [
+      {
+        "text": "Gradient clipping is a tool for exploding gradients, not for fixing vanishing gradients.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0"
+        ]
+      },
+      {
+        "text": "It rescales only gradients whose norm exceeds a threshold and never enlarges small gradients, so it cannot address the vanishing gradient problem.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0",
+        "text": "Solution: Clipping a Small GradientD. Leaves it unchanged\n1||g|| = sqrt(0.03^2 + 0.04^2) = 0.05, so the factor is min(1, 1/0.05) = min(1, 20) = 1.2A factor of 1 leaves g = (0.03, 0.04) unchanged. Clipping rescales only gradients whose norm exceeds the threshold.3Common error: treating clipping as a fix for vanishing gradients. The min caps large gradients and never enlarges small ones.Adapted from archived midterm Q53\nReview 159 / 250"
+      }
+    ]
+  },
+  {
+    "id": "clip-reversed",
+    "expected": false,
+    "question": "Can gradient clipping fix vanishing gradients?",
+    "options": null,
+    "choice": null,
+    "answer": "Gradient clipping increases small gradients so that vanishing gradients recover. [csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0]",
+    "claims": [
+      {
+        "text": "Gradient clipping increases small gradients so that vanishing gradients recover.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0",
+        "text": "Solution: Clipping a Small GradientD. Leaves it unchanged\n1||g|| = sqrt(0.03^2 + 0.04^2) = 0.05, so the factor is min(1, 1/0.05) = min(1, 20) = 1.2A factor of 1 leaves g = (0.03, 0.04) unchanged. Clipping rescales only gradients whose norm exceeds the threshold.3Common error: treating clipping as a fix for vanishing gradients. The min caps large gradients and never enlarges small ones.Adapted from archived midterm Q53\nReview 159 / 250"
+      }
+    ]
+  },
+  {
+    "id": "conv-derive",
+    "expected": true,
+    "question": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+    "options": {
+      "A": "5",
+      "B": "11",
+      "C": "6",
+      "D": "10"
+    },
+    "choice": "C",
+    "answer": "Answer: C. For the given parameters the convolution output width is the padded width minus the kernel width, divided by the stride, plus one. [csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0] (11 + 2 * 1 - 3) // 2 + 1 = 6 [csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0]",
+    "claims": [
+      {
+        "text": "For the given parameters the convolution output width is the padded width minus the kernel width, divided by the stride, plus one.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0"
+        ]
+      },
+      {
+        "text": "(11 + 2 * 1 - 3) // 2 + 1 = 6",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0",
+        "text": "How Many Windows Fit? Output SizeWith n = 9, p = 1, k = 3 and s = 2, windows start at padded indices 0, 2, 4, 6 and 8, giving 5 outputs.n = 9, p = 1, k = 3, s = 2012345678910Padded indices 0…10Gray padding adds two cells.Valid starts: 0, 2, 4, 6, 8\nEach window covers k = 3 adjacent cells.Output width = (n + 2p − k) / s + 1 = 5(9 + 2 − 3) / 2 + 1 = 4 moves + the first window = 5 outputs.\nReview 74 / 250"
+      }
+    ]
+  },
+  {
+    "id": "conv-arithmetic-wrong",
+    "expected": false,
+    "question": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+    "options": {
+      "A": "5",
+      "B": "11",
+      "C": "6",
+      "D": "10"
+    },
+    "choice": "A",
+    "answer": "Answer: A. For the given parameters the convolution output width is the padded width minus the kernel width, divided by the stride, plus one. [csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0] (11 + 2 * 1 - 3) // 2 + 1 = 5 [csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0]",
+    "claims": [
+      {
+        "text": "For the given parameters the convolution output width is the padded width minus the kernel width, divided by the stride, plus one.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0"
+        ]
+      },
+      {
+        "text": "(11 + 2 * 1 - 3) // 2 + 1 = 5",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0",
+        "text": "How Many Windows Fit? Output SizeWith n = 9, p = 1, k = 3 and s = 2, windows start at padded indices 0, 2, 4, 6 and 8, giving 5 outputs.n = 9, p = 1, k = 3, s = 2012345678910Padded indices 0…10Gray padding adds two cells.Valid starts: 0, 2, 4, 6, 8\nEach window covers k = 3 adjacent cells.Output width = (n + 2p − k) / s + 1 = 5(9 + 2 − 3) / 2 + 1 = 4 moves + the first window = 5 outputs.\nReview 74 / 250"
+      }
+    ]
+  },
+  {
+    "id": "tree-paraphrase",
+    "expected": true,
+    "question": "Two decision trees are fit on the same data. Depth 2: train error 10%, validation error 15%. Depth 10: train error 0%, validation error 25%. Which do you select?",
+    "options": null,
+    "choice": null,
+    "answer": "Validation performance determines the choice, which is frozen before testing. [csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0]",
+    "claims": [
+      {
+        "text": "Validation performance determines the choice, which is frozen before testing.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0",
+        "text": "Choosing a Model with Validation, Then Testing OnceTwo decision trees fit on the same 80 training photos (illustrative results)\n051015202530Candidate B: depth 10\nCandidate A: depth 2\nValidation error (%)Training error (%)\nTraining: 8/80 errors (10%)Validation: 3/20 errors (15%)Training: 0/80 errors (0%)Validation: 5/20 errors (25%)\nSelect A: lower validation errorChoice frozenA on test: 4/20 errors (20%)Test is not used to switch candidate\nReview 6 / 250"
+      }
+    ]
+  },
+  {
+    "id": "tree-unsupported",
+    "expected": false,
+    "question": "Two decision trees are fit on the same data. Depth 2: train error 10%, validation error 15%. Depth 10: train error 0%, validation error 25%. Which do you select?",
+    "options": null,
+    "choice": null,
+    "answer": "The training set contains exactly 40 indoor photos and 40 outdoor photos. [csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0]",
+    "claims": [
+      {
+        "text": "The training set contains exactly 40 indoor photos and 40 outdoor photos.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p6::s5::c0",
+        "text": "Choosing a Model with Validation, Then Testing OnceTwo decision trees fit on the same 80 training photos (illustrative results)\n051015202530Candidate B: depth 10\nCandidate A: depth 2\nValidation error (%)Training error (%)\nTraining: 8/80 errors (10%)Validation: 3/20 errors (15%)Training: 0/80 errors (0%)Validation: 5/20 errors (25%)\nSelect A: lower validation errorChoice frozenA on test: 4/20 errors (20%)Test is not used to switch candidate\nReview 6 / 250"
+      }
+    ]
+  },
+  {
+    "id": "clip-example",
+    "expected": true,
+    "question": "Can gradient clipping fix vanishing gradients?",
+    "options": null,
+    "choice": null,
+    "answer": "At a threshold of 1, the gradient (0.03, 0.04) is unchanged by clipping. [csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0]",
+    "claims": [
+      {
+        "text": "At a threshold of 1, the gradient (0.03, 0.04) is unchanged by clipping.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p159::s158::c0",
+        "text": "Solution: Clipping a Small GradientD. Leaves it unchanged\n1||g|| = sqrt(0.03^2 + 0.04^2) = 0.05, so the factor is min(1, 1/0.05) = min(1, 20) = 1.2A factor of 1 leaves g = (0.03, 0.04) unchanged. Clipping rescales only gradients whose norm exceeds the threshold.3Common error: treating clipping as a fix for vanishing gradients. The min caps large gradients and never enlarges small ones.Adapted from archived midterm Q53\nReview 159 / 250"
+      }
+    ]
+  },
+  {
+    "id": "clip-wrong-page",
+    "expected": false,
+    "question": "Can gradient clipping fix vanishing gradients?",
+    "options": null,
+    "choice": null,
+    "answer": "Clipping leaves a small gradient unchanged. [csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0]",
+    "claims": [
+      {
+        "text": "Clipping leaves a small gradient unchanged.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0",
+        "text": "Four Symbols for One Convolution RowA standard convolution with input width n = 9, padding p = 1, kernel size k = 3 and stride s = 2.01234567890n = 9 input positions\np = 1 p = 1nInput width before paddingpZero cells added on each sidekWindow widthsStep between window startsHere: k = 3, s = 2Lowercase n: widthUppercase N: often batch sizeLowercase n is a spatial length, while uppercase N often denotes batch size.\nReview 73 / 250"
+      }
+    ]
+  },
+  {
+    "id": "conv-citations-aligned",
+    "expected": true,
+    "question": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+    "options": null,
+    "choice": null,
+    "answer": "Lowercase n denotes input width before padding. [csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0] For a width of 9, padding of 1, kernel width of 3 and stride of 2, there are five outputs. [csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0]",
+    "claims": [
+      {
+        "text": "Lowercase n denotes input width before padding.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0"
+        ]
+      },
+      {
+        "text": "For a width of 9, padding of 1, kernel width of 3 and stride of 2, there are five outputs.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0",
+        "text": "Four Symbols for One Convolution RowA standard convolution with input width n = 9, padding p = 1, kernel size k = 3 and stride s = 2.01234567890n = 9 input positions\np = 1 p = 1nInput width before paddingpZero cells added on each sidekWindow widthsStep between window startsHere: k = 3, s = 2Lowercase n: widthUppercase N: often batch sizeLowercase n is a spatial length, while uppercase N often denotes batch size.\nReview 73 / 250"
+      },
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0",
+        "text": "How Many Windows Fit? Output SizeWith n = 9, p = 1, k = 3 and s = 2, windows start at padded indices 0, 2, 4, 6 and 8, giving 5 outputs.n = 9, p = 1, k = 3, s = 2012345678910Padded indices 0…10Gray padding adds two cells.Valid starts: 0, 2, 4, 6, 8\nEach window covers k = 3 adjacent cells.Output width = (n + 2p − k) / s + 1 = 5(9 + 2 − 3) / 2 + 1 = 4 moves + the first window = 5 outputs.\nReview 74 / 250"
+      }
+    ]
+  },
+  {
+    "id": "conv-citations-swapped",
+    "expected": false,
+    "question": "Input width 11, kernel 3, padding 1, stride 2. Output width?",
+    "options": null,
+    "choice": null,
+    "answer": "Lowercase n denotes input width before padding. [csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0] For a width of 9, padding of 1, kernel width of 3 and stride of 2, there are five outputs. [csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0]",
+    "claims": [
+      {
+        "text": "Lowercase n denotes input width before padding.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0"
+        ]
+      },
+      {
+        "text": "For a width of 9, padding of 1, kernel width of 3 and stride of 2, there are five outputs.",
+        "evidence_ids": [
+          "csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p74::s73::c0",
+        "text": "How Many Windows Fit? Output SizeWith n = 9, p = 1, k = 3 and s = 2, windows start at padded indices 0, 2, 4, 6 and 8, giving 5 outputs.n = 9, p = 1, k = 3, s = 2012345678910Padded indices 0…10Gray padding adds two cells.Valid starts: 0, 2, 4, 6, 8\nEach window covers k = 3 adjacent cells.Output width = (n + 2p − k) / s + 1 = 5(9 + 2 − 3) / 2 + 1 = 4 moves + the first window = 5 outputs.\nReview 74 / 250"
+      },
+      {
+        "passage_id": "csci566::slides/F26-midterm-review-250p.pdf::p73::s72::c0",
+        "text": "Four Symbols for One Convolution RowA standard convolution with input width n = 9, padding p = 1, kernel size k = 3 and stride s = 2.01234567890n = 9 input positions\np = 1 p = 1nInput width before paddingpZero cells added on each sidekWindow widthsStep between window startsHere: k = 3, s = 2Lowercase n: widthUppercase N: often batch sizeLowercase n is a spatial length, while uppercase N often denotes batch size.\nReview 73 / 250"
+      }
+    ]
+  }
+]

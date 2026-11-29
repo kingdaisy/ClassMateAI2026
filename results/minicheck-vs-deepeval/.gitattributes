@@ -1,0 +1,2 @@
+# The replay records identify this frozen input by its on-disk SHA-256.
+cases.json text eol=crlf

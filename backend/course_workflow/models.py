@@ -30,9 +30,29 @@ class ModelServiceError(RuntimeError):
         self.transport_attempts = transport_attempts or []
 
 
+class ModelOutputError(ValueError):
+    """Provider rejected generated output; the controller may repair within its budget."""
+
+    def __init__(self, *, http_status, provider_error_code, transport_attempts):
+        super().__init__("Provider generated invalid structured output; follow the response schema")
+        self.http_status = http_status
+        self.provider_error_code = provider_error_code
+        self.transport_attempts = transport_attempts
+
+
 def load_local_env():
     """Only this explicit file; an exported environment variable takes precedence."""
     load_dotenv(BACKEND / ".env", override=False)
+
+
+def create_live_model(provider="gemini", model_id=None, timeout_ms=30000):
+    if provider == "gemini":
+        return GeminiModel(model_id, timeout_ms=timeout_ms)
+    if provider == "groq":
+        from .groq_model import GroqModel
+
+        return GroqModel(model_id, timeout_ms=timeout_ms)
+    raise ConfigurationError(f"Unknown model provider: {provider}")
 
 
 class GeminiModel:

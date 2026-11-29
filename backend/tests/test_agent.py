@@ -1,12 +1,14 @@
 """Controller engineering tests only. Scripted replies are NOT answer-quality evidence."""
 
 import json
+import signal
 import time
 
 import pytest
 from course_workflow.agent import AgentConfig, run_agent_question
 from course_workflow.agent_tools import TavilyWeb, calculate, public_url
 from course_workflow.interfaces import ModelReply
+from course_workflow.models import ModelOutputError
 
 
 class Capture:
@@ -84,6 +86,8 @@ def review(accepted=True):
 
 def run(replies, **kw):
     recorder, model = Capture(), Scripted(replies)
+    # Preserve the original controller regression suite as the explicit legacy ablation.
+    kw.setdefault("config", AgentConfig(answer_verifier="legacy"))
     result = run_agent_question(
         "Explain gradient clipping.",
         "test",
@@ -100,6 +104,73 @@ def test_direct_abstention_has_no_mandatory_search():
     assert result["status"] == "abstained"
     assert trace["retrieved_passages"] == []
     assert len(trace["model_calls"]) == 1
+
+
+def test_provider_output_repair_counts_failed_call_and_retains_error():
+    class OneBadOutput(Scripted):
+        failed = False
+
+        def complete(self, **kwargs):
+            if not self.failed:
+                self.failed = True
+                raise ModelOutputError(
+                    http_status=400,
+                    provider_error_code="tool_use_failed",
+                    transport_attempts=[{"attempt": 1, "status": "error"}],
+                )
+            return super().complete(**kwargs)
+
+    model, capture = OneBadOutput([action("abstain", reason="No evidence.")]), Capture()
+    result = run_agent_question(
+        "Q?",
+        "test",
+        model=model,
+        retriever=Retriever(),
+        recorder=capture,
+        config=AgentConfig(answer_verifier="legacy", max_model_calls=2),
+    )
+    assert result["status"] == "abstained"
+    assert len(capture.record["model_calls"]) == 2
+    assert capture.record["model_calls"][0]["provider_error_code"] == "tool_use_failed"
+    assert "Invalid action JSON/schema" in json.dumps(model.payloads[-1]["payload"])
+
+
+@pytest.mark.skipif(not hasattr(signal, "SIGALRM"), reason="POSIX deadline timing")
+def test_provider_wait_uses_total_budget_not_per_call_budget():
+    class Waiting(Scripted):
+        def before_call(self, **kwargs):
+            time.sleep(0.04)
+
+    recorder = Capture()
+    result = run_agent_question(
+        "Q?",
+        "test",
+        retriever=Retriever(),
+        model=Waiting([action("abstain", reason="No evidence.")]),
+        recorder=recorder,
+        config=AgentConfig(answer_verifier="legacy", call_seconds=0.02, total_seconds=1),
+    )
+    assert result["status"] == "abstained"
+    assert recorder.record["model_calls"][0]["client_pacing_ms"] >= 30
+
+
+@pytest.mark.skipif(not hasattr(signal, "SIGALRM"), reason="POSIX deadline timing")
+def test_provider_wait_cannot_escape_total_deadline():
+    class Waiting(Scripted):
+        def before_call(self, **kwargs):
+            time.sleep(0.2)
+
+    model, recorder = Waiting([]), Capture()
+    result = run_agent_question(
+        "Q?",
+        "test",
+        retriever=Retriever(),
+        model=model,
+        recorder=recorder,
+        config=AgentConfig(answer_verifier="legacy", call_seconds=0.01, total_seconds=0.03),
+    )
+    assert result["error_category"] == "budget_exhausted"
+    assert model.payloads == []
 
 
 def test_search_submit_and_trace_compatibility():
@@ -156,6 +227,41 @@ def test_invalid_citations_rejected_before_reviewer():
     assert result["status"] == "abstained"
     assert all(c["task"] != "submission_review" for c in trace["model_calls"])
     assert trace["tool_observations"][0]["accepted"] is False
+
+
+def test_missing_submission_fields_have_repairable_feedback():
+    invalid = submit()
+    del invalid["arguments"]["cited_passage_ids"]
+    result, trace, model = run(
+        [action("search_course", query="clipping"), invalid, submit(), review()]
+    )
+    assert result["status"] == "answered"
+    feedback = trace["tool_observations"][1]["feedback"]
+    assert "cited_passage_ids: missing" in feedback
+    assert "cited_passage_ids: missing" in json.dumps(model.payloads[2]["payload"])
+    assert [c["task"] for c in trace["model_calls"]].count("submission_review") == 1
+
+
+def test_citation_before_period_does_not_break_claim_matching():
+    candidate = submit()
+    candidate["arguments"]["answer_text"] = "Clipping preserves direction [chunk]."
+    result, _, _ = run([action("search_course", query="clipping"), candidate, review()])
+    assert result["status"] == "answered"
+
+
+def test_citation_normalization_does_not_hide_changed_claim_meaning():
+    candidate = submit()
+    candidate["arguments"]["answer_text"] = "Clipping does not preserve direction [chunk]."
+    result, trace, _ = run(
+        [
+            action("search_course", query="clipping"),
+            candidate,
+            action("abstain", reason="Cannot support the claim."),
+        ]
+    )
+    assert result["status"] == "abstained"
+    assert "claims[0].text" in trace["tool_observations"][1]["feedback"]
+    assert not any(c["task"] == "submission_review" for c in trace["model_calls"])
 
 
 class Web:
@@ -266,6 +372,7 @@ def test_budget_exhaustion_is_error(config, replies):
     assert result["error_category"] == "budget_exhausted"
 
 
+@pytest.mark.skipif(not hasattr(signal, "SIGALRM"), reason="POSIX hard deadline test")
 def test_hard_model_timeout():
     class Slow(Scripted):
         def complete(self, **kw):

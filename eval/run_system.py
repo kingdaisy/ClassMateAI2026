@@ -46,7 +46,7 @@ def load_backend(args):
     for p in (root, root / "backend"):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
-    from course_workflow.models import GeminiModel, load_local_env
+    from course_workflow.models import create_live_model, load_local_env
     from course_workflow.workflow import run_course_question
 
     if args.system == "agent":
@@ -61,11 +61,13 @@ def load_backend(args):
                 max_actions=args.max_actions,
                 max_model_calls=args.max_model_calls,
                 total_seconds=args.total_seconds,
+                answer_verifier=args.answer_verifier,
+                faithfulness_threshold=args.faithfulness_threshold,
             ),
         )
 
     load_local_env()
-    model = GeminiModel(args.model) if args.model else GeminiModel()
+    model = create_live_model(getattr(args, "provider", "gemini"), args.model)
     model.timeout_ms = 30000
     model.max_service_attempts = 1
     if args.retriever == "corpusdb":
@@ -74,7 +76,11 @@ def load_backend(args):
 
         retriever = CorpusDBRetriever(args.db, corpus_id_override=args.db_corpus_id)
     else:
-        from course_workflow.fixtures import DEFAULT_PACK, FixtureRetriever, load_evidence_pages
+        from course_workflow.fixtures import (
+            DEFAULT_PACK,
+            FixtureRetriever,
+            load_evidence_pages,
+        )
 
         manifest = json.loads((DEFAULT_PACK / "corpus_manifest.json").read_text())
         retriever = FixtureRetriever(load_evidence_pages(DEFAULT_PACK), manifest["corpus_id"])
@@ -157,14 +163,23 @@ def main():
     ap.add_argument("--max-actions", type=int, default=12)
     ap.add_argument("--max-model-calls", type=int, default=16)
     ap.add_argument("--total-seconds", type=float, default=180)
+    ap.add_argument(
+        "--answer-verifier",
+        choices=["minicheck", "deepeval", "legacy"],
+        default="deepeval",
+    )
+    ap.add_argument("--faithfulness-threshold", type=float, default=1.0)
     ap.add_argument("--retriever", choices=["corpusdb", "fixture"], default="corpusdb")
     ap.add_argument("--db", default="corpus/course.db", help="Part 1 SQLite file")
     ap.add_argument(
-        "--db-corpus-id", default=None, help="corpus_id used at ingest time (None = all)"
+        "--db-corpus-id",
+        default=None,
+        help="corpus_id used at ingest time (None = all)",
     )
     ap.add_argument("--corpus-id", default="csci566", help="corpus_id passed to the workflow")
     ap.add_argument("--repo-root", default=".")
-    ap.add_argument("--model", default=None, help="Gemini model id (default: backend default)")
+    ap.add_argument("--model", default=None, help="Provider model id (default: backend default)")
+    ap.add_argument("--provider", choices=["gemini", "groq"], default="gemini")
     ap.add_argument("--retrieval-limit", type=int, default=8)
     ap.add_argument("--limit", type=int)
     ap.add_argument("--dry", action="store_true", help="no backend; random trace-shaped records")

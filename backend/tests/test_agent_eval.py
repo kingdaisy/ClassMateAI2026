@@ -184,7 +184,12 @@ def test_review_receives_original_question_and_uncited_contradictions():
         ]
     )
     result = run_agent_question(
-        "Original complete comparison?", "test", retriever=Retriever(), model=model, recorder=cap
+        "Original complete comparison?",
+        "test",
+        retriever=Retriever(),
+        model=model,
+        recorder=cap,
+        config=AgentConfig(answer_verifier="legacy"),
     )
     payload = next(c["payload"] for c in model.payloads if c["task"] == "submission_review")
     assert payload["original_question"] == "Original complete comparison?"

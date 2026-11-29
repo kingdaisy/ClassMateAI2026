@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 from corpusdb_retriever import CorpusDBRetriever  # noqa: E402
 from course_workflow.agent import AgentConfig, run_agent_question  # noqa: E402
 from course_workflow.models import GeminiModel, load_local_env  # noqa: E402
+from course_workflow.verification import add_verifier_arguments  # noqa: E402
 from course_workflow.workflow import run_course_question  # noqa: E402
 from run_system import Capture  # noqa: E402
 
@@ -34,6 +35,7 @@ def main():
     p.add_argument("--db", required=True)
     p.add_argument("--out", default="results/agent-2026-11-14")
     p.add_argument("--model", default=None)
+    add_verifier_arguments(p)
     a = p.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -48,7 +50,9 @@ def main():
     load_local_env()
     model = GeminiModel(a.model)
     model.timeout_ms, model.max_service_attempts = 30000, 1
-    config = AgentConfig()
+    config = AgentConfig(
+        answer_verifier=a.answer_verifier, faithfulness_threshold=a.faithfulness_threshold
+    )
     retriever = CorpusDBRetriever(a.db)
     datasets = {
         name: ROOT / "data/evaluation/csci566_pilot_v1" / filename
@@ -172,6 +176,10 @@ def main():
                     a.db,
                     "--model",
                     model.model_id,
+                    "--answer-verifier",
+                    a.answer_verifier,
+                    "--faithfulness-threshold",
+                    str(a.faithfulness_threshold),
                 ]
                 subprocess.run(command, check=True)
                 f.write((out / f"{name}-{system}.jsonl").read_text())

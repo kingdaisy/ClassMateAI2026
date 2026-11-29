@@ -4,6 +4,77 @@ A local course-question interface connected to the Part 2 Python/LangGraph
 workflow. Enter a question, inspect the answer or abstention, open source pages,
 and see the evidence decision and saved run ID.
 
+## Answer verifier pipelines
+
+The tool-agent CLI and `eval/run_system.py --system agent` select one verifier per run.
+DeepEval is the default. Pass `--answer-verifier minicheck` for local inference.
+The web interface uses the separate baseline workflow.
+
+```mermaid
+flowchart TD
+    A[Agent collects evidence and submits a candidate] --> S{Validate citations and selected option}
+    S -->|invalid| F[Return feedback to the agent]
+    S -->|valid| V{Selected verifier}
+    V -->|minicheck| M[Score each submitted claim against its own cited passages]
+    M --> N[Check parseable equations and the selected option]
+    V -->|deepeval| D[Extract facts from the pooled cited evidence]
+    D --> C[Extract claims from the full answer and selected option text]
+    C --> J[Judge each claim against the extracted facts]
+    N --> P{Verifier passes?}
+    J --> P
+    P -->|yes| R{Shared reviewer approves coverage and evidence?}
+    P -->|no| F
+    R -->|no| F
+    R -->|yes| O[Return the cited answer]
+    F -->|revise or gather evidence within budget| A
+    F -->|insufficient evidence| X[Abstain]
+```
+
+**MiniCheck** builds the displayed answer from ordered claims and their citations.
+The local Flan-T5-Large model scores each claim using only its cited passages.
+Each score must reach the fixed threshold of `0.5`. The controller also recomputes standalone
+arithmetic equations and checks the selected option on multiple-choice questions.
+A correct derivation can still be rejected when the cited slide uses different numbers.
+[MiniCheck implementation](backend/course_workflow/minicheck_verifier.py)
+
+**DeepEval** uses the built-in `FaithfulnessMetric`. The configured agent model normally makes
+three calls to extract source facts, extract answer claims and judge their support.
+At the default `--faithfulness-threshold 1.0`, every extracted claim must receive `yes`.
+Empty facts or claims fail the check. Pooling citations supports cross-page explanations,
+but a claim can pass even when its inline citation points to the wrong page.
+[DeepEval implementation](backend/course_workflow/verification.py)
+
+Both paths record each attempt in `answer_verifications`. The final reviewer compares the
+candidate with the original question and checks other collected evidence for contradictions.
+`--answer-verifier legacy` runs the reviewer alone for comparison.
+[Agent controller](backend/course_workflow/agent.py)
+
+### Run the tool agent
+
+From the repository root on Linux, macOS or WSL, set `GEMINI_API_KEY` or use
+`--provider groq` with `GROQ_API_KEY`. Supply an indexed course database.
+[Course database setup](docs/agent/README.md#reproduce)
+
+```bash
+uv sync --project backend --locked
+backend/.venv/bin/python -m course_workflow.agent_cli "What does gradient clipping do?" \
+  --db /path/to/course.db --course-only --answer-verifier deepeval
+```
+
+For MiniCheck, install the optional packages into the same environment, download the pinned
+weights once, and run the command above with `--answer-verifier minicheck`.
+
+```bash
+uv pip install --python backend/.venv/bin/python -r backend/requirements-minicheck.txt
+backend/.venv/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download('lytang/MiniCheck-Flan-T5-Large', revision='96eafd01cee2d16cf81aaa2fb226b14f422a37b3', local_dir='output/minicheck-flan', allow_patterns=['*.json', 'spiece.model', 'pytorch_model.bin'])"
+```
+
+To compare decisions on the same candidate answers and evidence, use the
+[12 diagnostic cases](results/minicheck-vs-deepeval/cases.json) with the
+[verifier replay script](eval/replay_verifiers.py).
+
+中文说明包括[两条验证流程](docs/agent/minicheck.md)、[DeepEval 配置与日志](docs/agent/answer-verifier.md)、[Groq 配置](docs/agent/groq.md)和[逐例对照结果](results/minicheck-vs-deepeval/REPORT.zh.md)。
+
 ## Run
 
 Prerequisites: Node.js/npm, Python 3.11+, and uv.
