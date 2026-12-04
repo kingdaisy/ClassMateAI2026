@@ -1,0 +1,22 @@
+{
+  "name": "Final selected shared-model MCQ set",
+  "count": 182,
+  "category_counts": {
+    "Conceptual MCQs": 111,
+    "Computational MCQs": 56,
+    "Additional-topic MCQs": 15
+  },
+  "selection_source": {
+    "commit": "8a667160264de9112f9277f3df1e727ca9417649",
+    "path": "docs/presentation/2026-11-30/slide-data.json",
+    "field": "selected_questions"
+  },
+  "source_sha256": {
+    "eval/permuted_bank.json": "ed0acc66cde45574dae74aa3102328909d0476b0a22b90c954fda18677a41f1a",
+    "eval/extra_out_of_slides.json": "903e14be7865886ba600548a38d6138f4a274fae958b06d2ec5a102e126a8409"
+  },
+  "files_sha256": {
+    "questions.json": "09541afcfe71969237858b2a8dabf77789d9af47bf44d01c19df8cea0c541663",
+    "answer_keys.json": "049dbaac7f77c1b142e06eb8dac19bcba349e28875c4e54ab3a813c2c78f74de"
+  }
+}

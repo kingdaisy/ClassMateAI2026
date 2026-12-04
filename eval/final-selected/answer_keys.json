@@ -1,0 +1,1866 @@
+[
+  {
+    "dataset": "bank167",
+    "id": "1.1",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      8,
+      9
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.10",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      17
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.11",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      19
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.14",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      22
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.15",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      25
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.16",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      26,
+      27
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.17",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      28
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.2",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      7
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.20",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.22",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.23",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      40
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.3",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      6
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.4",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      6
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.5",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      20,
+      21
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.6",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      14,
+      15
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.7",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      18
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.8",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      18
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.9",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      16,
+      17
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.10",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      56
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.11",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      55
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.12",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.21",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      57,
+      75
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.26",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      77,
+      78
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.27",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      79,
+      80
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.30",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      82,
+      83
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.31",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.32",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      246
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.33",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      82
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.34",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.6",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      48,
+      49,
+      50
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.7",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.1",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      87
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.12",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.14",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      105
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.15",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      106,
+      107,
+      108
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.16",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.18",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      109
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.2",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      88
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.21",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      158,
+      159
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.22",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.23",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      110,
+      111
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.24",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      116
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.26",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      117,
+      118,
+      119
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.29",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.3",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      89
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.5",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      114,
+      115
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.1",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      123,
+      124,
+      125
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.10",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      132
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.11",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      132
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.13",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      137
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.14",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      137
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.16",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      141
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.17",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      142
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.18",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      141,
+      142,
+      143
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.19",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      145,
+      146
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.20",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      149,
+      150
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.21",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      149
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.22",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      152,
+      153
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.23",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      153,
+      154
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.24",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      123,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.25",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      156,
+      157,
+      158,
+      159
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.26",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      141,
+      156
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.3",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      123,
+      124
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.4",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      124
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.8",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      133,
+      134
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.10",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      112,
+      168
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.11",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      168
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.14",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      175
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.15",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      176
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.16",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      175
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.17",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.18",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      178
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.19",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      178,
+      179
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.2",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      160,
+      161
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.3",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      161,
+      164
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.5",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      167,
+      168
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.6",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      167
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.7",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      172
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.8",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      172,
+      173
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.9",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      173,
+      174
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.10",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      201,
+      202
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.11",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      194,
+      201,
+      202
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.12",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      192,
+      203
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.13",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      203,
+      204
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.14",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      204,
+      205
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.15",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      192,
+      201
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.16",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      201,
+      202,
+      203
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.17",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      192
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.18",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      179,
+      183
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.3",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      188
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.4",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      188
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.6",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      190,
+      191,
+      192
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.7",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      191
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.8",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      193,
+      194
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.9",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      194
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.1",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      213,
+      214,
+      215
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.11",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      240,
+      243
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.12",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      207,
+      211
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.13",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.14",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      232,
+      233,
+      234
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.15",
+    "category": "Conceptual MCQs",
+    "answer": "B",
+    "gold": [
+      233,
+      246,
+      247
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.16",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      247,
+      248,
+      249
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.17",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      248,
+      249
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.18",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      213,
+      214,
+      215
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.2",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.3",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      215
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.5",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      221,
+      222
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.6",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      213,
+      226
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.7",
+    "category": "Conceptual MCQs",
+    "answer": "C",
+    "gold": [
+      231,
+      232,
+      233,
+      234
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.8",
+    "category": "Conceptual MCQs",
+    "answer": "D",
+    "gold": [
+      233,
+      234
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.9",
+    "category": "Conceptual MCQs",
+    "answer": "A",
+    "gold": [
+      235,
+      236
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.12",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      23,
+      24
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.13",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [
+      23
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.18",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      29,
+      30
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.19",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "1.21",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      39
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.1",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [
+      42,
+      43,
+      44
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.13",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      73,
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.14",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.15",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      73,
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.16",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      74
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.17",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      84,
+      85
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.18",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.19",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      75
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.2",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      45
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.20",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      75,
+      76
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.22",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.23",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      78
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.24",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      78
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.25",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      77
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.28",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      71,
+      72
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.29",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      81
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.3",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      46,
+      47
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.4",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      43,
+      44,
+      45
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.5",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      48
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.8",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      51,
+      52,
+      53
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "2.9",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.10",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [
+      100
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.11",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      102
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.13",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [
+      105
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.17",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      109
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.19",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      112
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.20",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      112
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.25",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [
+      119
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.27",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.28",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      120,
+      121
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.4",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      104
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.6",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      113
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.7",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      90,
+      91,
+      92,
+      93,
+      94
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.8",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [
+      104
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "3.9",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      97,
+      98
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.12",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      137
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.15",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      140,
+      141
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.2",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      125
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.5",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      132
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.6",
+    "category": "Computational MCQs",
+    "answer": "D",
+    "gold": [
+      132,
+      133
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.7",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      133
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "4.9",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      133,
+      134
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.1",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      161,
+      162
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.12",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      175,
+      176
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.13",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      175,
+      176
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "5.4",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      167,
+      168
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.1",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      183,
+      187
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.2",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      187,
+      188
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "6.5",
+    "category": "Computational MCQs",
+    "answer": "A",
+    "gold": [
+      190
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.10",
+    "category": "Computational MCQs",
+    "answer": "B",
+    "gold": [
+      226,
+      227
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "bank167",
+    "id": "7.4",
+    "category": "Computational MCQs",
+    "answer": "C",
+    "gold": [
+      221,
+      222
+    ],
+    "gold_file": "F26-midterm-review-250p.pdf"
+  },
+  {
+    "dataset": "extra15",
+    "id": "x1",
+    "category": "Additional-topic MCQs",
+    "answer": "B",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x10",
+    "category": "Additional-topic MCQs",
+    "answer": "B",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x11",
+    "category": "Additional-topic MCQs",
+    "answer": "C",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x12",
+    "category": "Additional-topic MCQs",
+    "answer": "D",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x13",
+    "category": "Additional-topic MCQs",
+    "answer": "A",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x14",
+    "category": "Additional-topic MCQs",
+    "answer": "B",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x15",
+    "category": "Additional-topic MCQs",
+    "answer": "C",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x2",
+    "category": "Additional-topic MCQs",
+    "answer": "C",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x3",
+    "category": "Additional-topic MCQs",
+    "answer": "A",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x4",
+    "category": "Additional-topic MCQs",
+    "answer": "D",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x5",
+    "category": "Additional-topic MCQs",
+    "answer": "B",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x6",
+    "category": "Additional-topic MCQs",
+    "answer": "A",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x7",
+    "category": "Additional-topic MCQs",
+    "answer": "C",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x8",
+    "category": "Additional-topic MCQs",
+    "answer": "D",
+    "gold": []
+  },
+  {
+    "dataset": "extra15",
+    "id": "x9",
+    "category": "Additional-topic MCQs",
+    "answer": "A",
+    "gold": []
+  }
+]
